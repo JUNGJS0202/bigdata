@@ -1,0 +1,19 @@
+# TPC 키트 (라이선스·용량 문제로 각자 다운로드)
+kit/
+
+# 환경별 값 (.env.example만 올림)
+.env
+
+# 실행 결과·로그
+results/
+logs/
+*.log
+
+# 로컬에 받아둔 Apache 바이너리
+downloads/
+*.tar.gz
+
+# OS·에디터
+.DS_Store
+.idea/
+.vscode/
