@@ -1,0 +1,64 @@
+name: bigdata-hbase
+x-common: &common
+  build:
+    context: .
+    dockerfile: images/base/Dockerfile
+  image: bigdata-hbase:local
+  init: true
+  stop_grace_period: 60s
+  volumes:
+    - ./config:/config:ro
+services:
+  master:
+    <<: *common
+    hostname: master
+    command: [master]
+    healthcheck:
+      test: [CMD-SHELL, "curl -fsS http://localhost:50070/ >/dev/null && curl -fsS http://localhost:16010/ >/dev/null && echo ruok | nc -w 2 localhost 2181 | grep -q imok"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+    mem_limit: 3g
+    environment:
+      JVMFLAGS: -Xmx256m
+    volumes:
+      - ./config:/config:ro
+      - master-data:/data
+    ports:
+      - "127.0.0.1:50070:50070"
+      - "127.0.0.1:16010:16010"
+  worker1:
+    <<: *common
+    hostname: worker1
+    command: [worker]
+    healthcheck:
+      test: [CMD-SHELL, "curl -fsS http://localhost:50075/ >/dev/null && curl -fsS http://localhost:16030/ >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+    mem_limit: 2g
+    depends_on: [master]
+    volumes:
+      - ./config:/config:ro
+      - worker1-data:/data
+  worker2:
+    <<: *common
+    hostname: worker2
+    command: [worker]
+    healthcheck:
+      test: [CMD-SHELL, "curl -fsS http://localhost:50075/ >/dev/null && curl -fsS http://localhost:16030/ >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+    mem_limit: 2g
+    depends_on: [master]
+    volumes:
+      - ./config:/config:ro
+      - worker2-data:/data
+volumes:
+  master-data:
+  worker1-data:
+  worker2-data:
