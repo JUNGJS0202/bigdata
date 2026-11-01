@@ -1,0 +1,5 @@
+# 컨테이너 내부 네트워크 전용. 드라이버가 자기 자신(및 목록의 호스트)에 묻지 않고 접속하도록 설정
+Host *
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+    LogLevel ERROR

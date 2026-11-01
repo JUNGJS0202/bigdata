@@ -1,0 +1,17 @@
+# 저장소와 작업 트리 모두 LF로 고정 (컨테이너 안에서 실행되는 파일이 CRLF면 깨짐)
+* text=auto eol=lf
+*.sh text eol=lf
+*.cfg text eol=lf
+*.xml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+Dockerfile text eol=lf
+*.properties text eol=lf
+regionservers text eol=lf
+
+# 바이너리
+*.jar binary
+*.tar.gz binary
+*.tgz binary
+*.png binary
+*.pdf binary

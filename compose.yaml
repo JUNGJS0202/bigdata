@@ -58,6 +58,29 @@ services:
     volumes:
       - ./config:/config:ro
       - worker2-data:/data
+  driver:
+    build:
+      context: .
+      dockerfile: images/driver/Dockerfile
+      additional_contexts:
+        base: service:master
+    image: bigdata-driver:local
+    hostname: driver
+    init: true
+    stop_grace_period: 10s
+    mem_limit: 2g
+    ulimits:
+      nofile: 65536
+    depends_on:
+      master:
+        condition: service_healthy
+      worker1:
+        condition: service_healthy
+      worker2:
+        condition: service_healthy
+    volumes:
+      - ./config:/config:ro
+      - ./kit/TPCx-IoT_Tools_v2.1.2:/kit-src:ro
 volumes:
   master-data:
   worker1-data:
