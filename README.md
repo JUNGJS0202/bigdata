@@ -20,7 +20,7 @@ TPCx-IoT 2.1.2 벤치마크를 실행하기 위한 HBase 클러스터를 Docker�
 
 ```
 .
-├── compose.yml        # 전체 컨테이너 정의
+├── compose.yaml        # 전체 컨테이너 정의
 ├── .env.example       # 환경별 설정값 예시
 ├── images/            # 직접 빌드하는 Docker 이미지
 │   ├── base/          # SUT 공통 이미지 (Hadoop, HBase, ZooKeeper)
