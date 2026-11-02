@@ -12,6 +12,15 @@ mkdir -p /run/hbase-conf
 cp /config/hbase/* /run/hbase-conf/
 sed -i "s/__HOSTNAME__/$(hostname)/g" /run/hbase-conf/hbase-site.xml
 
+# driver 전용: HBase 명령의 기본 파일시스템을 로컬로 둔다.
+# 키트의 행 수 검사(RowCounter)는 YARN 없이 MapReduce 로컬 모드로 돈다. 이때 Hadoop 2.7의
+# JobResourceUploader 가 의존 jar 경로에서 file: 스킴을 떼어 내고, 그 경로가 fs.defaultFS(hdfs)
+# 기준으로 다시 해석되어 "File does not exist: hdfs://master:9000/opt/hbase-.../*.jar" 로 실패한다.
+# hbase-site.xml 은 core-site.xml 보다 나중에 읽히므로 HBase 명령(hbase shell, RowCounter, YCSB)에만
+# 적용되고, 키트의 복제 수 검사(hadoop fs -stat)는 core-site.xml 의 hdfs://master:9000 을 그대로 쓴다.
+# HBase 데이터 위치는 hbase.rootdir 에 hdfs:// 로 명시돼 있어 영향 없음.
+sed -i 's#</configuration>#  <property><name>fs.defaultFS</name><value>file:///</value></property>\n</configuration>#' /run/hbase-conf/hbase-site.xml
+
 # 2) 키트 작업본 준비 (target.zip 은 키트 전체의 중복 압축본이라 제외)
 [[ -f $KIT_SRC/TPCx-IoT-master.sh ]] || { echo "키트가 $KIT_SRC 에 마운트되지 않았습니다" >&2; exit 1; }
 mkdir -p "$KIT_HOME"
