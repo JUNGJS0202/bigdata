@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+expected_workers=$(docker compose config --format json | python3 -c 'import json,sys; print(json.load(sys.stdin)["services"]["worker"]["scale"])')
+[[ $expected_workers -ge 2 ]] || { echo 'Replication 2 requires at least two workers.' >&2; exit 1; }
 ready_log=$(mktemp)
 trap 'rm -f "$ready_log"' EXIT
 ready=false
 for ((attempt=0; attempt<24; attempt++)); do
-  if printf "status 'simple'\n" | docker compose exec -T master timeout 15 hbase shell -n >"$ready_log" 2>&1 && grep -q '^2 live servers' "$ready_log"; then
+  if printf "status 'simple'\n" | docker compose exec -T master timeout 15 hbase shell -n >"$ready_log" 2>&1 && grep -q "^$expected_workers live servers" "$ready_log"; then
     ready=true; break
   fi
   sleep 5
