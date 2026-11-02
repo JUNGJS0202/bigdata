@@ -28,36 +28,23 @@ services:
     ports:
       - "127.0.0.1:50070:50070"
       - "127.0.0.1:16010:16010"
-  worker1:
+  worker:
     <<: *common
-    hostname: worker1
-    command: [worker]
+    scale: 3 # worker 개수. 늘린 뒤 docker compose up -d --no-deps worker
+    # 두 번째 숫자: 자동 리전 분할 기준(MiB). 변경 시 worker가 재생성됩니다.
+    command: ["worker", "16"]
+    mem_limit: 2g
     healthcheck:
       test: [CMD-SHELL, "curl -fsS http://localhost:50075/ >/dev/null && curl -fsS http://localhost:16030/ >/dev/null"]
       interval: 10s
       timeout: 5s
       retries: 12
       start_period: 60s
-    mem_limit: 2g
     depends_on: [master]
     volumes:
       - ./config:/config:ro
-      - worker1-data:/data
-  worker2:
-    <<: *common
-    hostname: worker2
-    command: [worker]
-    healthcheck:
-      test: [CMD-SHELL, "curl -fsS http://localhost:50075/ >/dev/null && curl -fsS http://localhost:16030/ >/dev/null"]
-      interval: 10s
-      timeout: 5s
-      retries: 12
-      start_period: 60s
-    mem_limit: 2g
-    depends_on: [master]
-    volumes:
-      - ./config:/config:ro
-      - worker2-data:/data
+      # 공유 볼륨 안에서 worker별 고유 하위 폴더와 잠금을 사용합니다.
+      - workers-data:/data
   driver:
     build:
       context: .
@@ -74,14 +61,11 @@ services:
     depends_on:
       master:
         condition: service_healthy
-      worker1:
-        condition: service_healthy
-      worker2:
+      worker:
         condition: service_healthy
     volumes:
       - ./config:/config:ro
       - ./kit/TPCx-IoT_Tools_v2.1.2:/kit-src:ro
 volumes:
   master-data:
-  worker1-data:
-  worker2-data:
+  workers-data:

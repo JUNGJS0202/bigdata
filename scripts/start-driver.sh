@@ -21,6 +21,10 @@ sed -i "s/__HOSTNAME__/$(hostname)/g" /run/hbase-conf/hbase-site.xml
 # HBase 데이터 위치는 hbase.rootdir 에 hdfs:// 로 명시돼 있어 영향 없음.
 sed -i 's#</configuration>#  <property><name>fs.defaultFS</name><value>file:///</value></property>\n</configuration>#' /run/hbase-conf/hbase-site.xml
 
+# Kit는 기본 클래스패스의 JAR만 사용한다. HDFS의 추가 JAR 탐색은 driver에서만 끈다.
+# hbase12-binding에는 HDFS 구현이 없어 동적 탐색 시 경고가 발생한다.
+sed -i 's#</configuration>#  <property><name>hbase.use.dynamic.jars</name><value>false</value></property>\n</configuration>#' /run/hbase-conf/hbase-site.xml
+
 # 2) 키트 작업본 준비 (target.zip 은 키트 전체의 중복 압축본이라 제외)
 [[ -f $KIT_SRC/TPCx-IoT-master.sh ]] || { echo "키트가 $KIT_SRC 에 마운트되지 않았습니다" >&2; exit 1; }
 mkdir -p "$KIT_HOME"

@@ -3,7 +3,14 @@ set -euo pipefail
 # Render only the per-container hostname; source configuration stays read-only.
 mkdir -p /run/hbase-conf
 cp /config/hbase/* /run/hbase-conf/
-sed -i "s/__HOSTNAME__/$(hostname)/g" /run/hbase-conf/hbase-site.xml
+if [[ ${1:-} == worker ]]; then
+  source /usr/local/lib/prepare-worker.sh
+  prepare_worker "${2:-}"
+  node_name=$WORKER_NAME
+else
+  node_name=$(hostname)
+fi
+sed -i "s/__HOSTNAME__/$node_name/g" /run/hbase-conf/hbase-site.xml
 export HBASE_CONF_DIR=/run/hbase-conf
 pids=()
 stop() {
