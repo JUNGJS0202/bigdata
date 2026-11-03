@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-expected_workers=$(docker compose config --format json | python3 -c 'import json,sys; print(json.load(sys.stdin)["services"]["worker"]["scale"])')
+# 생성된 worker 컨테이너 수(= 적용된 scale). 호스트에 python3가 없는 Windows(Git Bash)에서도 동작
+expected_workers=$(docker compose ps -a -q worker | wc -l | tr -d '[:space:]')
 [[ $expected_workers -ge 2 ]] || { echo 'Replication 2 requires at least two workers.' >&2; exit 1; }
 ready_log=$(mktemp)
 trap 'rm -f "$ready_log"' EXIT
