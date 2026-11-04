@@ -124,12 +124,15 @@ services:
     privileged: true
     command:
       - --docker_only=true
+      - --docker=unix:///docker.sock
       - --housekeeping_interval=10s
       - --store_container_labels=false
     volumes:
       # Docker 소켓과 containerd 소켓이 모두 필요하다. Docker가 containerd 이미지 저장소(overlayfs)를 쓰면
       # cAdvisor는 containerd(/run/containerd/containerd.sock, namespace moby)에서 컨테이너 정보를 읽는다.
-      - /var/run:/var/run:ro
+      - /run/containerd:/run/containerd:ro
+      # macOS의 /var/run 대신 Docker VM의 containerd 경로와 Docker 프록시 소켓을 각각 연결한다.
+      - /var/run/docker.sock:/docker.sock:ro
       - /sys:/sys:ro
       - /var/lib/docker/:/var/lib/docker:ro
     mem_limit: 256m

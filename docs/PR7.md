@@ -61,3 +61,15 @@ AWS 측정에서는 모니터링을 켠 실행과 끈 실행을 비교해 영향
 - smoke-test에 컨테이너 재시작 여부 확인 추가 (완료 기준 1)
 - ARM64(Mac)에서 모니터링 동작 확인
 - 아키텍처 설명 자료, README 갱신, `DISCLOSURE.md` 최종 확인
+
+## feature/wrapup 병합 후 상태
+
+Apache 체크섬 검증과 Hadoop 2.7.7 라이브러리 정렬은 반영했습니다. 상세 기록은 [PR8.md](PR8.md)를 참고합니다. 위 검증 결과는 PR7 당시의 결과입니다.
+
+병합 시 `docs/PR7.md` 이름 충돌은 이 문서를 유지하고 의존성 보정 기록을 별도 파일로 옮겨 해결했습니다. 공시 문서에서는 모니터링을 8절, 배포본 검증을 9절로 유지합니다.
+
+Mac ARM64 병합 검증: 이미지 빌드, HBase 쓰기·읽기, HDFS 복제 2.0, `/hbase` fsck HEALTHY, RowCounter 83,189행(최종 `ROWS=` 1개), Hadoop 실행 버전 2.7.7 확인. Prometheus 12개 대상 UP, HDFS·HBase 주요 지표와 Grafana DB 정상 응답도 확인했습니다. 원본 프로젝트 대신 별도 테스트 프로젝트를 사용했으며 테스트용 Prometheus 설정에서만 worker DNS 이름을 바꿨습니다.
+
+Mac Docker Desktop에서는 `/var/run`이 macOS 디렉터리로 연결되어 Docker·containerd 소켓을 찾지 못했습니다. `compose.yaml`에서 `/run/containerd:/run/containerd:ro`, `/var/run/docker.sock:/docker.sock:ro`, `--docker=unix:///docker.sock`으로 보정했습니다. 보정 후 컨테이너 9개의 메모리 지표와 Grafana `TPCx-IoT Overview` 대시보드 등록을 확인했습니다. 소켓 연결은 사용자 승인 후 검증했으며 읽기 전용 마운트도 런타임 API 제어 권한을 제한하지 않습니다.
+
+검증 로그는 로컬 `logs/merge-validation/`에 보관합니다(커밋 제외). 이번 검증은 기능 통합 확인이며 전체 Kit 재실행이나 AWS 성능 측정은 포함하지 않았습니다.

@@ -85,6 +85,7 @@ driver 컨테이너의 HBase 클라이언트 설정에만 적용합니다. SUT �
 | `fs.defaultFS` (driver의 `hbase-site.xml`) | core-site 값 (`hdfs://master:9000`) | `file:///` | `start-driver.sh` | YARN이 없어 RowCounter가 MapReduce 로컬 모드로 실행되는데, Hadoop 2.7의 jar 경로 처리 때문에 HDFS에서 로컬 jar를 찾다 실패하는 문제를 피함. 복제 수 검사(`hadoop fs`)는 계속 HDFS를 사용 |
 | `hbase.use.dynamic.jars` | true | false | `start-driver.sh` | 키트 바인딩에 HDFS 구현이 없어 추가 JAR 탐색 시 경고 발생. 추가 JAR를 사용하지 않음 |
 | `hbase12-binding/conf/hbase-site.xml` | 없음 | SUT와 같은 HBase 설정 배치 | `start-driver.sh` | 키트 런처가 이 폴더를 클래스패스에 넣으며, 없으면 ZooKeeper 주소가 localhost가 됨 |
+| `log4j.logger.org.apache.hadoop.mapred.Task` (driver만) | INFO 상속 | WARN | `start-driver.sh` | Hadoop 2.7의 작업별 `ROWS=` 출력으로 Kit가 여러 값을 읽는 문제 방지. Job의 최종 합계와 WARN·ERROR는 유지 |
 
 ## 7. 컨테이너 자원
 
@@ -108,4 +109,11 @@ SUT 안에서 도는 것은 각 JVM에 붙인 jmx_exporter 에이전트뿐입니
 | Prometheus | v3.13.4 | `config/prometheus/prometheus.yml` | 수집 주기 15초, 보관 15일 |
 | Grafana | 12.4.13 | `config/grafana/` | 대시보드 `TPCx-IoT Overview` 자동 등록 |
 | node-exporter | v1.12.1 | `compose.yaml` | 호스트 지표 |
-| cAdvisor | v0.60.6 | `compose.yaml` | 컨테이너별 지표. 호스트 `/var/run`(Docker·containerd 소켓)을 읽기 전용으로 마운트 |
+| cAdvisor | v0.60.6 | `compose.yaml` | 컨테이너별 지표. 런타임 `/run/containerd`와 Docker 소켓(`/docker.sock`)을 읽기 전용으로 마운트. `--docker=unix:///docker.sock` 사용 |
+
+## 9. 배포본 검증과 Hadoop 라이브러리
+
+- Hadoop 2.7.7·HBase 1.2.12·ZooKeeper 3.4.14의 공식 SHA-512를 `images/base/apache.sha512`에 고정합니다. 다운로드 캐시를 재사용할 때도 압축 해제 전에 검증합니다.
+- HBase 배포본의 Hadoop 2.5.1 실행 모듈 13개를 설치된 Hadoop 2.7.7의 대응 JAR로 연결합니다. 실행 클래스가 없는 `hadoop-client-2.5.1.jar`는 검사 후 제거합니다.
+- master·worker와 driver의 HBase CLI에 같은 공통 이미지 변경을 적용합니다. Kit의 독립된 binding JAR는 변경하지 않습니다.
+- 이유와 공식 체크섬 출처, 검증 결과는 `PR8.md`에 기록합니다.
