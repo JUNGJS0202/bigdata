@@ -116,4 +116,4 @@ SUT 안에서 도는 것은 각 JVM에 붙인 jmx_exporter 에이전트뿐입니
 - Hadoop 2.7.7·HBase 1.2.12·ZooKeeper 3.4.14의 공식 SHA-512를 `images/base/apache.sha512`에 고정합니다. 다운로드 캐시를 재사용할 때도 압축 해제 전에 검증합니다.
 - HBase 배포본의 Hadoop 2.5.1 실행 모듈 13개를 설치된 Hadoop 2.7.7의 대응 JAR로 연결합니다. 실행 클래스가 없는 `hadoop-client-2.5.1.jar`는 검사 후 제거합니다.
 - master·worker와 driver의 HBase CLI에 같은 공통 이미지 변경을 적용합니다. Kit의 독립된 binding JAR는 변경하지 않습니다.
-- 이유와 공식 체크섬 출처, 검증 결과는 `DEPENDENCY_VALIDATION.md`에 기록합니다.
+- 이유와 공식 체크섬 출처, 검증 결과는 `PR8.md`에 기록합니다.

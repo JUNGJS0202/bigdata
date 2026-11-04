@@ -99,4 +99,4 @@ EBS 용량      ≈ Run당 데이터량 × 복제 2 × compaction 여유 2 (WAL 
 | Apache 바이너리 체크섬 | `images/base/apache.sha512`, `install-apache.sh` | 공식 SHA-512 고정, 캐시 사용 시에도 압축 해제 전 검증 |
 | HBase Hadoop 라이브러리 | `images/base/align-hadoop.sh` | 2.5.1 모듈을 설치된 2.7.7로 연결하고 빌드 중 실행 버전 확인 |
 
-검증 기록은 [DEPENDENCY_VALIDATION.md](DEPENDENCY_VALIDATION.md)를 참고합니다.
+검증 기록은 [PR8.md](PR8.md)를 참고합니다.
