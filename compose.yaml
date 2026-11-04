@@ -6,6 +6,8 @@ x-common: &common
   image: bigdata-hbase:local
   init: true
   stop_grace_period: 60s
+  ulimits:
+    nofile: 65536 # HDFS·HBase는 파일과 소켓을 많이 연다
   volumes:
     - ./config:/config:ro
 services:
@@ -22,6 +24,8 @@ services:
     mem_limit: 3g
     environment:
       JVMFLAGS: -Xmx256m
+      # ZooKeeper 서버 JVM에만 jmx_exporter를 붙인다 (zkServer.sh가 서버 실행 시에만 사용)
+      SERVER_JVMFLAGS: -javaagent:/opt/jmx/jmx_prometheus_javaagent.jar=7071:/config/jmx/jmx-exporter.yaml
     volumes:
       - ./config:/config:ro
       - master-data:/data
@@ -68,6 +72,69 @@ services:
     volumes:
       - ./config:/config:ro
       - ./kit/TPCx-IoT_Tools_v2.1.2:/kit-src:ro
+
+  # ── 모니터링 (SUT 밖) ─────────────────────────────────────────────
+  # docker compose --profile monitoring up -d 로 함께 실행합니다.
+  prometheus:
+    image: prom/prometheus:v3.13.4
+    profiles: [monitoring]
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+    volumes:
+      - ./config/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    mem_limit: 512m
+  grafana:
+    image: grafana/grafana:12.4.13
+    profiles: [monitoring]
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/tpcx-iot-overview.json
+    volumes:
+      - ./config/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./config/grafana/dashboards:/etc/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on: [prometheus]
+    mem_limit: 256m
+  node-exporter:
+    image: prom/node-exporter:v1.12.1
+    profiles: [monitoring]
+    pid: host
+    command:
+      - --path.procfs=/host/proc
+      - --path.sysfs=/host/sys
+    volumes:
+      # Docker Desktop은 호스트 / 마운트를 거부하므로 /proc, /sys만 연결 (AWS에서는 rootfs 추가)
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+    mem_limit: 128m
+  cadvisor:
+    image: ghcr.io/google/cadvisor:v0.60.6
+    profiles: [monitoring]
+    privileged: true
+    command:
+      - --docker_only=true
+      - --housekeeping_interval=10s
+      - --store_container_labels=false
+    volumes:
+      # Docker 소켓과 containerd 소켓이 모두 필요하다. Docker가 containerd 이미지 저장소(overlayfs)를 쓰면
+      # cAdvisor는 containerd(/run/containerd/containerd.sock, namespace moby)에서 컨테이너 정보를 읽는다.
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    mem_limit: 256m
 volumes:
   master-data:
   workers-data:
+  prometheus-data:
+  grafana-data:
