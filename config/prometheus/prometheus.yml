@@ -1,0 +1,68 @@
+# Prometheus 수집 설정. 대상은 모두 같은 Compose 네트워크 안에서 이름으로 찾는다.
+global:
+  scrape_interval: 15s
+  scrape_timeout: 10s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # master 컨테이너의 JVM 3개 (jmx_exporter)
+  - job_name: zookeeper
+    static_configs:
+      - targets: ["master:7071"]
+        labels: { node: master }
+  - job_name: namenode
+    static_configs:
+      - targets: ["master:7072"]
+        labels: { node: master }
+  - job_name: hmaster
+    static_configs:
+      - targets: ["master:7073"]
+        labels: { node: master }
+
+  # worker 컨테이너의 JVM 2개 (jmx_exporter)
+  # worker는 scale로 수가 바뀌므로 Compose 컨테이너 이름을 DNS로 찾는다.
+  # 없는 이름은 대상에서 빠진다(조회 실패 경고만 로그에 남음). worker를 7개 이상 쓰면 이름을 추가한다.
+  - job_name: datanode
+    dns_sd_configs:
+      - names:
+          - bigdata-hbase-worker-1
+          - bigdata-hbase-worker-2
+          - bigdata-hbase-worker-3
+          - bigdata-hbase-worker-4
+          - bigdata-hbase-worker-5
+          - bigdata-hbase-worker-6
+        type: A
+        port: 7074
+        refresh_interval: 30s
+    relabel_configs: &worker-labels
+      - source_labels: [__meta_dns_name]
+        target_label: node
+      - source_labels: [__meta_dns_name]
+        target_label: instance
+  - job_name: regionserver
+    dns_sd_configs:
+      - names:
+          - bigdata-hbase-worker-1
+          - bigdata-hbase-worker-2
+          - bigdata-hbase-worker-3
+          - bigdata-hbase-worker-4
+          - bigdata-hbase-worker-5
+          - bigdata-hbase-worker-6
+        type: A
+        port: 7075
+        refresh_interval: 30s
+    relabel_configs: *worker-labels
+
+  # 호스트(Docker Desktop에서는 Docker 내부 VM) 지표
+  - job_name: node
+    static_configs:
+      - targets: ["node-exporter:9100"]
+
+  # 컨테이너별 지표
+  - job_name: cadvisor
+    static_configs:
+      - targets: ["cadvisor:8080"]
