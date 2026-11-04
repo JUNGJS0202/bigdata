@@ -2,75 +2,74 @@
 
 ## 목적
 
-AWS 이전 체크리스트 7번 중 Apache 다운로드 검증과 HBase의 Hadoop 라이브러리 정렬을 수행합니다.
-파일 핸들 한도·모니터링·AWS 자원 설정은 이번 변경에 포함하지 않습니다.
+클러스터 모니터링을 추가합니다(완료 기준 6). 함께 master·worker의 파일 핸들 한도를 올리고, AWS 이전 문서를 정리하고, 실행 가이드를 추가합니다.
 
-## 수정한 파일
+## 구성
 
-| 파일 | 변경 |
+| 구성 요소 | 버전 | 역할 | SUT |
+|---|---|---|---|
+| jmx_exporter (Java 에이전트) | 1.7.0 | 각 JVM의 JMX 지표를 HTTP로 노출. ZooKeeper 7071, NameNode 7072, HMaster 7073, DataNode 7074, RegionServer 7075 | O (JVM 안) |
+| Prometheus | v3.13.4 | 15초마다 수집·저장 | X |
+| Grafana | 12.4.13 | 대시보드 `TPCx-IoT Overview` 자동 등록 | X |
+| node-exporter | v1.12.1 | 호스트 지표 | X |
+| cAdvisor | v0.60.6 | 컨테이너별 지표 | X |
+
+모니터링 컨테이너는 `docker compose --profile monitoring up -d`로 켤 때만 실행됩니다. 포트는 `127.0.0.1`의 3000(Grafana), 9090(Prometheus)만 엽니다.
+
+## 추가·변경한 파일
+
+| 파일 | 내용 |
 |---|---|
-| `images/base/apache.sha512` | Apache 공식 SHA-512 값을 고정 |
-| `images/base/install-apache.sh` | 다운로드 → 체크섬 확인 → 압축 해제. 불일치하면 빌드 중단 |
-| `images/base/align-hadoop.sh` | HBase의 Hadoop 2.5.1 모듈을 설치된 2.7.7 모듈로 연결하고 실행 버전 검사 |
-| `images/base/Dockerfile` | 두 스크립트를 이미지 빌드에 적용 |
-| `scripts/start-driver.sh` | driver의 작업별 INFO 카운터를 숨겨 Kit가 최종 행 수 하나만 읽도록 함 |
+| `images/base/Dockerfile` | jmx_exporter jar 다운로드와 SHA-256 검증 |
+| `config/hadoop/hadoop-env.sh`, `config/hbase/hbase-env.sh` | NameNode·DataNode·HMaster·RegionServer에만 에이전트 추가 |
+| `compose.yaml` | ZooKeeper 에이전트, 모니터링 서비스 4개와 볼륨 2개, master·worker `ulimits.nofile: 65536` |
+| `config/jmx/jmx-exporter.yaml` | 에이전트 공통 설정. 리전별 지표(`sub=Regions`) 제외 |
+| `config/prometheus/prometheus.yml` | 수집 대상. worker는 컨테이너 이름을 DNS로 찾아 `node` 라벨을 붙임 |
+| `config/grafana/` | 데이터 소스·대시보드 자동 등록, 대시보드 JSON |
+| `.env.example` | Grafana 관리자 계정 변수 |
+| `docs/AWS_MIGRATION.md` | AWS로 옮길 때 바꿀 항목만 남기도록 정리 |
+| `docs/RUN_GUIDE.md` | 로컬 실행 가이드 (실행, 점검, 키트 실행, 모니터링, 초기화, 문제 해결) |
+| `docs/DISCLOSURE.md` | 에이전트 JVM 옵션, 파일 핸들 한도, 모니터링 구성 공시 |
 
-## 변경 이유
+### 설계 시 주의한 점
 
-### 1. 다운로드 파일 검증
-
-기존 빌드는 다운로드 성공 여부만 확인하고 바로 압축을 풀었습니다.
-Hadoop 2.7.7, HBase 1.2.12, ZooKeeper 3.4.14의 SHA-512를 저장소에 고정하고 압축 해제 전에 검사합니다.
-이는 고정한 배포본과의 일치 검사이며, PGP 서명 검증을 추가한 것은 아닙니다.
-BuildKit 다운로드 캐시를 사용하되 캐시 파일도 매번 검사합니다. 불일치한 캐시는 자동으로 신뢰하거나 압축 해제하지 않습니다.
-기존 HBase 다운로드 URL은 현재 404이므로 공식 경로인 `hbase/hbase-1.2.12/`로 수정했습니다.
-
-공식 체크섬 출처:
-
-- [Hadoop 2.7.7](https://archive.apache.org/dist/hadoop/common/hadoop-2.7.7/hadoop-2.7.7.tar.gz.mds)
-- [HBase 1.2.12](https://archive.apache.org/dist/hbase/hbase-1.2.12/hbase-1.2.12-bin.tar.gz.sha512)
-- [ZooKeeper 3.4.14](https://archive.apache.org/dist/zookeeper/zookeeper-3.4.14/zookeeper-3.4.14.tar.gz.sha512)
-
-### 2. HBase가 사용하는 Hadoop 버전 정렬
-
-기존 이미지의 `/opt/hbase/lib`에는 Hadoop 2.5.1 JAR 14개가 있었습니다.
-HBase 실행기는 이를 Hadoop 2.7.7 클래스패스보다 먼저 추가하며, 실제 `hbase org.apache.hadoop.util.VersionInfo`도 `Hadoop 2.5.1`을 출력했습니다.
-
-실행 모듈 13개를 설치된 Hadoop 2.7.7의 대응 JAR로 심볼릭 링크합니다.
-`hadoop-client-2.5.1.jar`는 Maven 메타데이터만 포함한 집합 아티팩트입니다. 실행 클래스가 없는지 검사한 뒤 제거합니다.
-HBase 실행기가 뒤에 추가하는 Hadoop 클래스패스는 유지하여 Hadoop 배포본의 나머지 의존성도 사용할 수 있게 합니다.
-예상한 기존 파일 또는 교체 파일이 없으면 빌드를 실패시킵니다.
-
-[Apache HBase 가이드](https://hbase.apache.org/book.html#hadoop)는 분산 구성에서 HBase에 포함된 Hadoop JAR를 클러스터 버전과 맞추도록 안내합니다.
-공통 이미지를 상속하는 master·worker·driver의 HBase CLI에 적용되며, Kit 자체 binding JAR와 실행 로직은 변경하지 않습니다.
-
-### 3. Hadoop 2.7의 RowCounter 로그 호환성
-
-첫 시험에서 `org.apache.hadoop.mapred.Task`가 작업별 `ROWS=`도 INFO로 출력해 Kit가 여러 숫자를 읽었습니다.
-Kit는 `integer expression expected`가 발생해도 성공 메시지를 출력하므로, 이 첫 결과는 검증 성공으로 인정하지 않습니다.
-driver의 실행용 Log4j 설정에서 해당 로거만 WARN으로 올립니다. 작업별 WARN·ERROR와 `org.apache.hadoop.mapreduce.Job`의 최종 합계는 유지합니다.
-Kit의 카운트·판정 코드와 서버 로그 설정은 바꾸지 않습니다. 재검증에서는 Run별 `ROWS=`가 숫자 한 개인지도 확인합니다.
+- **에이전트는 역할별 변수에만 넣습니다.** `HADOOP_OPTS`, `HBASE_OPTS`에 넣으면 `hdfs dfsadmin`, `hbase shell`, RowCounter 같은 CLI도 같은 포트를 열다 실패합니다.
+- **리전별 지표는 수집하지 않습니다.** 리전 수만큼 시계열이 늘어나므로 RegionServer 단위의 `regionCount`로 분포를 봅니다.
+- **cAdvisor는 `/var/run` 전체를 마운트합니다.** Docker가 containerd 이미지 저장소를 쓰면 cAdvisor가 containerd 소켓에서 컨테이너 정보를 읽기 때문입니다. Docker 소켓만 마운트했을 때는 컨테이너별 지표가 나오지 않았습니다.
 
 ## 검증 결과
 
-2026-11-03, ARM64 Docker Desktop에서 기존 볼륨과 분리된 `bigdata-dependency-check` 프로젝트로 검증했습니다.
+2026-11-04, Windows(amd64) Docker Desktop, worker 3개, `--profile monitoring`으로 실행했습니다.
 
 | 항목 | 결과 |
 |---|---|
-| 잘못된 다운로드 캐시 | SHA-512 불일치 시 압축 해제 전에 중단 |
-| HBase 실행 버전 | `Hadoop 2.5.1` → `Hadoop 2.7.7` |
-| 실제 클래스 로딩 | Common·HDFS·MapReduce·YARN·인증 클래스 모두 2.7.7 JAR 사용 |
-| worker 3개 기본 검사 | 저장·조회·복제 통과 |
-| 로그 수정 후 Kit Run 1 / Run 2 | 각각 83,189행. Run별 `ROWS=` 한 개, 숫자 파싱 오류 없음 |
-| 복제 검사 | Kit 두 Run 통과. 별도 fsck HEALTHY, 평균 복제 2.0, 누락·손상·미복제 블록 0 |
-| Kit 원본 비교 | 설정 덮어쓰기·Kit 생성 workload 등을 제외한 원본 파일 170개 일치 |
+| 에이전트 응답 | HMaster `hadoop_hbase_*` 147줄, RegionServer 271줄 |
+| Grafana 리전 수 패널 | worker별 0·1·1 (시스템 테이블 리전 2개) |
+| 쓰기 요청 / 초 패널 | 키트 Run 1·2 구간에 worker별 선이 나타남 |
+| cAdvisor | 컨테이너 이름 라벨 9개 확인 (`bigdata-hbase-master-1`, `worker-1~3`, `driver-1`, 모니터링 4개) |
+| smoke-test | 통과 (HEALTHY, 평균 복제 수 2.0, DataNode 3개) |
+| 키트 스모크 실행 | Run 1·2 모두 복제 수·행 수 검사 Success. 행 수 83,195 / 83,193, RowCounter 실행 시 리전 8개 |
+| 에이전트 포트 충돌 | 키트 로그에 `Address already in use` 등 없음 |
 
-짧은 기능 검증이며 IoTps 성능 측정 결과는 아닙니다. 결과 로그는 Git에서 제외되는 `logs/dependency-validation/`에 보관합니다.
+인스턴스당 처리량은 683~739 ops/s로 PR4(약 1,130 ops/s)보다 낮았습니다. worker 수, 분할 정책, 모니터링이 동시에 바뀌어 원인을 나눌 수 없고, 10초짜리 로컬 실행이라 성능 비교에는 쓰지 않습니다.
+AWS 측정에서는 모니터링을 켠 실행과 끈 실행을 비교해 영향을 확인합니다.
 
-2026-11-04 최종 확인:
+## 남은 작업
 
-- 공식 배포본 3개의 SHA-512 일치와 `docker compose build master driver` 성공을 확인했습니다. 느린 다운로드는 호스트에서 범위 요청으로 완료한 후 BuildKit 캐시에 넣었으며, 최종 빌드에서 다시 체크섬을 검사했습니다.
-- 최종 이미지의 HBase `lib/` 전체 JAR 해시가 위 Kit 검증에 사용한 시험 이미지와 일치합니다.
-- 중지된 검증 프로젝트를 최종 이미지와 기존 검증 볼륨으로 재생성했습니다. 기본 검사 통과, 기존 `usertable` 83,189행 유지, HDFS HEALTHY·평균 복제 2.0·누락 및 손상 0을 확인했습니다.
-- 기존 `bigdata-hbase` 프로젝트는 중지 상태를 유지했습니다. 검증용 컨테이너도 확인 후 중지했고 데이터 볼륨은 보존했습니다.
-- 종료 시 driver·master는 코드 0, worker는 종료 유예시간 후 코드 137(OOMKilled=false)이었습니다. master를 먼저 중지하면 worker의 종료 중 HDFS 접근이 불가능해지는 점이 있어, 전체 클러스터의 정상 종료 순서는 별도 보완 대상입니다.
+- Apache 바이너리(Hadoop, HBase, ZooKeeper) 체크섬 검증
+- HBase `lib/`의 Hadoop jar 버전 확인
+- smoke-test에 컨테이너 재시작 여부 확인 추가 (완료 기준 1)
+- ARM64(Mac)에서 모니터링 동작 확인
+- 아키텍처 설명 자료, README 갱신, `DISCLOSURE.md` 최종 확인
+
+## feature/wrapup 병합 후 상태
+
+Apache 체크섬 검증과 Hadoop 2.7.7 라이브러리 정렬은 반영했습니다. 상세 기록은 [DEPENDENCY_VALIDATION.md](DEPENDENCY_VALIDATION.md)를 참고합니다. 위 검증 결과는 PR7 당시의 결과입니다.
+
+병합 시 `docs/PR7.md` 이름 충돌은 이 문서를 유지하고 의존성 보정 기록을 별도 파일로 옮겨 해결했습니다. 공시 문서에서는 모니터링을 8절, 배포본 검증을 9절로 유지합니다.
+
+Mac ARM64 병합 검증: 이미지 빌드, HBase 쓰기·읽기, HDFS 복제 2.0, `/hbase` fsck HEALTHY, RowCounter 83,189행(최종 `ROWS=` 1개), Hadoop 실행 버전 2.7.7 확인. Prometheus 12개 대상 UP, HDFS·HBase 주요 지표와 Grafana DB 정상 응답도 확인했습니다. 원본 프로젝트 대신 별도 테스트 프로젝트를 사용했으며 테스트용 Prometheus 설정에서만 worker DNS 이름을 바꿨습니다.
+
+Mac Docker Desktop에서는 `/var/run`이 macOS 디렉터리로 연결되어 Docker·containerd 소켓을 찾지 못했습니다. `compose.yaml`에서 `/run/containerd:/run/containerd:ro`, `/var/run/docker.sock:/docker.sock:ro`, `--docker=unix:///docker.sock`으로 보정했습니다. 보정 후 컨테이너 9개의 메모리 지표와 Grafana `TPCx-IoT Overview` 대시보드 등록을 확인했습니다. 소켓 연결은 사용자 승인 후 검증했으며 읽기 전용 마운트도 런타임 API 제어 권한을 제한하지 않습니다.
+
+검증 로그는 로컬 `logs/merge-validation/`에 보관합니다(커밋 제외). 이번 검증은 기능 통합 확인이며 전체 Kit 재실행이나 AWS 성능 측정은 포함하지 않았습니다.

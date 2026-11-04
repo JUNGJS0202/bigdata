@@ -1,0 +1,10 @@
+# jmx_exporter 1.7.0 설정 (ZooKeeper, NameNode, DataNode, HMaster, RegionServer 공통)
+# 각 JVM의 -javaagent 옵션이 이 파일을 읽는다. 포트는 env 파일·compose에서 역할별로 지정.
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+# 리전별 지표는 리전 수 × 지표 수만큼 시계열이 늘어나므로 수집하지 않는다.
+# RegionServer 단위 지표(sub=Server)의 regionCount로 리전 분포를 본다.
+excludeObjectNames:
+  - "Hadoop:service=HBase,name=RegionServer,sub=Regions"
+rules:
+  - pattern: ".*"
