@@ -112,8 +112,8 @@ WAL과 `oldWALs`도 일시적으로 공간을 차지합니다. EBS 처리량(gp3
 |---|---|
 | HMaster 기동 전 DataNode 대기 | 반영됨 (`start-node.sh`) |
 | master·worker `ulimits.nofile: 65536` | 미반영 (2절 오버라이드에 포함) |
-| Apache 바이너리 체크섬 검증 | 미반영 (`images/base/Dockerfile`) |
-| HBase `lib/`의 Hadoop jar를 2.7.7로 맞춤 | 미반영. 실제 버전을 먼저 확인 (`ls /opt/hbase/lib \| grep hadoop-`) |
+| Apache 바이너리 체크섬 검증 | 반영됨. 공식 SHA-512 고정, 압축 해제 전 검증 (`images/base/apache.sha512`, `install-apache.sh`) |
+| HBase `lib/`의 Hadoop jar를 2.7.7로 맞춤 | 반영됨. 기존 2.5.1 모듈을 설치된 2.7.7로 연결하고 빌드 중 실제 실행 버전 확인 (`align-hadoop.sh`). 검증 상세는 `PR7.md` |
 | 모니터링 (Prometheus, Grafana, exporter) | 미반영 |
 
 ## 8. 측정 순서

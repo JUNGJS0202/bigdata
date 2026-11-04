@@ -11,6 +11,9 @@ KIT_HOME=${KIT_HOME:-/opt/tpcx-iot} # 작업본 (master.sh 가 logs/, confFiles/
 mkdir -p /run/hbase-conf
 cp /config/hbase/* /run/hbase-conf/
 sed -i "s/__HOSTNAME__/$(hostname)/g" /run/hbase-conf/hbase-site.xml
+# Hadoop 2.7 emits per-task ROWS counters at INFO as well as the final Job total.
+# Kit expects one ROWS= value. Keep Job's final counters and Task WARN/ERROR logs.
+echo 'log4j.logger.org.apache.hadoop.mapred.Task=WARN' >> /run/hbase-conf/log4j.properties
 
 # driver 전용: HBase 명령의 기본 파일시스템을 로컬로 둔다.
 # 키트의 행 수 검사(RowCounter)는 YARN 없이 MapReduce 로컬 모드로 돈다. 이때 Hadoop 2.7의
