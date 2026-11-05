@@ -103,17 +103,3 @@ PR4 이전에 만든 볼륨이 남아 있으면 초기화할 때 예전 worker �
 ```bash
 docker volume rm bigdata-hbase_worker1-data bigdata-hbase_worker2-data
 ```
-
-## 8. 문제 해결
-
-| 증상 | 원인 | 해결 |
-|---|---|---|
-| `bash: docker: command not found` | 컨테이너 안에서 `docker` 명령 실행 | `exit`로 나와서 호스트에서 실행 |
-| `Select-String: command not found` | Git Bash에서 PowerShell 명령 사용 | `grep` 사용 |
-| PowerShell의 `bash`로 실행했더니 `docker`를 못 찾음 | WSL의 bash가 실행됨 | Git Bash 창에서 실행 |
-| 컨테이너가 exit 137로 종료 | SIGKILL: 메모리 부족 또는 종료 유예 시간 초과 | `docker inspect <컨테이너> --format '{{.State.OOMKilled}}'`가 true면 메모리 증설 또는 모니터링 끄기. false이고 중지할 때 생겼다면 `bash scripts/stop-cluster.sh`로 종료 |
-| smoke-test가 `HBase did not become ready`, `ServerNotRunningYetException` | 예전 볼륨의 NameNode가 safe mode에 머묾 (`hdfs dfsadmin -safemode get`이 ON) | 7절처럼 볼륨 초기화 |
-| 키트 실행 시 `Benchmark_Macros_.sh` 관련 에러 | 인자 누락 | `./TPCx-IoT-master.sh Hbase` |
-| `records are inserted` 앞의 숫자가 빈칸 | 행 수를 읽지 못함 | `logs/IoTValidate-time-run*.txt`에 `ROWS=`가 있는지와 RowCounter 에러 확인 |
-| 띄운 직후 RegionServer 지표(`hadoop_hbase_regioncount`)가 없음 | RegionServer가 HMaster에 등록되기 전에는 지표가 생성되지 않음 | 1~2분 뒤 다시 확인 |
-| Grafana 로그인 화면에 구글 로그인만 보임 | 다른 프로그램이 3000번 포트 사용 | `curl -s localhost:3000/api/health`로 확인. 필요하면 `compose.yaml`의 Grafana 포트를 `127.0.0.1:3001:3000`으로 변경 |
