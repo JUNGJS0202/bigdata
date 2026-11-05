@@ -2,8 +2,12 @@ FROM eclipse-temurin:8-jdk-jammy
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates procps netcat-openbsd && rm -rf /var/lib/apt/lists/*
 COPY images/base/apache.sha512 /usr/local/share/apache.sha512
 COPY images/base/install-apache.sh images/base/align-hadoop.sh /usr/local/lib/
+# 다운로드 미러(선택). 비우면 archive.apache.org에서 받는다. 해시 검증은 항상 수행.
+ARG APACHE_MIRROR=
+# downloads/에 미리 받아 둔 배포본이 있으면 네트워크 대신 사용한다 (scripts/fetch-apache.sh).
 RUN --mount=type=cache,id=bigdata-apache-dist,target=/var/cache/bigdata-apache,sharing=locked \
-    bash /usr/local/lib/install-apache.sh
+    --mount=type=bind,source=downloads,target=/ctx-downloads \
+    APACHE_MIRROR="$APACHE_MIRROR" bash /usr/local/lib/install-apache.sh
 ENV HADOOP_HOME=/opt/hadoop HBASE_HOME=/opt/hbase HADOOP_CONF_DIR=/config/hadoop HBASE_CONF_DIR=/run/hbase-conf HBASE_MANAGES_ZK=false
 ENV PATH=/opt/hadoop/bin:/opt/hbase/bin:/opt/zookeeper/bin:$PATH
 RUN bash /usr/local/lib/align-hadoop.sh

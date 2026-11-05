@@ -9,8 +9,9 @@ results/
 logs/
 *.log
 
-# 로컬에 받아둔 Apache 바이너리
-downloads/
+# 로컬에 받아둔 Apache 바이너리 (폴더만 유지, 내용은 커밋하지 않음)
+downloads/*
+!downloads/.gitkeep
 *.tar.gz
 
 # OS·에디터
