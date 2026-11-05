@@ -16,7 +16,6 @@
 
 ```bash
 docker compose --profile monitoring up -d --build   # SUT + driver + 모니터링
-docker compose up -d --build                        # 모니터링 없이 실행할 때
 docker compose --profile monitoring ps              # 상태 확인
 ```
 
