@@ -14,7 +14,7 @@
 | 문서 | 내용 |
 |---|---|
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | 전체 아키텍처, 설계 결정과 근거, 규격 대응, 검증 결과, 한계. 처음 보는 사람은 여기서 시작 |
-| [`docs/RUN_GUIDE.md`](docs/RUN_GUIDE.md) | 로컬 실행 방법: 준비, 실행, 점검, 키트 실행, 모니터링, 종료·초기화, 문제 해결 |
+| [`docs/RUN_GUIDE.md`](docs/RUN_GUIDE.md) | 로컬 실행 방법: 준비, 실행, 점검, 키트 실행, 모니터링, 종료·초기화 |
 | [`docs/AWS_MIGRATION.md`](docs/AWS_MIGRATION.md) | AWS로 옮길 때 바꿔야 할 파일과 값 |
 | [`docs/DISCLOSURE.md`](docs/DISCLOSURE.md) | 기본값에서 바꾼 설정 목록 (규격 2.4·6.4 공시 대상) |
 | `docs/PR1.md` ~ `docs/PR8.md` | PR별 작업 기록과 당시 검증 결과 |
