@@ -37,8 +37,8 @@ TPCx-IoT 규격 2.4·6.4에 따라 기본값에서 바꾼 설정을 모두 공�
 | `dfs.client.use.datanode.hostname` | false | true | `hdfs-site.xml` | IP 대신 이름으로 DataNode 접속 (컨테이너 재생성 시 IP 변경) |
 | `dfs.datanode.use.datanode.hostname` | false | true | `hdfs-site.xml` | 위와 같음 (DataNode 간 복제) |
 | `HADOOP_HEAPSIZE` | 1000 MB | 512 MB | `hadoop-env.sh` | NameNode·DataNode 힙. 로컬 메모리 한도 |
-| `HADOOP_NAMENODE_OPTS` | 없음 | `-javaagent:…jmx_prometheus_javaagent.jar=7072:…` | `hadoop-env.sh` | 모니터링 지표 노출 (8절) |
-| `HADOOP_DATANODE_OPTS` | 없음 | `-javaagent:…jmx_prometheus_javaagent.jar=7074:…` | `hadoop-env.sh` | 모니터링 지표 노출 (8절) |
+| `HADOOP_NAMENODE_OPTS` | 없음 | `-javaagent:…jmx_prometheus_javaagent.jar=7072:…` | `hadoop-env.sh` | 모니터링 지표 노출 (jmx_exporter 1.7.0) |
+| `HADOOP_DATANODE_OPTS` | 없음 | `-javaagent:…jmx_prometheus_javaagent.jar=7074:…` | `hadoop-env.sh` | 모니터링 지표 노출 (jmx_exporter 1.7.0) |
 
 ## 3. HBase
 
@@ -51,8 +51,8 @@ TPCx-IoT 규격 2.4·6.4에 따라 기본값에서 바꾼 설정을 모두 공�
 | `hbase.regionserver.hostname` | 없음 | worker 이름 | `hbase-site.xml` (시작 시 치환) | 역방향 DNS로 같은 서버가 다른 이름으로 중복 등록되는 것을 방지 |
 | `HBASE_MANAGES_ZK` | true | false | `hbase-env.sh` | ZooKeeper를 별도 프로세스로 실행 |
 | `HBASE_HEAPSIZE` | 미지정 (JVM 기본값) | 768 MB | `hbase-env.sh` | HMaster·RegionServer 공통 힙. 로컬 메모리 한도 |
-| `HBASE_MASTER_OPTS` | 미지정 | `-javaagent:…jmx_prometheus_javaagent.jar=7073:…` | `hbase-env.sh` | 모니터링 지표 노출 (8절) |
-| `HBASE_REGIONSERVER_OPTS` | 미지정 | `-javaagent:…jmx_prometheus_javaagent.jar=7075:…` | `hbase-env.sh` | 모니터링 지표 노출 (8절) |
+| `HBASE_MASTER_OPTS` | 미지정 | `-javaagent:…jmx_prometheus_javaagent.jar=7073:…` | `hbase-env.sh` | 모니터링 지표 노출 (jmx_exporter 1.7.0) |
+| `HBASE_REGIONSERVER_OPTS` | 미지정 | `-javaagent:…jmx_prometheus_javaagent.jar=7075:…` | `hbase-env.sh` | 모니터링 지표 노출 (jmx_exporter 1.7.0) |
 | `hbase.regionserver.region.split.policy` | `IncreasingToUpperBoundRegionSplitPolicy` | `ConstantSizeRegionSplitPolicy` | `prepare-worker.sh` (worker) | 키트의 `truncate`가 사전 분할을 지우므로, 크기 기준 자동 분할로 리전을 여러 worker에 나눔 |
 | `hbase.hregion.max.filesize` | 10 GiB | 16 MiB | `compose.yaml` worker 2번째 인자 | 로컬의 작은 데이터량에서도 분할이 일어나도록 함 |
 | `hbase.hregion.max.filesize.jitter` | 0.25 | 0 | `prepare-worker.sh` | 분할 기준을 무작위 변동 없이 고정 |
@@ -68,7 +68,7 @@ HMaster의 균형 조정 주기(`hbase.balancer.period`, 300000 ms)는 바꾸지
 | `maxClientCnxns` | 60 | 100 | `zoo.cfg` | 키트 인스턴스·RegionServer의 동시 접속 여유 |
 | `dataDir` | 샘플 설정 `/tmp/zookeeper` | `/data/zk` | `zoo.cfg` | 영속 볼륨에 저장 |
 | 힙 (`JVMFLAGS`) | 미지정 (JVM 기본값) | 256 MB | `compose.yaml` master | 로컬 메모리 한도 |
-| `SERVER_JVMFLAGS` | 미지정 | `-javaagent:…jmx_prometheus_javaagent.jar=7071:…` | `compose.yaml` master | 모니터링 지표 노출 (8절) |
+| `SERVER_JVMFLAGS` | 미지정 | `-javaagent:…jmx_prometheus_javaagent.jar=7071:…` | `compose.yaml` master | 모니터링 지표 노출 (jmx_exporter 1.7.0) |
 
 ## 5. 로그
 
@@ -89,31 +89,15 @@ driver 컨테이너의 HBase 클라이언트 설정에만 적용합니다. SUT �
 
 ## 7. 컨테이너 자원
 
-| 항목 | 값 | 위치 |
-|---|---|---|
-| master | 메모리 3 GiB (ZooKeeper + NameNode + HMaster), 파일 핸들 65536 | `compose.yaml` |
-| worker | 3개, 각 메모리 2 GiB (DataNode + RegionServer), 파일 핸들 65536 | `compose.yaml` |
-| driver | 메모리 2 GiB, 파일 핸들 65536 | `compose.yaml` |
-| 기반 이미지 | `eclipse-temurin:8-jdk-jammy` (Ubuntu 22.04, OpenJDK 8) | `images/base/Dockerfile` |
+| 항목 | 기본값 | 변경값 | 위치 | 변경 이유 |
+|---|---|---|---|---|
+| master 메모리 상한 | 없음 | 3 GiB (ZooKeeper + NameNode + HMaster) | `compose.yaml` | 로컬 메모리 한도 |
+| worker 수 / 메모리 상한 | — | 3개 / 각 2 GiB (DataNode + RegionServer) | `compose.yaml` | 로컬 메모리 한도 |
+| driver 메모리 상한 | 없음 | 2 GiB | `compose.yaml` | 로컬 메모리 한도 |
+| 파일 핸들 한도 (`ulimits.nofile`) | Docker 기본값 | 65536 (master, worker, driver) | `compose.yaml` | HDFS·HBase가 HFile, WAL, 블록 파일, 소켓을 많이 엶 |
 
-파일 핸들 한도는 HDFS·HBase가 HFile, WAL, 블록 파일, 소켓을 많이 열기 때문에 높였습니다.
+## 8. 배포본 구성 변경
 
-## 8. 모니터링
-
-모니터링 컨테이너는 SUT 밖이며 `--profile monitoring`으로 켤 때만 실행됩니다.
-SUT 안에서 도는 것은 각 JVM에 붙인 jmx_exporter 에이전트뿐입니다. 에이전트는 Prometheus가 요청할 때만 JMX 값을 읽어 응답합니다.
-
-| 구성 요소 | 버전 | 위치 | 비고 |
-|---|---|---|---|
-| jmx_exporter (Java 에이전트) | 1.7.0, SHA-256 검증 | `images/base/Dockerfile`, `config/jmx/jmx-exporter.yaml` | ZooKeeper 7071, NameNode 7072, HMaster 7073, DataNode 7074, RegionServer 7075. 리전별 지표(`sub=Regions`)는 수집하지 않음 |
-| Prometheus | v3.13.4 | `config/prometheus/prometheus.yml` | 수집 주기 15초, 보관 15일 |
-| Grafana | 12.4.13 | `config/grafana/` | 대시보드 `TPCx-IoT Overview` 자동 등록 |
-| node-exporter | v1.12.1 | `compose.yaml` | 호스트 지표 |
-| cAdvisor | v0.60.6 | `compose.yaml` | 컨테이너별 지표. 런타임 `/run/containerd`와 Docker 소켓(`/docker.sock`)을 읽기 전용으로 마운트. `--docker=unix:///docker.sock` 사용 |
-
-## 9. 배포본 검증과 Hadoop 라이브러리
-
-- Hadoop 2.7.7·HBase 1.2.12·ZooKeeper 3.4.14의 공식 SHA-512를 `images/base/apache.sha512`에 고정합니다. 다운로드 캐시를 재사용할 때도 압축 해제 전에 검증합니다.
-- HBase 배포본의 Hadoop 2.5.1 실행 모듈 13개를 설치된 Hadoop 2.7.7의 대응 JAR로 연결합니다. 실행 클래스가 없는 `hadoop-client-2.5.1.jar`는 검사 후 제거합니다.
-- master·worker와 driver의 HBase CLI에 같은 공통 이미지 변경을 적용합니다. Kit의 독립된 binding JAR는 변경하지 않습니다.
-- 이유와 공식 체크섬 출처, 검증 결과는 `PR8.md`에 기록합니다.
+| 항목 | 기본값 | 변경값 | 위치 | 변경 이유 |
+|---|---|---|---|---|
+| HBase `lib/`의 Hadoop JAR | HBase 1.2.12 배포본에 포함된 Hadoop 2.5.1 (13개 + `hadoop-client`) | 설치된 Hadoop 2.7.7 JAR로 교체(심볼릭 링크), 클래스 없는 `hadoop-client-2.5.1.jar` 제거 | `images/base/align-hadoop.sh` | HDFS 2.7.7 클러스터와 클라이언트 버전 일치 (HBase 가이드 권고). master·worker·driver 공통 |

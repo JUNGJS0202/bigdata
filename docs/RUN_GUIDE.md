@@ -87,12 +87,15 @@ cAdvisor는 Docker 소켓을 `/docker.sock`에, containerd 디렉터리를 `/run
 ## 7. 중지와 초기화
 
 ```bash
-docker compose --profile monitoring stop     # 중지 (데이터 유지)
+bash scripts/stop-cluster.sh                 # 정상 종료 (데이터 유지). 키트 실행이 끝난 뒤 사용
 docker compose --profile monitoring start    # 다시 시작
-docker compose --profile monitoring down     # 컨테이너 제거 (데이터 유지)
+docker compose --profile monitoring down     # 컨테이너 제거 (데이터 유지). stop-cluster.sh 다음에 실행
 docker compose --profile monitoring down -v  # 볼륨까지 삭제 → HDFS·HBase·지표 데이터 초기화
 ```
 
+`stop-cluster.sh`는 driver → HBase 전체(`hbase master stop`) → HDFS·ZooKeeper → 모니터링 순서로 내립니다.
+정상 종료되면 master·worker가 `Exited (0)`으로 표시됩니다.
+`docker compose stop`만 쓰면 worker들이 동시에 내려가면서 RegionServer가 종료 유예 시간을 넘겨 `Exited (137)`로 강제 종료될 수 있습니다.
 `--profile monitoring`을 빼면 모니터링 컨테이너는 내려가지 않고 남을 수 있습니다.
 
 PR4 이전에 만든 볼륨이 남아 있으면 초기화할 때 예전 worker 볼륨도 지웁니다.
@@ -108,7 +111,7 @@ docker volume rm bigdata-hbase_worker1-data bigdata-hbase_worker2-data
 | `bash: docker: command not found` | 컨테이너 안에서 `docker` 명령 실행 | `exit`로 나와서 호스트에서 실행 |
 | `Select-String: command not found` | Git Bash에서 PowerShell 명령 사용 | `grep` 사용 |
 | PowerShell의 `bash`로 실행했더니 `docker`를 못 찾음 | WSL의 bash가 실행됨 | Git Bash 창에서 실행 |
-| 컨테이너가 exit 137로 종료 | SIGKILL: 메모리 부족 또는 종료 유예 시간 초과 등 | `docker inspect <컨테이너> --format '{{.State.OOMKilled}}'`와 종료 로그 확인. OOM일 때 메모리 증설 또는 모니터링 끄기 |
+| 컨테이너가 exit 137로 종료 | SIGKILL: 메모리 부족 또는 종료 유예 시간 초과 | `docker inspect <컨테이너> --format '{{.State.OOMKilled}}'`가 true면 메모리 증설 또는 모니터링 끄기. false이고 중지할 때 생겼다면 `bash scripts/stop-cluster.sh`로 종료 |
 | smoke-test가 `HBase did not become ready`, `ServerNotRunningYetException` | 예전 볼륨의 NameNode가 safe mode에 머묾 (`hdfs dfsadmin -safemode get`이 ON) | 7절처럼 볼륨 초기화 |
 | 키트 실행 시 `Benchmark_Macros_.sh` 관련 에러 | 인자 누락 | `./TPCx-IoT-master.sh Hbase` |
 | `records are inserted` 앞의 숫자가 빈칸 | 행 수를 읽지 못함 | `logs/IoTValidate-time-run*.txt`에 `ROWS=`가 있는지와 RowCounter 에러 확인 |

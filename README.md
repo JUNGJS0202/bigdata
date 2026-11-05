@@ -1,46 +1,50 @@
 # TPCx-IoT on Docker
 
-TPCx-IoT 2.1.2 벤치마크를 실행하기 위한 HBase 클러스터를 Docker로 구성하는 프로젝트입니다.
-로컬에서 리허설한 뒤, 같은 구성을 AWS EC2 1대로 옮겨 측정하는 것을 목표로 합니다.
+빅데이터 수업 팀 과제 저장소입니다. TPC의 IoT 게이트웨이 벤치마크인 **TPCx-IoT 2.1.2**를 실행할 HBase 클러스터를 Docker Compose로 설계·구축합니다.
 
-## 스택
+- **main 브랜치**: 로컬에서 리허설할 수 있는 설계·구축 완성본입니다.
+- **AWS 성능 측정**: main을 기준으로 별도 브랜치를 만들어 EC2 한 대(리눅스)에서 진행합니다.
 
-| 구성 요소 | 버전 |
+클러스터는 master 1개(NameNode, HMaster, ZooKeeper), worker N개(DataNode, RegionServer, 기본 3개), driver 1개(TPCx-IoT 키트)로 구성됩니다.
+선택적으로 모니터링(Prometheus, Grafana, node-exporter, cAdvisor, jmx_exporter)을 함께 띄울 수 있습니다.
+사용 버전은 HBase 1.2.12, Hadoop 2.7.7, ZooKeeper 3.4.14, OpenJDK 8입니다.
+
+## 주요 문서
+
+| 문서 | 내용 |
 |---|---|
-| OS (컨테이너 베이스) | Ubuntu 22.04 |
-| Docker Engine | 27.x |
-| HBase | 1.2.12 |
-| Hadoop HDFS | 2.7.7 |
-| ZooKeeper | 3.4.14 |
-| Java | OpenJDK 8 |
-| 벤치마크 | TPCx-IoT 2.1.2 |
-| 모니터링 | Prometheus + Grafana |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | 전체 아키텍처, 설계 결정과 근거, 규격 대응, 검증 결과, 한계. 처음 보는 사람은 여기서 시작 |
+| [`docs/RUN_GUIDE.md`](docs/RUN_GUIDE.md) | 로컬 실행 방법: 준비, 실행, 점검, 키트 실행, 모니터링, 종료·초기화, 문제 해결 |
+| [`docs/AWS_MIGRATION.md`](docs/AWS_MIGRATION.md) | AWS로 옮길 때 바꿔야 할 파일과 값 |
+| [`docs/DISCLOSURE.md`](docs/DISCLOSURE.md) | 기본값에서 바꾼 설정 목록 (규격 2.4·6.4 공시 대상) |
+| `docs/PR1.md` ~ `docs/PR8.md` | PR별 작업 기록과 당시 검증 결과 |
 
 ## 저장소 구조
 
 ```
 .
-├── compose.yaml        # 전체 컨테이너 정의
-├── .env.example       # 환경별 설정값 예시
-├── images/            # 직접 빌드하는 Docker 이미지
-│   ├── base/          # SUT 공통 이미지 (Hadoop, HBase, ZooKeeper)
-│   └── driver/        # 키트 실행용 이미지
-├── config/            # 설정 파일 (컨테이너에 읽기 전용으로 마운트)
-│   ├── hadoop/
-│   ├── hbase/
-│   ├── zookeeper/
-│   ├── jmx/           # jmx_exporter 규칙
-│   ├── prometheus/
-│   ├── grafana/
-│   └── driver/        # 키트 파라미터 수정본
-├── scripts/           # 키트 설정 적용, 구축 점검 스크립트
-├── docs/              # 설계 문서, 구축 기록
-└── kit/               # TPCx-IoT 키트 (저장소에 포함되지 않음)
+├── compose.yaml            # 전체 서비스 정의 (SUT, driver, 모니터링)
+├── .env.example            # 환경 변수 예시 (Grafana 관리자 계정)
+├── images/
+│   ├── base/               # master·worker 공통 이미지: Hadoop·HBase·ZooKeeper 설치, 체크섬, Hadoop JAR 정렬, jmx_exporter
+│   └── driver/             # base를 상속한 키트 실행 이미지
+├── config/                 # 컨테이너에 읽기 전용으로 마운트하는 설정
+│   ├── hadoop/ hbase/ zookeeper/
+│   ├── driver/             # 키트 파라미터 수정본, 드라이버 호스트 목록, clush 그룹
+│   ├── jmx/ prometheus/ grafana/   # 모니터링 설정과 대시보드
+├── scripts/
+│   ├── start-node.sh       # master·worker 기동·종료
+│   ├── prepare-worker.sh   # worker 이름·데이터 폴더·자동 분할 설정
+│   ├── start-driver.sh     # driver 기동 (키트 작업본, SSH, 클라이언트 설정)
+│   ├── smoke-test.sh       # 기본 동작 점검
+│   ├── cluster-status.sh   # 리전 배치·요청 수 조회
+│   └── stop-cluster.sh     # 정상 종료
+├── docs/                   # 위 문서들
+└── kit/                    # TPCx-IoT 키트 (저장소에 포함하지 않음)
 ```
 
-## 작업 규칙
+## 저장소에 포함하지 않는 것
 
-- 설정 변경은 `config/` 안의 파일에서만 합니다. 컨테이너 안에서 직접 수정하지 않습니다.
-- 키트 파라미터를 바꿀 때는 `config/driver/`에 수정본을 두고 스크립트로 `kit/`에 복사합니다.
-  키트의 Java 코드와 스크립트 실행 로직은 수정하지 않습니다 (TPCx-IoT 규격 2.1.3).
-- `kit/`와 `.env`는 커밋하지 않습니다.
+- `kit/`: TPC 라이선스 때문에 각자 TPC에서 받아 `kit/TPCx-IoT_Tools_v2.1.2/`에 압축을 풉니다.
+- `.env`: `.env.example`을 복사해 사용합니다.
+- `results/`, `logs/`: 실행 결과와 로그
