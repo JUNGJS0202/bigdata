@@ -56,7 +56,7 @@ chmod 600 /root/.ssh/authorized_keys
 
 # ssh 세션은 Docker ENV 를 물려받지 않는다 → sshd 의 pam_env 가 읽는 /etc/environment 로 전달
 # (clush 로 실행되는 TPCx-IoT-client.sh 가 java 를 찾으려면 PATH·JAVA_HOME 이 필요)
-env | grep -E '^(PATH|JAVA_HOME|HADOOP_HOME|HBASE_HOME|HADOOP_CONF_DIR|HBASE_CONF_DIR|HBASE_MANAGES_ZK|KIT_HOME)=' > /etc/environment
+env | grep -E '^(PATH|JAVA_HOME|HADOOP_HOME|HBASE_HOME|HADOOP_CONF_DIR|HBASE_CONF_DIR|HBASE_MANAGES_ZK|KIT_HOME|JAVA_TOOL_OPTIONS)=' > /etc/environment
 
 echo "driver 준비 완료: 키트 작업본 $KIT_HOME"
 exec /usr/sbin/sshd -D -e

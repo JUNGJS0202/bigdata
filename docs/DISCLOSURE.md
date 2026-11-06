@@ -4,7 +4,24 @@ TPCx-IoT 규격 2.4·6.4에 따라 기본값에서 바꾼 설정을 모두 공�
 모든 변경은 Run 1 시작 전에 적용하며, Run 사이에는 바꾸지 않습니다.
 기본값은 Hadoop 2.7.7, HBase 1.2.12, ZooKeeper 3.4.14의 배포본 설정 파일과 소스 기준입니다.
 
-현재 값은 로컬 리허설 기준입니다. AWS 측정에서 값이 바뀌면 이 문서를 갱신합니다(`AWS_MIGRATION.md` 참고).
+현재 `aws/main`의 적용값은 아래 AWS 표를 우선합니다. 이후 절의 기존 표는 로컬 리허설 기준선이며 비교 목적으로 남깁니다. 실행 절차는 [m7i8xlarge.md](m7i8xlarge.md)를 참고합니다.
+
+## AWS M7i 8xlarge 적용값 (예비 측정)
+
+| 항목 | AWS 적용값 |
+|---|---|
+| 인스턴스·worker | M7i 8xlarge 32 vCPU / 128 GiB, worker 4개 |
+| 컨테이너 메모리 한도 | master 8g, worker 각 16g, driver 24g, Prometheus 2g, Grafana 512m, node-exporter 256m, cAdvisor 512m |
+| CPU | `.env.aws`의 호스트별 SMT 코어 집합; SUT 22 / driver 8 / 모니터링 2 vCPU 권장 |
+| 데몬 heap (Xms/Xmx) | NN 1g/2g, DN 512m/1g, HM 1g/2g, RS 6g/6g, ZK 256m/512m; 기존 JMX 유지 |
+| driver | JAVA_TOOL_OPTIONS=-Xms256m -Xmx1g, SSH 전달; CLI 명시 옵션은 우선 가능 |
+| Kit | clients=1, JVM=8, threads=10, warmup=10,000,000, measurement=10,000,000 |
+| 리전 / flush | 2048 MiB / 128 MiB |
+| 복제·디스크 | 복제 2; master 및 각 worker 독립 EBS, 결과·모니터링 EBS; Kit 전체 작업본 영속화 |
+| 모니터링 | scrape 10s, node-exporter 호스트 rootfs 추가, 관리자 비밀번호 필수 |
+
+위 레코드 수는 1800초를 보장하지 않습니다. 실제 AWS 측정 전이며 성능 결과나 규격 인증을 주장하지 않습니다. worker 6개 실험에서는 각 12g로 변경하고 실제 실험값을 추가 기록합니다.
+
 
 ## 1. TPCx-IoT 키트
 

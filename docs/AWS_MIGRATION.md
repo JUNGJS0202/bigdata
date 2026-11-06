@@ -3,11 +3,13 @@
 로컬 `main`의 값은 그대로 두고, AWS 측정 브랜치에서 아래 항목을 바꿉니다.
 바꾼 값은 `DISCLOSURE.md`에도 반영합니다.
 
+현재 `aws/main`에는 M7i 8xlarge·worker 4개 초기 구성을 적용했습니다. **실제 적용값과 실행 명령은 [m7i8xlarge.md](m7i8xlarge.md)**를 따릅니다. 아래 표의 로컬 값과 YAML은 이전 계획을 설명하는 템플릿입니다. 현재 파일의 값이 아닙니다.
+
 ## 1. AWS 환경 준비
 
 | 항목 | 변경 내용 |
 |---|---|
-| 인스턴스 | amd64와 ARM64(Graviton) 모두 동작 확인됨. Graviton은 Hadoop 네이티브 라이브러리가 없어 short-circuit read 사용 불가 |
+| 인스턴스 | 이번 구성은 amd64 M7i. 로컬 ARM 검증은 AWS Graviton 검증을 의미하지 않음 |
 | Docker | Docker Engine 27.x + Compose v2.17 이상 |
 | 보안 그룹 | 인바운드는 SSH만 허용 |
 | EBS | master 1개, worker마다 1개, Prometheus·로그용 1개. worker끼리 EBS를 공유하지 않음(복제본 2벌이 같은 매체에 놓이지 않도록) |
@@ -85,7 +87,8 @@ services:
 
 ```
 레코드 수     ≥ 처리량(레코드/초) × 1800초 × 여유          ← 4장의 스케일 팩터 규칙도 확인
-행 크기       ≈ hdfs dfs -du -s /hbase/data/default/usertable ÷ 행 수 ÷ 2(복제)
+논리 행 크기  ≈ hdfs dfs -du -s 출력의 첫 번째(논리 바이트) 열 ÷ 실제 행 수
+               복제 반영 공간 열을 사용하는 경우에만 복제 수로 나눔
 Run당 데이터량 ≈ (워밍업 + 측정) 레코드 수 × 행 크기
 분할 크기     ≈ Run당 데이터량 ÷ (RegionServer 수 × RegionServer당 목표 리전 수 수십 개)
 flush 크기    ≈ RegionServer 힙에 맞춰 64~128 MiB

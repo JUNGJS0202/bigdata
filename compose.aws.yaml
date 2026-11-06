@@ -1,0 +1,45 @@
+# m7i.8xlarge / 4 workers. Use scripts/aws.sh so mounts are checked before startup.
+services:
+  master:
+    mem_limit: 8g
+    cpuset: "${AWS_SUT_CPUSET:?Set AWS_SUT_CPUSET in .env.aws}"
+    environment:
+      JVMFLAGS: -Xms256m -Xmx512m
+    volumes:
+      - /srv/bigdata/master:/data
+  worker:
+    scale: ${AWS_WORKERS:-4}
+    mem_limit: ${AWS_WORKER_MEMORY:-16g}
+    cpuset: "${AWS_SUT_CPUSET:?Set AWS_SUT_CPUSET in .env.aws}"
+    command: ["worker", "2048", "128"]
+    volumes:
+      - /srv/bigdata/worker-root:/data
+  driver:
+    mem_limit: 24g
+    cpuset: "${AWS_DRIVER_CPUSET:?Set AWS_DRIVER_CPUSET in .env.aws}"
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms256m -Xmx1g
+    volumes:
+      # Entire working copy persists, including top-level result files and logs/.
+      - /srv/bigdata/observability/kit-work:/opt/tpcx-iot
+  prometheus:
+    mem_limit: 2g
+    cpuset: "${AWS_MONITOR_CPUSET:?Set AWS_MONITOR_CPUSET in .env.aws}"
+    volumes:
+      - /srv/bigdata/observability/prometheus:/prometheus
+  grafana:
+    mem_limit: 512m
+    cpuset: "${AWS_MONITOR_CPUSET:?Set AWS_MONITOR_CPUSET in .env.aws}"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD:?Set a new password in .env.aws}"
+    volumes:
+      - /srv/bigdata/observability/grafana:/var/lib/grafana
+  node-exporter:
+    mem_limit: 256m
+    cpuset: "${AWS_MONITOR_CPUSET:?Set AWS_MONITOR_CPUSET in .env.aws}"
+    command: [--path.procfs=/host/proc, --path.sysfs=/host/sys, --path.rootfs=/rootfs]
+    volumes:
+      - /:/rootfs:ro,rslave
+  cadvisor:
+    mem_limit: 512m
+    cpuset: "${AWS_MONITOR_CPUSET:?Set AWS_MONITOR_CPUSET in .env.aws}"
