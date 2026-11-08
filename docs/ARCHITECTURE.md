@@ -12,7 +12,7 @@
 | AWS 측정 | EC2 **한 대**에서 같은 Compose 구성 사용 | 구성이 단순하고, 같은 vCPU 기준 비용은 여러 대와 비슷. `cpuset`으로 SUT·driver·모니터링 코어를 나누고 DataNode마다 별도 EBS를 붙여 보완 |
 | EKS 미사용 | Kubernetes를 쓰지 않음 | 파드 자동 재시작이 규격의 "실행 중 재시작 금지"(2.3)와 충돌하고 학습 비용이 큼 |
 
-EC2 한 대 구성은 노드 장애와 실제 네트워크 비용을 반영하지 못합니다. 이 점은 보고서의 한계로 명시합니다(11절).
+EC2 한 대 구성은 노드 장애와 실제 네트워크 비용을 반영하지 못합니다. 이 점은 보고서의 한계로 명시합니다(10절).
 
 ## 2. 설계에 영향을 준 규격 조항
 
@@ -135,7 +135,7 @@ Apache 배포본 3개는 공식 SHA-512를 저장소에 고정해 압축 해제 
 - **파라미터**: `config/driver/`의 파일이 같은 이름의 키트 파일을 덮어씁니다(`Benchmark_Parameters.sh`, `client_driver_host_list.txt`). `clush-groups.cfg`는 clush 설정으로 따로 씁니다.
 - **HBase 접속 설정**: 키트 런처는 `<binding>/conf`를 클래스패스 맨 앞에 넣습니다. 여기에 `hbase-site.xml`이 없으면 ZooKeeper 주소가 localhost가 되므로 `hbase12-binding/conf/`에 배치합니다.
 - **SSH**: `TPCx-IoT-master.sh`는 드라이버가 한 대여도 `scp`, `clush`로 자기 자신에게 접속합니다. driver 안에서 sshd를 실행하고 root 키 쌍을 만들어 자기 자신을 등록합니다. 비밀번호 로그인은 끄고 포트는 외부에 열지 않습니다. ssh 세션은 Docker `ENV`를 물려받지 않으므로 `PATH`, `JAVA_HOME` 등을 `/etc/environment`로 전달합니다.
-- **클라이언트 설정 보정** (driver만, SUT 설정은 그대로. 9절 참고):
+- **클라이언트 설정 보정** (driver만, SUT 설정은 그대로. 근거는 `DISCLOSURE.md` 6절):
   - `fs.defaultFS=file:///` (driver의 `hbase-site.xml`): RowCounter 로컬 모드 실패 우회
   - `hbase.use.dynamic.jars=false`: 바인딩의 HDFS 추가 JAR 탐색 경고 제거
   - `log4j.logger.org.apache.hadoop.mapred.Task=WARN`: 작업별 `ROWS=` 중복 출력 방지
@@ -157,11 +157,12 @@ Apache 배포본 3개는 공식 SHA-512를 저장소에 고정해 압축 해제 
 
 1. driver 중지
 2. `hbase master stop`으로 HBase 클러스터 종료. HMaster가 모든 RegionServer에 리전 이동 없이 flush 후 종료를 지시
-3. RegionServer·HMaster가 코드 0으로 끝나면 각 컨테이너가 DataNode·NameNode·ZooKeeper를 정리하고 코드 0으로 종료
-4. 남은 컨테이너(모니터링) 중지
+3. HMaster와 모든 RegionServer 프로세스가 끝날 때까지 대기. 이 동안 DataNode·NameNode·ZooKeeper는 계속 실행
+4. 컨테이너 중지로 HDFS·ZooKeeper·모니터링을 내림. master·worker는 코드 0으로 종료
 
 `docker compose stop`만 쓰면 worker들이 동시에 내려가면서 RegionServer가 개별 종료로 처리되고(리전 재배치 시도), 먼저 꺼진 DataNode 때문에 다른 RegionServer의 flush가 막혀 종료 유예 시간(60초)을 넘기고 강제 종료(exit 137)될 수 있었습니다.
-`start-node.sh`는 HBase 프로세스가 코드 0으로 끝나면 정상 종료(0), 다른 프로세스가 먼저 끝나거나 비정상 종료하면 실패(1)로 처리합니다.
+`start-node.sh`는 HBase 프로세스가 코드 0으로 끝나도 HDFS·ZooKeeper를 바로 내리지 않고 컨테이너 중지를 기다립니다. 다른 프로세스가 먼저 끝나거나 비정상 종료하면 실패(1)로 처리합니다.
+처음 버전(PR9)은 RegionServer가 끝나면 그 worker의 DataNode도 바로 내렸습니다. 리전이 한 worker에 몰린 상태(11-08 실행)에서는 다른 worker들이 먼저 내려가면서 Docker DNS에서 이름까지 사라져, 마지막 RegionServer가 flush 중 복제 파이프라인을 만들지 못하고(`UnresolvedAddressException`) 코드 1로 끝났습니다. 그래서 HBase 전체가 끝난 뒤에 HDFS를 내리도록 바꿨습니다.
 
 ## 6. 데이터 흐름
 
