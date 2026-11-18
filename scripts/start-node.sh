@@ -69,15 +69,21 @@ else
   hbase regionserver start & pids+=($!)
 fi
 # 마지막에 띄운 HBase 프로세스(HMaster·RegionServer)가 코드 0으로 끝나면 클러스터 정상 종료
-# (scripts/stop-cluster.sh의 hbase master stop)로 보고, 나머지 서비스를 정리한 뒤 0으로 끝낸다.
+# (scripts/stop-cluster.sh의 hbase master stop)로 본다. 이때 HDFS·ZooKeeper는 내리지 않는다.
+# 다른 RegionServer가 아직 flush 중일 수 있기 때문이다(DataNode가 먼저 내려가면 복제 파이프라인이 끊김).
+# 나머지 서비스는 컨테이너 중지(SIGTERM)로 내리고 0으로 끝낸다.
 # 다른 프로세스가 먼저 끝나거나 비정상 종료하면 1로 끝낸다(재시작하지 않음, 규격 2.3).
 set +e
 wait -n -p exited_pid "${pids[@]}"
 status=$?
 set -e
 if [[ ${exited_pid:-} == "${pids[${#pids[@]}-1]}" ]] && (( status == 0 )); then
-  echo "HBase stopped normally; stopping the remaining services"
-  exit 0
+  echo "HBase stopped normally; keeping HDFS/ZooKeeper running until the container is stopped"
+  unset 'pids[${#pids[@]}-1]'
+  set +e
+  wait -n -p exited_pid "${pids[@]}"
+  status=$?
+  set -e
 fi
 echo "Process exited unexpectedly (pid=${exited_pid:-unknown}, status=$status)" >&2
 exit 1
