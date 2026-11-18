@@ -1035,6 +1035,52 @@
       }
     },
     {
+      "type": "timeseries",
+      "title": "worker CPU 스로틀링 발생 비율",
+      "id": 34,
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 50
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "100 * sum by (name) (rate(container_cpu_cfs_throttled_periods_total{name=~\"bigdata-hbase-worker-[0-9]+\"}[1m])) / sum by (name) (rate(container_cpu_cfs_periods_total{name=~\"bigdata-hbase-worker-[0-9]+\"}[1m]))",
+          "legendFormat": "{{name}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "description": "최근 1분 CPU 할당 주기 중 스로틀링이 발생한 주기의 비율입니다. 실행시간 손실률이 아닙니다. CPU 사용량과 함께 확인하세요. No data는 0%가 아니며 cAdvisor의 CFS 지표 수집 여부를 확인해야 합니다."
+    },
+    {
       "type": "row",
       "title": "JVM",
       "collapsed": false,
@@ -1043,7 +1089,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 50
+        "y": 57
       },
       "panels": []
     },
@@ -1059,7 +1105,7 @@
         "h": 7,
         "w": 12,
         "x": 0,
-        "y": 51
+        "y": 58
       },
       "targets": [
         {
@@ -1102,7 +1148,7 @@
         "h": 7,
         "w": 12,
         "x": 12,
-        "y": 51
+        "y": 58
       },
       "targets": [
         {
@@ -1142,7 +1188,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 58
+        "y": 65
       },
       "panels": []
     },
@@ -1158,7 +1204,7 @@
         "h": 7,
         "w": 8,
         "x": 0,
-        "y": 59
+        "y": 66
       },
       "targets": [
         {
@@ -1201,7 +1247,7 @@
         "h": 7,
         "w": 8,
         "x": 8,
-        "y": 59
+        "y": 66
       },
       "targets": [
         {
@@ -1244,7 +1290,7 @@
         "h": 7,
         "w": 8,
         "x": 16,
-        "y": 59
+        "y": 66
       },
       "targets": [
         {

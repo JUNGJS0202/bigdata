@@ -7,6 +7,8 @@
 bash scripts/aws.sh experiment experiments/pilot-w2.env
 ```
 
+worker 6개를 고정하고 SF를 2배씩 늘리는 별도 실험은 [AWS_SF_EXPERIMENTS.md](AWS_SF_EXPERIMENTS.md)를 참고합니다.
+
 ## 1. 실험 설계 요약
 
 | 구분 | 내용 |

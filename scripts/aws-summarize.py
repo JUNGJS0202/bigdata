@@ -4,6 +4,7 @@
   tee <kit결과폴더> <키트 logs 폴더>   키트 콘솔을 원본·타임스탬프본으로 저장하고, Run마다 db*.dat를 보존
   prom <실험폴더>                      측정 구간의 Prometheus 지표를 대시보드 쿼리 그대로 JSON으로 저장
   summary <실험폴더>                   실험 하나 요약(Markdown, summary.json 함께 저장)
+  compare-sf <실험폴더>...             worker=6 고정 SF 증가 비교표
   compare <실험폴더>...                weak scaling 비교표(IoTps, 확장 효율, 지연)
 """
 import glob
@@ -272,6 +273,31 @@ def cmd_compare(dirs):
     print('Run 1과 Run 2의 차이가 측정 편차입니다. 구성 간 차이가 이보다 작으면 의미 있는 차이로 보기 어렵습니다.')
 
 
+def cmd_compare_sf(dirs):
+    summaries = [summarize(Path(d)) for d in dirs]
+    if any(s['workers'] != 6 for s in summaries):
+        raise SystemExit('compare-sf requires worker=6 results.')
+    # Changing client concurrency or split policy confounds the SF comparison.
+    keys = ('NUM_INSTANCES_PER_CLIENT', 'AWS_SPLIT_MIB', 'AWS_FLUSH_MIB',
+            'AWS_WORKER_CPUS', 'AWS_WORKER_MEMORY', 'AWS_MASTER_CPUS')
+    configs = {tuple(s['params'].get(k) for k in keys) for s in summaries}
+    if len(configs) != 1:
+        raise SystemExit('SF series has different JVM/split/flush/resource settings.')
+    print('| 실험 | SF | 워밍업 건수 | Run | 워밍업 초 | 측정 초 | 계산 IoTps | p99 최대 ms | 시간 조건 |')
+    print('|---|---:|---:|---:|---:|---:|---:|---:|---|')
+    for s in sorted(summaries, key=lambda s: s['records']):
+        for r in s['runs']:
+            latency = r.get('latency') or {}
+            print(f"| {s['params'].get('EXPERIMENT_NAME', s['run_dir'])} | {s['records']} | "
+                  f"{s['warmup_records']} | {r['run']} | {fmt(r['warmup_s'])} | {fmt(r['run_s'])} | "
+                  f"{fmt(r['iotps_calc'])} | {fmt(latency.get('p99_ms_max'))} | "
+                  f"{'충족' if r['both_ge_1800'] else '미충족'} |")
+        if not s['runs'] or s['failed'] or s['validation_failures']:
+            print(f"\n주의: {s['run_dir']} 결과 누락/실패 표시 — 원본 로그 확인.\n")
+    print('\n시간 조건은 성공 판정이 아닙니다. 행 수·복제 검증과 원본 로그를 확인하세요. '
+          'SF와 워밍업 크기가 함께 증가하는 실험이며 weak-scaling 효율은 계산하지 않습니다.')
+
+
 def main(argv):
     if len(argv) >= 3 and argv[0] == 'tee':
         cmd_tee(argv[1], argv[2])
@@ -279,6 +305,8 @@ def main(argv):
         cmd_prom(argv[1])
     elif len(argv) == 2 and argv[0] == 'summary':
         cmd_summary(argv[1])
+    elif len(argv) >= 2 and argv[0] == 'compare-sf':
+        cmd_compare_sf(argv[1:])
     elif len(argv) >= 2 and argv[0] == 'compare':
         cmd_compare(argv[1:])
     else:
