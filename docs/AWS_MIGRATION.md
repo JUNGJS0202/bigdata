@@ -3,7 +3,7 @@
 로컬 `main`의 값은 그대로 두고, AWS 측정 브랜치에서 아래 항목을 바꿉니다.
 바꾼 값은 `DISCLOSURE.md`에도 반영합니다.
 
-현재 `aws/main`에는 M7i 8xlarge·worker 4개 초기 구성을 적용했습니다. **실제 적용값과 실행 명령은 [m7i8xlarge.md](m7i8xlarge.md)**를 따릅니다. 아래 표의 로컬 값과 YAML은 이전 계획을 설명하는 템플릿입니다. 현재 파일의 값이 아닙니다.
+현재 `aws/main`에는 M7i 8xlarge 확장성 실험 구성(worker 2·4·6, worker당 CPU 3·메모리 12g 고정)을 적용했습니다. **환경 구성은 [AWS_SETUP.md](AWS_SETUP.md), 실험 실행은 [AWS_EXPERIMENTS.md](AWS_EXPERIMENTS.md)**를 따릅니다. 아래 표의 로컬 값과 YAML은 이전 계획을 설명하는 템플릿입니다. 현재 파일의 값이 아닙니다.
 
 ## 1. AWS 환경 준비
 
