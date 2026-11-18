@@ -44,7 +44,7 @@ EC2 → 인스턴스 시작:
 | 항목 | 값 |
 |---|---|
 | 이름 | `bigdata-tpcx-iot` |
-| AMI | Ubuntu Server 22.04 LTS (HVM), SSD Volume Type, **64-bit (x86)** |
+| AMI | Ubuntu Server 24.04 LTS (HVM), SSD Volume Type, **64-bit (x86)** |
 | 인스턴스 유형 | `m7i.8xlarge` |
 | 키 페어 | 1절에서 만든 키 |
 | 네트워크 | 기본 VPC, 퍼블릭 서브넷, 퍼블릭 IP 자동 할당 활성화 |
