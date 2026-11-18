@@ -4,23 +4,23 @@ TPCx-IoT 규격 2.4·6.4에 따라 기본값에서 바꾼 설정을 모두 공�
 모든 변경은 Run 1 시작 전에 적용하며, Run 사이에는 바꾸지 않습니다.
 기본값은 Hadoop 2.7.7, HBase 1.2.12, ZooKeeper 3.4.14의 배포본 설정 파일과 소스 기준입니다.
 
-현재 `aws/main`의 적용값은 아래 AWS 표를 우선합니다. 이후 절의 기존 표는 로컬 리허설 기준선이며 비교 목적으로 남깁니다. 실행 절차는 [m7i8xlarge.md](m7i8xlarge.md)를 참고합니다.
+현재 `aws/main`의 적용값은 아래 AWS 표를 우선합니다. 이후 절의 기존 표는 로컬 리허설 기준선이며 비교 목적으로 남깁니다. 환경 구성은 [AWS_SETUP.md](AWS_SETUP.md), 실험 실행은 [AWS_EXPERIMENTS.md](AWS_EXPERIMENTS.md)를 참고합니다.
 
-## AWS M7i 8xlarge 적용값 (예비 측정)
+## AWS M7i 8xlarge 적용값 (확장성 실험, weak scaling)
 
 | 항목 | AWS 적용값 |
 |---|---|
-| 인스턴스·worker | M7i 8xlarge 32 vCPU / 128 GiB, worker 4개 |
-| 컨테이너 메모리 한도 | master 8g, worker 각 16g, driver 24g, Prometheus 2g, Grafana 512m, node-exporter 256m, cAdvisor 512m |
-| CPU | `.env.aws`의 호스트별 SMT 코어 집합; SUT 22 / driver 8 / 모니터링 2 vCPU 권장 |
+| 인스턴스·worker | M7i 8xlarge 32 vCPU / 128 GiB, worker 2·4·6개 (실험별) |
+| 컨테이너 메모리 한도 | master 8g, worker 각 12g(모든 실험 동일), driver 24g, Prometheus 2g, Grafana 512m, node-exporter 256m, cAdvisor 512m |
+| CPU | `.env.aws`의 호스트별 SMT 코어 집합; SUT 22 / driver 8 / 모니터링 2 vCPU 권장. SUT 안에서 CFS 쿼터 master 2, worker 각 3(모든 실험 동일) |
 | 데몬 heap (Xms/Xmx) | NN 1g/2g, DN 512m/1g, HM 1g/2g, RS 6g/6g, ZK 256m/512m; 기존 JMX 유지 |
 | driver | JAVA_TOOL_OPTIONS=-Xms256m -Xmx1g, SSH 전달; CLI 명시 옵션은 우선 가능 |
-| Kit | clients=1, JVM=8, threads=10, warmup=10,000,000, measurement=10,000,000 |
-| 리전 / flush | 2048 MiB / 128 MiB |
-| 복제·디스크 | 복제 2; master 및 각 worker 독립 EBS, 결과·모니터링 EBS; Kit 전체 작업본 영속화 |
+| Kit | clients=1, threads=10. JVM 수·워밍업·측정 레코드 수는 실험 파일(`experiments/*.env`) 값. 측정 레코드 = worker당 레코드 × worker 수. 실제 값은 각 결과의 `kit/Benchmark_Parameters.sh` |
+| 리전 / flush | 실험 파일의 `AWS_SPLIT_MIB` / `AWS_FLUSH_MIB` (weak scaling 세 구성은 같은 값) |
+| 복제·디스크 | 복제 2; master 및 worker 6개 각각 독립 EBS(gp3 3000 IOPS / 125 MiB/s, 동일), 결과·모니터링 EBS; Kit 전체 작업본 영속화 |
 | 모니터링 | scrape 10s, node-exporter 호스트 rootfs 추가, 관리자 비밀번호 필수 |
 
-위 레코드 수는 1800초를 보장하지 않습니다. 실제 AWS 측정 전이며 성능 결과나 규격 인증을 주장하지 않습니다. worker 6개 실험에서는 각 12g로 변경하고 실제 실험값을 추가 기록합니다.
+실험마다 실제 적용값(컨테이너 자원, JVM 명령행, 키트 파라미터, EBS 볼륨 ID, 인스턴스 정보)은 결과 폴더의 `meta/`와 `kit/Benchmark_Parameters.sh`에 자동으로 기록됩니다. 성능 결과나 규격 인증을 주장하지 않습니다.
 
 
 ## 1. TPCx-IoT 키트
@@ -70,7 +70,7 @@ TPCx-IoT 규격 2.4·6.4에 따라 기본값에서 바꾼 설정을 모두 공�
 | `HBASE_HEAPSIZE` | 미지정 (JVM 기본값) | 768 MB | `hbase-env.sh` | HMaster·RegionServer 공통 힙. 로컬 메모리 한도 |
 | `HBASE_MASTER_OPTS` | 미지정 | `-javaagent:…jmx_prometheus_javaagent.jar=7073:…` | `hbase-env.sh` | 모니터링 지표 노출 (jmx_exporter 1.7.0) |
 | `HBASE_REGIONSERVER_OPTS` | 미지정 | `-javaagent:…jmx_prometheus_javaagent.jar=7075:…` | `hbase-env.sh` | 모니터링 지표 노출 (jmx_exporter 1.7.0) |
-| `hbase.regionserver.region.split.policy` | `IncreasingToUpperBoundRegionSplitPolicy` | `ConstantSizeRegionSplitPolicy` | `prepare-worker.sh` (worker) | 키트의 `truncate`가 사전 분할을 지우므로, 크기 기준 자동 분할로 리전을 여러 worker에 나눔 |
+| `hbase.regionserver.region.split.policy` | `IncreasingToUpperBoundRegionSplitPolicy` | `ConstantSizeRegionSplitPolicy` | `prepare-worker.sh` (worker) | 키트의 `truncate`가 사전 분할을 지우므로, 크기 기준 자동 분할로 리전을 나누고 HMaster balancer가 여러 worker에 분산 |
 | `hbase.hregion.max.filesize` | 10 GiB | 16 MiB | `compose.yaml` worker 2번째 인자 | 로컬의 작은 데이터량에서도 분할이 일어나도록 함 |
 | `hbase.hregion.max.filesize.jitter` | 0.25 | 0 | `prepare-worker.sh` | 분할 기준을 무작위 변동 없이 고정 |
 | `hbase.hregion.memstore.flush.size` | 128 MiB | 8 MiB (분할 기준의 절반) | `prepare-worker.sh`, `compose.yaml` worker 3번째 인자(선택) | 분할 기준보다 먼저 flush되도록 함. 작은 힙 기준 |

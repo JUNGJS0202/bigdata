@@ -21,3 +21,6 @@ downloads/*
 
 # AWS host-specific CPU allocation and credentials
 .env.aws
+
+# Python bytecode (scripts/*.py)
+__pycache__/

@@ -1,5 +1,10 @@
 # M7i 8xlarge AWS 실행 구성
 
+> **현재 기준 문서**: 환경 구성은 [AWS_SETUP.md](AWS_SETUP.md), 실험 실행·결과 보존은 [AWS_EXPERIMENTS.md](AWS_EXPERIMENTS.md)를 따릅니다.
+> 확장성 실험(weak scaling)을 위해 다음이 바뀌었습니다: worker 2~6개, worker당 CPU 쿼터 3·메모리 12g 고정(`AWS_WORKER_CPUS`, `AWS_WORKER_MEMORY`),
+> master CPU 쿼터 2, 분할·flush 크기와 키트 레코드 수는 실험 파일(`experiments/*.env`)에서 지정, worker EBS 6개를 처음부터 연결.
+> 이 문서는 초기 구성(worker 4 × 16g)의 기록으로 남깁니다.
+
 `aws/main`의 AWS 예비 측정 구성이다. 인스턴스는 **m7i.8xlarge (32 vCPU, 128 GiB), Ubuntu 22.04 amd64**, worker 4개로 시작한다. Kit 원본 Java/셸 코드는 변경하지 않는다. 아직 AWS 실측 전이며, 현재 레코드 수는 정식 측정 시간이나 규격 적합성을 보장하지 않는다.
 
 ## 변경 내역
@@ -126,7 +131,7 @@ bash scripts/aws.sh stop
 bash scripts/aws.sh ps -a
 ```
 
-기존 PR9의 HBase 정상 종료 절차를 AWS Compose 문맥으로 실행한다. 타임아웃에 따른 강제 종료 메시지가 있으면 로그를 조사한다. EC2 중지는 컨테이너 종료 확인 후 수행한다. EBS는 중지 후에도 유지되지만 저장 비용은 계속 발생한다. 재시작 후 모든 EBS가 원래 경로에 마운트됐는지 확인하고 `preflight`, `up -d`를 실행한다. `down -v`, 볼륨 삭제·포맷은 정상 종료 절차가 아니다.
+PR13의 HBase 정상 종료 절차(HBase가 모두 끝난 뒤 HDFS·ZooKeeper 중지)를 AWS Compose 문맥으로 실행한다. 타임아웃에 따른 강제 종료 메시지가 있으면 로그를 조사한다. EC2 중지는 컨테이너 종료 확인 후 수행한다. EBS는 중지 후에도 유지되지만 저장 비용은 계속 발생한다. 재시작 후 모든 EBS가 원래 경로에 마운트됐는지 확인하고 `preflight`, `up -d`를 실행한다. `down -v`, 볼륨 삭제·포맷은 정상 종료 절차가 아니다.
 
 ## 6. worker 6개 비교 실험
 

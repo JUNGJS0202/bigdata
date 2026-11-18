@@ -15,9 +15,10 @@ def require(ok, message):
 
 require(platform.system() == 'Linux' and platform.machine() == 'x86_64',
         'Run on the amd64 AWS Linux host.')
-n = int(os.environ.get('AWS_WORKERS', '4'))
-require(3 <= n <= 6, 'Supported worker count is 3..6; update monitoring and budgets beyond 6.')
-m = re.fullmatch(r'(\d+)g', os.environ.get('AWS_WORKER_MEMORY', '16g'))
+n = int(os.environ.get('AWS_WORKERS', '6'))
+# 복제 2(규격 2.2)에는 worker 2개면 충분하다. 7개 이상은 Prometheus 대상과 메모리 예산을 다시 잡아야 한다.
+require(2 <= n <= 6, 'Supported worker count is 2..6; update monitoring and budgets beyond 6.')
+m = re.fullmatch(r'(\d+)g', os.environ.get('AWS_WORKER_MEMORY', '12g'))
 require(m is not None and int(m[1]) >= 10, 'Worker memory must be >=10g (7 GiB daemon heaps plus overhead).')
 mem_kib = int(re.search(r'MemTotal:\s+(\d+)', Path('/proc/meminfo').read_text())[1])
 require(8 + n * int(m[1]) + 24 + 3.25 + 16 <= mem_kib / 1024**2,
@@ -40,6 +41,21 @@ for name in ('AWS_SUT_CPUSET', 'AWS_DRIVER_CPUSET', 'AWS_MONITOR_CPUSET'):
     require(all(not chosen & siblings or siblings <= chosen for siblings in cores.values()),
             name + ': keep SMT siblings together.')
     used |= chosen
+    if name == 'AWS_SUT_CPUSET':
+        sut_cpus = len(chosen)
+# worker 복제본은 SUT cpuset을 함께 쓰므로, cpus 쿼터 합이 cpuset 안에 들어가야 worker당 CPU가 실제로 보장된다.
+def cpu_quota(var, default):
+    raw = os.environ.get(var, default)
+    require(re.fullmatch(r'\d+(\.\d+)?', raw) is not None and float(raw) > 0, var + ' must be a positive number.')
+    return float(raw)
+worker_cpus = cpu_quota('AWS_WORKER_CPUS', '3')
+master_cpus = cpu_quota('AWS_MASTER_CPUS', '2')
+require(master_cpus + n * worker_cpus <= sut_cpus,
+        f'CPU quota {master_cpus:g} + {n}x{worker_cpus:g} exceeds AWS_SUT_CPUSET ({sut_cpus} vCPU).')
+split = os.environ.get('AWS_SPLIT_MIB', '2048')
+flush = os.environ.get('AWS_FLUSH_MIB', '128')
+require(split.isdigit() and flush.isdigit() and 0 < int(flush) < int(split),
+        'AWS_SPLIT_MIB and AWS_FLUSH_MIB must be integers with flush < split.')
 require(Path('kit/TPCx-IoT_Tools_v2.1.2/TPCx-IoT-master.sh').is_file(), 'Original Kit is missing.')
 paths = ['/srv/bigdata/master', '/srv/bigdata/observability'] + [
     f'/srv/bigdata/worker-root/workers/bigdata-hbase-worker-{i}' for i in range(1, n + 1)]
@@ -55,4 +71,5 @@ for path in paths:
     disks |= parents
 for name in ('kit-work', 'prometheus', 'grafana'):
     require(Path('/srv/bigdata/observability', name).is_dir(), 'Create observability/' + name + ' first.')
-print(f'AWS preflight OK: {n} workers, distinct mounted disks, CPU topology and memory budget checked.')
+print(f'AWS preflight OK: {n} workers x ({worker_cpus:g} CPU, {m[1]}g), master {master_cpus:g} CPU in {sut_cpus} SUT vCPU; '
+      'distinct mounted disks, CPU topology and memory budget checked.')

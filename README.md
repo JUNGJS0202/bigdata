@@ -3,7 +3,7 @@
 빅데이터 수업 팀 과제 저장소입니다. TPC의 IoT 게이트웨이 벤치마크인 **TPCx-IoT 2.1.2**를 실행할 HBase 클러스터를 Docker Compose로 설계·구축합니다.
 
 - **main 브랜치**: 로컬에서 리허설할 수 있는 설계·구축 완성본입니다.
-- **AWS 성능 측정**: main을 기준으로 별도 브랜치를 만들어 EC2 한 대(리눅스)에서 진행합니다.
+- **aws/main 브랜치(현재)**: main에 AWS 측정 설정을 더한 브랜치입니다. EC2 한 대(리눅스)에서 확장성 실험을 합니다. main에 합치지 않습니다.
 
 클러스터는 master 1개(NameNode, HMaster, ZooKeeper), worker N개(DataNode, RegionServer, 기본 3개), driver 1개(TPCx-IoT 키트)로 구성됩니다.
 선택적으로 모니터링(Prometheus, Grafana, node-exporter, cAdvisor, jmx_exporter)을 함께 띄울 수 있습니다.
@@ -15,9 +15,20 @@
 |---|---|
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | 전체 아키텍처, 설계 결정과 근거, 규격 대응, 검증 결과, 한계. 처음 보는 사람은 여기서 시작 |
 | [`docs/RUN_GUIDE.md`](docs/RUN_GUIDE.md) | 로컬 실행 방법: 준비, 실행, 점검, 키트 실행, 모니터링, 종료·초기화 |
-| [`docs/AWS_MIGRATION.md`](docs/AWS_MIGRATION.md) | AWS로 옮길 때 바꿔야 할 파일과 값 |
 | [`docs/DISCLOSURE.md`](docs/DISCLOSURE.md) | 기본값에서 바꾼 설정 목록 (규격 2.4·6.4 공시 대상) |
 | `docs/PR1.md` ~ `docs/PR8.md` | PR별 작업 기록과 당시 검증 결과 |
+
+## AWS에서 실행할 때
+
+아래 순서로 보면 됩니다.
+
+| 문서 | 내용 |
+|---|---|
+| [`docs/AWS_SETUP.md`](docs/AWS_SETUP.md) | EC2·EBS·Docker 환경 구성 (처음 한 번, 수동) |
+| [`docs/AWS_EXPERIMENTS.md`](docs/AWS_EXPERIMENTS.md) | 실험 실행과 결과 보존 (`scripts/aws.sh experiment`) |
+| [`docs/DISCLOSURE.md`](docs/DISCLOSURE.md) | AWS 적용값 공시 (맨 위 AWS 표) |
+| [`docs/AWS_MIGRATION.md`](docs/AWS_MIGRATION.md) | 로컬 대비 바뀐 항목과 값 계산 기준 |
+| [`docs/m7i8xlarge.md`](docs/m7i8xlarge.md) | 초기 AWS 구성(worker 4개) 기록 |
 
 ## 저장소 구조
 
@@ -38,7 +49,12 @@
 │   ├── start-driver.sh     # driver 기동 (키트 작업본, SSH, 클라이언트 설정)
 │   ├── smoke-test.sh       # 기본 동작 점검
 │   ├── cluster-status.sh   # 리전 배치·요청 수 조회
-│   └── stop-cluster.sh     # 정상 종료
+│   ├── stop-cluster.sh     # 정상 종료
+│   ├── aws.sh              # (aws) AWS Compose 문맥 래퍼: preflight, up, experiment, compare …
+│   ├── aws-preflight.py    # (aws) CPU·메모리·EBS 마운트 사전 점검
+│   ├── aws-experiment.sh   # (aws) 실험 파일 기반 실행·결과 보존
+│   └── aws-summarize.py    # (aws) 결과 요약·비교, Prometheus 지표 내보내기
+├── experiments/            # (aws) 실험 파일 (pilot-*, weak-w2/w4/w6)
 ├── docs/                   # 위 문서들
 └── kit/                    # TPCx-IoT 키트 (저장소에 포함하지 않음)
 ```

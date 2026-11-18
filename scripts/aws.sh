@@ -16,8 +16,11 @@ case "${1:-}" in
     python3 scripts/aws-preflight.py
     exec docker compose --profile monitoring "$@" ;;
   stop) exec bash scripts/stop-cluster.sh ;;
+  experiment) shift; exec bash scripts/aws-experiment.sh "$@" ;;
+  summarize) shift; for d in "$@"; do python3 scripts/aws-summarize.py summary "$d"; done ;;
+  compare) shift; exec python3 scripts/aws-summarize.py compare "$@" ;;
   smoke) exec bash scripts/smoke-test.sh ;;
   status) exec bash scripts/cluster-status.sh ;;
-  '') echo 'Usage: bash scripts/aws.sh {preflight|up -d --build|ps|smoke|status|stop|exec ...|config ...}' ;;
+  '') echo 'Usage: bash scripts/aws.sh {preflight|up -d --build|ps|smoke|status|stop|experiment [--yes] <file>...|summarize <run>...|compare <run>...|exec ...|config ...}' ;;
   *) exec docker compose --profile monitoring "$@" ;;
 esac

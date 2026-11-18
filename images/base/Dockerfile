@@ -15,9 +15,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends dnsutils util-l
 # jmx_exporter Java 에이전트 (Java 8 지원). 릴리스의 SHA-256과 대조해 검증한다.
 ARG JMX_EXPORTER_VERSION=1.7.0
 ARG JMX_EXPORTER_SHA256=0ad843261c567d1924a017d542e14c40f2afff523d940c25ee000742fde4b3a9
-RUN set -eux; mkdir -p /opt/jmx; \
-    curl -fL --retry 3 -o /opt/jmx/jmx_prometheus_javaagent.jar \
-      "https://github.com/prometheus/jmx_exporter/releases/download/${JMX_EXPORTER_VERSION}/jmx_prometheus_javaagent-${JMX_EXPORTER_VERSION}.jar"; \
+# downloads/에 같은 이름의 jar가 있으면 그것을 쓰고, 없으면 GitHub에서 재시도하며 받는다(일시적 502/504 대비).
+RUN --mount=type=bind,source=downloads,target=/ctx-downloads \
+    set -eux; mkdir -p /opt/jmx; \
+    jar="jmx_prometheus_javaagent-${JMX_EXPORTER_VERSION}.jar"; \
+    if [ -f "/ctx-downloads/$jar" ]; then cp "/ctx-downloads/$jar" /opt/jmx/jmx_prometheus_javaagent.jar; \
+    else curl -fL --retry 10 --retry-all-errors --retry-delay 5 --connect-timeout 20 \
+           -o /opt/jmx/jmx_prometheus_javaagent.jar \
+           "https://github.com/prometheus/jmx_exporter/releases/download/${JMX_EXPORTER_VERSION}/$jar"; fi; \
     echo "${JMX_EXPORTER_SHA256}  /opt/jmx/jmx_prometheus_javaagent.jar" | sha256sum -c -
 COPY scripts/prepare-worker.sh /usr/local/lib/prepare-worker.sh
 COPY scripts/start-node.sh /usr/local/bin/start-node
