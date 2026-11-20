@@ -56,7 +56,7 @@ running_containers() { "${compose[@]}" ps -q --status running 2>/dev/null | wc -
 # 컨테이너가 root로 쓴 파일이라 sudo 대신 우리 이미지를 일회용 컨테이너로 써서 지운다.
 reset_data() {
   (( $(running_containers) == 0 )) || die 'containers still running; refusing to reset data'
-  [[ -d /srv/bigdata/master && -d /srv/bigdata/worker-root/workers ]] || die 'data directories missing (docs/AWS_SETUP.md 4절)'
+  [[ -d /srv/bigdata/master && -d /srv/bigdata/worker-root/workers ]] || die 'data directories missing (docs/AWS_ARCHITECTURE.md 4절)'
   if [[ $assume_yes != true ]]; then
     read -r -p "HDFS/HBase 데이터(/srv/bigdata/master, /srv/bigdata/worker-root/workers/*)를 지웁니다. 계속하려면 yes: " answer
     [[ $answer == yes ]] || die 'aborted by user'
@@ -243,8 +243,14 @@ if (( ${#weak_keys[@]} > 1 )) && [[ $(printf '%s\n' "${weak_keys[@]}" | sort -u 
   die 'weak-* files differ in records/instances/split/flush; only AWS_WORKERS may differ'
 fi
 [[ -f .env.aws ]] || die '.env.aws missing'
-[[ -d $RUNS_ROOT && -w $RUNS_ROOT ]] || die "$RUNS_ROOT must exist and be writable (docs/AWS_SETUP.md 4절)"
-[[ -d $KIT_WORK ]] || die "$KIT_WORK missing (docs/AWS_SETUP.md 4절)"
+[[ -d $RUNS_ROOT && -w $RUNS_ROOT ]] || die "$RUNS_ROOT must exist and be writable (docs/AWS_ARCHITECTURE.md 4절)"
+[[ -d $KIT_WORK ]] || die "$KIT_WORK missing (docs/AWS_ARCHITECTURE.md 4절)"
+# 디스크 용량은 몇 시간 뒤가 아니라 시작 전에 모든 실험에 대해 검사한다(행 크기는 최근 결과, 없으면 AWS_ROW_BYTES 또는 1000 B).
+if [[ ${AWS_SKIP_DISK_CHECK:-0} != 1 ]]; then
+  for f in "${files[@]}"; do
+    python3 scripts/aws-summarize.py diskcheck "$f" "$RUNS_ROOT" || die "$f: not enough disk (set AWS_SKIP_DISK_CHECK=1 to override)"
+  done
+fi
 
 trap 'exit 130' INT
 trap 'exit 143' TERM

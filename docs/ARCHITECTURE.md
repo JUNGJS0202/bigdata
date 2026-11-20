@@ -2,7 +2,7 @@
 
 이 문서는 저장소의 설계와 구축 내용을 한곳에 모은 자료입니다. 프로젝트 인수인계서의 내용도 함께 담았습니다.
 보고서 작성 시 필요한 부분을 골라 정리하는 것을 전제로, 결정의 근거와 검증 기록까지 가능한 한 모두 남깁니다.
-실행 방법은 `RUN_GUIDE.md`, AWS 이전 시 변경 항목은 `AWS_MIGRATION.md`, 공시 대상 설정은 `DISCLOSURE.md`에 있습니다.
+실행 방법은 `RUN_GUIDE.md`, AWS 환경과 실험은 `AWS_ARCHITECTURE.md`·`AWS_EXPERIMENTS.md`, 공시 대상 설정은 `DISCLOSURE.md`에 있습니다.
 
 ## 1. 실행 환경 결정
 

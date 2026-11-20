@@ -24,11 +24,11 @@
 
 | 문서 | 내용 |
 |---|---|
-| [`docs/AWS_SETUP.md`](docs/AWS_SETUP.md) | EC2·EBS·Docker 환경 구성 (처음 한 번, 수동) |
-| [`docs/AWS_EXPERIMENTS.md`](docs/AWS_EXPERIMENTS.md) | 실험 실행과 결과 보존 (`scripts/aws.sh experiment`) |
+| [`docs/AWS_QUICKSTART.md`](docs/AWS_QUICKSTART.md) | **처음 보는 사람은 여기부터.** 환경 구성 → 실험 → 결과 받기 → 정리를 한 장으로 |
+| [`docs/AWS_ARCHITECTURE.md`](docs/AWS_ARCHITECTURE.md) | AWS 환경 설명: 구성·자원 배분·설계 이유, 만드는 방법(Terraform·수동), 문제 해결 |
+| [`docs/AWS_EXPERIMENTS.md`](docs/AWS_EXPERIMENTS.md) | 실험 설계(SF 시리즈), 배치 실행, 결과 정리 |
+| [`infra/aws/README.md`](infra/aws/README.md) | Terraform 사용법(생성·증설·시작·중지·삭제) |
 | [`docs/DISCLOSURE.md`](docs/DISCLOSURE.md) | AWS 적용값 공시 (맨 위 AWS 표) |
-| [`docs/AWS_MIGRATION.md`](docs/AWS_MIGRATION.md) | 로컬 대비 바뀐 항목과 값 계산 기준 |
-| [`docs/m7i8xlarge.md`](docs/m7i8xlarge.md) | 초기 AWS 구성(worker 4개) 기록 |
 
 ## 저장소 구조
 
@@ -54,7 +54,8 @@
 │   ├── aws-preflight.py    # (aws) CPU·메모리·EBS 마운트 사전 점검
 │   ├── aws-experiment.sh   # (aws) 실험 파일 기반 실행·결과 보존
 │   └── aws-summarize.py    # (aws) 결과 요약·비교, Prometheus 지표 내보내기
-├── experiments/            # (aws) 실험 파일 (pilot-*, weak-w2/w4/w6)
+├── infra/aws/              # (aws) Terraform(EC2·EBS·보안 그룹·user-data)과 deploy·connect·power 스크립트
+├── experiments/            # (aws) 실험 파일: sf-w6/(SF 시리즈), batches/(배치 목록), pilot-*, weak-*
 ├── docs/                   # 위 문서들
 └── kit/                    # TPCx-IoT 키트 (저장소에 포함하지 않음)
 ```

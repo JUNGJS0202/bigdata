@@ -4,7 +4,7 @@ TPCx-IoT 규격 2.4·6.4에 따라 기본값에서 바꾼 설정을 모두 공�
 모든 변경은 Run 1 시작 전에 적용하며, Run 사이에는 바꾸지 않습니다.
 기본값은 Hadoop 2.7.7, HBase 1.2.12, ZooKeeper 3.4.14의 배포본 설정 파일과 소스 기준입니다.
 
-현재 `aws/main`의 적용값은 아래 AWS 표를 우선합니다. 이후 절의 기존 표는 로컬 리허설 기준선이며 비교 목적으로 남깁니다. 환경 구성은 [AWS_SETUP.md](AWS_SETUP.md), 실험 실행은 [AWS_EXPERIMENTS.md](AWS_EXPERIMENTS.md)를 참고합니다.
+현재 `aws/main`의 적용값은 아래 AWS 표를 우선합니다. 이후 절의 기존 표는 로컬 리허설 기준선이며 비교 목적으로 남깁니다. 환경 구성은 [AWS_ARCHITECTURE.md](AWS_ARCHITECTURE.md), 실험 실행은 [AWS_EXPERIMENTS.md](AWS_EXPERIMENTS.md)를 참고합니다.
 
 ## AWS M7i 8xlarge 적용값 (확장성 실험, weak scaling)
 

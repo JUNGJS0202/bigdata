@@ -1,0 +1,4 @@
+# SF 배치 2: 2,400만, 4,800만.
+# 예상: R=5만 건/s 약 2.5시간, R=2만 건/s 약 5시간 (+ 검증 시간).
+experiments/sf-w6/sf-w6-024m.env
+experiments/sf-w6/sf-w6-048m.env

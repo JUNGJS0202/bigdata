@@ -6,6 +6,8 @@
   summary <실험폴더>                   실험 하나 요약(Markdown, summary.json 함께 저장)
   compare-sf <실험폴더>...             worker=6 고정 SF 증가 비교표
   compare <실험폴더>...                weak scaling 비교표(IoTps, 확장 효율, 지연)
+  plan [--from <실험폴더>] <실험파일>...  실험별 예상 시간·worker당 디스크 (기본: 가장 최근 결과로 추정)
+  diskcheck <실험파일> [<결과루트>]     worker 디스크가 이 실험에 충분한지 검사(부족하면 종료 코드 1)
 """
 import glob
 import json
@@ -21,7 +23,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ANSI = re.compile(r'\x1b\[[0-9;]*m')
-MIN_SECONDS = 1800          # 규격: 워밍업·측정 각각 30분 이상
+MIN_SECONDS = 1800          # 키트(TPCx-IoT-master.sh 265행)의 시간 조건. 규격 본문에는 실행 시간 하한이 없다
 MARGIN = 1.3                # 실측 처리량에 곱하는 여유
 TARGET_REGIONS_PER_RS = 20  # 분할 기준 추천용 목표 리전 수 (RegionServer당 수십 개)
 
@@ -180,6 +182,8 @@ def summarize(run_dir):
             'iotps_calc': records / r if r else None,
             'iotps_official': official[i - 1] if len(official) >= i else None,
             'both_ge_1800': bool(w and r and w >= MIN_SECONDS and r >= MIN_SECONDS),
+            # 키트는 워밍업·측정이 '둘 다' 1800초 미만일 때만 IoTps를 막는다(조건식이 &&).
+            'kit_metric': bool((w and w >= MIN_SECONDS) or (r and r >= MIN_SECONDS)),
             'validation_s': vsec[i - 1] if len(vsec) >= i else None,
             'latency': dat_stats(kit / f'run{i}-dat'),
         })
@@ -194,6 +198,10 @@ def summarize(run_dir):
          'workers': n, 'records': records, 'warmup_records': warm_records, 'runs': runs,
          'replication_checks_ok': repl_ok, 'rows_inserted': [int(x) for x in rows_ok],
          'validation_failures': fails, 'row_bytes': row_bytes}
+    # 대표 IoTps: 규격 2.3처럼 두 측정 Run 중 낮은 값. 규격 4.3 식(SF ÷ T)으로 직접 계산한 비공식 값이다.
+    vals = [r['iotps_calc'] for r in runs if r['iotps_calc']]
+    s['iotps_rep'] = min(vals) if len(vals) == 2 else None
+    s['complete'] = len(runs) == 2 and not fails and not s['failed'] and len(rows_ok) == 2 and repl_ok >= 2
     # 다음 실험값 추천: 두 단계 중 빠른 쪽도 1800초 × 여유를 넘기도록
     rates = [x for r in runs for x in (r['warmup_rate'], r['iotps_calc']) if x]
     inst = int(p.get('NUM_INSTANCES_PER_CLIENT', 1) or 1)
@@ -207,6 +215,19 @@ def summarize(run_dir):
             rec['per_worker_data_mib_per_run'] = round(per_worker_mib)
         s['recommendation'] = rec
     return s
+
+
+UNOFFICIAL_NOTE = ('비공식 측정입니다. 키트는 워밍업·측정이 둘 다 1800초 미만이면 IoTps를 내지 않고 실패로 표시합니다'
+                   '(규격 본문에는 실행 시간 하한이 없고, 규격 2.1.2에 따라 키트 코드가 우선). '
+                   'IoTps(계산)은 같은 식으로 직접 계산한 값이며 TPC 감사를 받은 결과가 아닙니다.')
+
+
+def time_label(r):
+    if r['both_ge_1800']:
+        return '충족(둘 다 ≥1800s)'
+    if r['kit_metric']:
+        return '한쪽만 ≥1800s(키트는 IoTps 출력)'
+    return '미충족(비공식)'
 
 
 def fmt(v, nd=1):
@@ -225,14 +246,16 @@ def cmd_summary(run_dir):
             f"- 레코드: 측정 {fmt(s['records'])}, 워밍업 {fmt(s['warmup_records'])} (worker당 {fmt(int(p.get('RECORDS_PER_WORKER', 0) or 0))})",
             f"- 검증: 복제 수 Success {s['replication_checks_ok']}회, 행 수 {', '.join(fmt(x) for x in s['rows_inserted']) or '-'}"
             + (f", **실패 {len(s['validation_failures'])}건**" if s['validation_failures'] else ''), '',
-            '| Run | 워밍업(s) | 측정(s) | 둘 다 ≥1800s | IoTps(키트) | IoTps(계산) | 검증(s) | 평균 지연(ms) | p99(ms, 인스턴스 최대) |',
+            '| Run | 워밍업(s) | 측정(s) | 키트 시간 조건 | IoTps(키트 출력) | IoTps(계산) | 검증(s) | 평균 지연(ms) | p99(ms, 인스턴스 최대) |',
             '|---|---|---|---|---|---|---|---|---|']
     for r in s['runs']:
         lat = r['latency'] or {}
-        out.append(f"| {r['run']} | {fmt(r['warmup_s'])} | {fmt(r['run_s'])} | {'예' if r['both_ge_1800'] else '**아니오**'} | "
+        out.append(f"| {r['run']} | {fmt(r['warmup_s'])} | {fmt(r['run_s'])} | {time_label(r)} | "
                    f"{fmt(r['iotps_official'])} | {fmt(r['iotps_calc'])} | {fmt(r['validation_s'], 0)} | "
                    f"{fmt(lat.get('avg_ms'), 2)} | {fmt(lat.get('p99_ms_max'), 1)} |")
-    out += ['', 'IoTps(계산) = 설정 레코드 수 ÷ 측정 시간(키트와 같은 식). 1800초 미만이면 키트가 공식 값을 내지 않으므로 비교용입니다.']
+    out += ['', f"**대표 IoTps(비공식): {fmt(s['iotps_rep'])}** — Run 1·2 중 낮은 값(규격 2.3), 계산식 SF ÷ 측정 시간(규격 4.3)"
+            + ('' if s['complete'] else ' · **두 Run의 검증이 모두 끝나지 않아 대표값으로 쓰지 않음**'), '',
+            UNOFFICIAL_NOTE]
     if s['row_bytes']:
         out.append(f"행 크기(논리): 약 {s['row_bytes']:.0f} B")
     rec = s.get('recommendation')
@@ -248,33 +271,44 @@ def cmd_summary(run_dir):
 
 def cmd_compare(dirs):
     rows = []
-    for d in dirs:
-        f = Path(d, 'summary.json')
-        s = json.loads(f.read_text()) if f.is_file() else summarize(d)
-        vals = [r['iotps_official'] or r['iotps_calc'] for r in s['runs'] if (r['iotps_official'] or r['iotps_calc'])]
+    for s in latest_per_name([summarize(Path(d.rstrip('/'))) for d in dirs]):
+        vals = [r['iotps_calc'] for r in s['runs'] if r['iotps_calc']]
         p99 = [r['latency']['p99_ms_max'] for r in s['runs'] if r.get('latency')]
         rows.append({'name': s['params'].get('EXPERIMENT_NAME', d), 'n': s['workers'], 'vals': vals,
-                     'iotps': min(vals) if vals else None, 'p99': max(p99) if p99 else None,
-                     'ok': all(r['both_ge_1800'] for r in s['runs']) and len(s['runs']) == 2 and not s['validation_failures']})
+                     'iotps': min(vals) if len(vals) == 2 else None, 'p99': max(p99) if p99 else None,
+                     'time': ', '.join(time_label(r) for r in s['runs']) or '-',
+                     'ok': len(s['runs']) == 2 and not s['validation_failures'] and not s.get('failed')})
     rows.sort(key=lambda r: r['n'])
     base = next((r for r in rows if r['iotps']), None)
-    print('| 실험 | worker | IoTps Run1 / Run2 | IoTps(낮은 값) | 속도 향상 | 확장 효율 | p99 최대(ms) | 규격 조건 |')
-    print('|---|---|---|---|---|---|---|---|')
+    print('| 실험 | worker | IoTps Run1 / Run2 (계산) | 대표 IoTps(낮은 값) | 속도 향상 | 확장 효율 | p99 최대(ms) | 검증 | 키트 시간 조건 |')
+    print('|---|---|---|---|---|---|---|---|---|')
     for r in rows:
         sp = eff = None
         if base and r['iotps']:
             sp = r['iotps'] / base['iotps']
             eff = sp / (r['n'] / base['n'])
         print(f"| {r['name']} | {r['n']} | {' / '.join(fmt(v) for v in r['vals']) or '-'} | {fmt(r['iotps'])} | "
-              f"{fmt(sp, 2)} | {fmt(eff, 2)} | {fmt(r['p99'])} | {'충족' if r['ok'] else '**미충족**'} |")
+              f"{fmt(sp, 2)} | {fmt(eff, 2)} | {fmt(r['p99'])} | {'완료' if r['ok'] else '**실패·누락**'} | {r['time']} |")
     if base:
         print(f"\n속도 향상 = IoTps(N) ÷ IoTps({base['n']}), 확장 효율 = 속도 향상 ÷ (N/{base['n']}). "
               'weak scaling이므로 이상적인 값은 속도 향상 = N/기준, 효율 = 1.0입니다.')
     print('Run 1과 Run 2의 차이가 측정 편차입니다. 구성 간 차이가 이보다 작으면 의미 있는 차이로 보기 어렵습니다.')
+    print(UNOFFICIAL_NOTE)
+
+
+def latest_per_name(summaries):
+    """같은 실험을 다시 돌린 경우 가장 최근 결과(폴더 이름의 UTC 시각 기준)만 남긴다."""
+    by = {}
+    for s in sorted(summaries, key=lambda s: s['run_dir']):
+        name = s['params'].get('EXPERIMENT_NAME', s['run_dir'])
+        if name in by:
+            print(f"참고: {name} 결과가 여러 개라 최근 것({s['run_dir']})만 씁니다.", file=sys.stderr)
+        by[name] = s
+    return list(by.values())
 
 
 def cmd_compare_sf(dirs):
-    summaries = [summarize(Path(d)) for d in dirs]
+    summaries = latest_per_name([summarize(Path(d.rstrip('/'))) for d in dirs])
     if any(s['workers'] != 6 for s in summaries):
         raise SystemExit('compare-sf requires worker=6 results.')
     # Changing client concurrency or split policy confounds the SF comparison.
@@ -283,19 +317,136 @@ def cmd_compare_sf(dirs):
     configs = {tuple(s['params'].get(k) for k in keys) for s in summaries}
     if len(configs) != 1:
         raise SystemExit('SF series has different JVM/split/flush/resource settings.')
-    print('| 실험 | SF | 워밍업 건수 | Run | 워밍업 초 | 측정 초 | 계산 IoTps | p99 최대 ms | 시간 조건 |')
-    print('|---|---:|---:|---:|---:|---:|---:|---:|---|')
-    for s in sorted(summaries, key=lambda s: s['records']):
-        for r in s['runs']:
-            latency = r.get('latency') or {}
-            print(f"| {s['params'].get('EXPERIMENT_NAME', s['run_dir'])} | {s['records']} | "
-                  f"{s['warmup_records']} | {r['run']} | {fmt(r['warmup_s'])} | {fmt(r['run_s'])} | "
-                  f"{fmt(r['iotps_calc'])} | {fmt(latency.get('p99_ms_max'))} | "
-                  f"{'충족' if r['both_ge_1800'] else '미충족'} |")
-        if not s['runs'] or s['failed'] or s['validation_failures']:
-            print(f"\n주의: {s['run_dir']} 결과 누락/실패 표시 — 원본 로그 확인.\n")
-    print('\n시간 조건은 성공 판정이 아닙니다. 행 수·복제 검증과 원본 로그를 확인하세요. '
-          'SF와 워밍업 크기가 함께 증가하는 실험이며 weak-scaling 효율은 계산하지 않습니다.')
+    rows = sorted(summaries, key=lambda s: s['records'])
+    base = next((s for s in rows if s['iotps_rep'] and s['complete']), None)
+    print('| 실험 | SF | IoTps Run1 / Run2 (계산) | 대표 IoTps(낮은 값) | 최소 SF 대비 | 측정 시간 Run1 / Run2 (s) | 검증 시간(s) | p99 최대(ms) | 검증 | 키트 시간 조건 |')
+    print('|---|---:|---|---:|---:|---|---|---:|---|---|')
+    for s in rows:
+        vals = ' / '.join(fmt(r['iotps_calc']) for r in s['runs']) or '-'
+        times = ' / '.join(fmt(r['run_s']) for r in s['runs']) or '-'
+        vtimes = ' / '.join(fmt(r['validation_s'], 0) for r in s['runs']) or '-'
+        p99 = [r['latency']['p99_ms_max'] for r in s['runs'] if r.get('latency')]
+        rel = s['iotps_rep'] / base['iotps_rep'] if base and s['iotps_rep'] and s['complete'] else None
+        print(f"| {s['params'].get('EXPERIMENT_NAME', s['run_dir'])} | {fmt(s['records'])} | {vals} | "
+              f"{fmt(s['iotps_rep'])} | {fmt(rel, 2)} | {times} | {vtimes} | {fmt(max(p99) if p99 else None)} | "
+              f"{'완료' if s['complete'] else '**실패·누락**'} | {', '.join(time_label(r) for r in s['runs']) or '-'} |")
+    print('\n최소 SF 대비 = 대표 IoTps(SF) ÷ 대표 IoTps(가장 작은 SF). 1.0에 가까울수록 데이터가 커져도 처리량이 유지됩니다.')
+    print('짧은 실행(작은 SF)은 초반 구간(리전 1개, balancer 5분 주기)의 비중이 커서 IoTps가 낮게 나올 수 있습니다. '
+          '해석할 때 status/ 리전 기록과 Prometheus 리전 수 지표를 함께 봅니다.')
+    print('SF와 워밍업 크기가 함께 증가하는 실험이며 weak-scaling 효율은 계산하지 않습니다.')
+    print(UNOFFICIAL_NOTE)
+
+
+# ── plan / diskcheck ─────────────────────────────────────────────────
+KIT_EXTRA = 1.04          # 키트는 인스턴스마다 설정보다 약 4% 더 넣는다(로컬 실측 83,190 / 80,000)
+REPLICATION = 2
+COMPACTION_FACTOR = 2     # compaction 중 옛 파일과 새 파일이 함께 있는 구간
+DISK_BUDGET = 0.8         # 파일시스템의 80%까지만 계획에 쓴다
+OVERHEAD_MIN = 25         # 빌드 캐시·초기화·기동·smoke·클러스터 검증·Run 사이 대기·종료·압축
+
+
+def experiment_params(path):
+    e = read_env(path)
+    n = int(e['AWS_WORKERS'])
+    rpw = int(e['RECORDS_PER_WORKER'])
+    wpw = int(e.get('WARMUP_RECORDS_PER_WORKER') or rpw)
+    return {'file': str(path), 'name': e.get('EXPERIMENT_NAME', Path(path).stem), 'n': n,
+            'sf': rpw * n, 'warm': wpw * n, 'inst': e.get('NUM_INSTANCES_PER_CLIENT')}
+
+
+def calibration(runs_root, only=None):
+    """가장 최근 실험 요약(또는 only로 지정한 폴더)에서 처리량·행 크기·검증 속도를 가져온다."""
+    best = []
+    pattern = os.path.join(only, 'summary.json') if only else os.path.join(runs_root, '*', 'summary.json')
+    for f in glob.glob(pattern):
+        try:
+            s = json.loads(Path(f).read_text())
+        except (OSError, ValueError):
+            continue
+        rates = [x for r in s.get('runs', []) for x in (r.get('warmup_rate'), r.get('iotps_calc')) if x]
+        if not rates or not s.get('workers') or s.get('failed'):
+            continue
+        scan = [(s['records'] + s['warmup_records']) * KIT_EXTRA / r['validation_s']
+                for r in s['runs'] if r.get('validation_s')]
+        best.append((Path(f).parent.name, {'src': Path(f).parent.name, 'n': s['workers'],
+                     'rate_per_worker': min(rates) / s['workers'],  # 느린 단계 기준(시간은 보수적으로)
+                     'row_bytes': s.get('row_bytes'), 'scan_rate': min(scan) if scan else None}))
+    return sorted(best)[-1][1] if best else None
+
+
+def disk_need_per_worker(x, row_bytes):
+    return (x['sf'] + x['warm']) * KIT_EXTRA * row_bytes * REPLICATION * COMPACTION_FACTOR / x['n']
+
+
+def cmd_plan(args):
+    runs_root, only = '/srv/bigdata/observability/runs', None
+    while args[:1] in (['--runs'], ['--from']):
+        if args[0] == '--runs':
+            runs_root = args[1]
+        else:
+            only = args[1]
+        args = args[2:]
+    cal = calibration(runs_root, only)
+    row_bytes = (cal or {}).get('row_bytes') or float(os.environ.get('AWS_ROW_BYTES', 1000))
+    if cal:
+        print(f"기준: {cal['src']} (worker당 처리량 {cal['rate_per_worker']:,.0f} 건/s, "
+              f"행 {row_bytes:,.0f} B, 검증 {fmt(cal['scan_rate'], 0)} 행/s)")
+        print('worker 수가 다르면 worker당 처리량이 같다고(선형) 가정하므로 큰 구성은 낙관적인 추정입니다.\n')
+    else:
+        print(f'예비 측정 결과가 없어 시간은 추정하지 않습니다(행 크기 {row_bytes:,.0f} B 가정, AWS_ROW_BYTES로 변경 가능).\n')
+    print('| 실험 | worker | SF(측정) | 워밍업 | 부하 4단계 | 검증 2회 | 준비·정리 | 합계 | worker당 디스크(계획) |')
+    print('|---|---:|---:|---:|---:|---:|---:|---:|---:|')
+    total = 0.0
+    for f in args:
+        try:
+            x = experiment_params(f)
+        except (KeyError, ValueError):
+            print(f'| {Path(f).stem} | - | (RECORDS_PER_WORKER 등 값이 비어 있음) | | | | | | |')
+            continue
+        disk = disk_need_per_worker(x, row_bytes) / 2**30
+        if cal:
+            rate = cal['rate_per_worker'] * x['n']
+            load = 2 * (x['sf'] + x['warm']) / rate / 60
+            val = 2 * (2 * x['sf'] * KIT_EXTRA) / cal['scan_rate'] / 60 if cal['scan_rate'] else None
+            sub = load + (val or 0) + OVERHEAD_MIN
+            total += sub
+            print(f"| {x['name']} | {x['n']} | {x['sf']:,} | {x['warm']:,} | {load:,.0f}분 | {'-' if val is None else f'{val:,.0f}분'} | "
+                  f"{OVERHEAD_MIN}분 | **{sub / 60:,.1f}시간** | {disk:,.0f} GiB |")
+        else:
+            print(f"| {x['name']} | {x['n']} | {x['sf']:,} | {x['warm']:,} | - | - | {OVERHEAD_MIN}분 | - | {disk:,.0f} GiB |")
+    if cal:
+        print(f"\n합계 약 {total / 60:,.1f}시간. 데이터가 커질수록 처리량이 떨어지면 더 걸립니다.")
+    print(f'디스크 계획 = (워밍업 + 측정) × {KIT_EXTRA} × 행 크기 × 복제 {REPLICATION} × compaction 여유 {COMPACTION_FACTOR} ÷ worker 수. '
+          f'파일시스템의 {int(DISK_BUDGET * 100)}% 이내여야 실행합니다(diskcheck).')
+
+
+def cmd_diskcheck(path, runs_root='/srv/bigdata/observability/runs'):
+    x = experiment_params(path)
+    cal = calibration(runs_root)
+    row_bytes = (cal or {}).get('row_bytes') or float(os.environ.get('AWS_ROW_BYTES', 1000))
+    need = disk_need_per_worker(x, row_bytes)
+    worst = None
+    for i in range(1, x['n'] + 1):
+        mnt = f'/srv/bigdata/worker-root/workers/bigdata-hbase-worker-{i}'
+        st = os.statvfs(mnt)
+        cap = st.f_blocks * st.f_frsize * DISK_BUDGET
+        worst = cap if worst is None else min(worst, cap)
+    root = os.statvfs('/')
+    obs = os.statvfs('/srv/bigdata/observability')
+    problems = []
+    if need > worst:
+        problems.append(f'worker당 계획 공간 {need / 2**30:,.0f} GiB > 디스크의 {int(DISK_BUDGET * 100)}% {worst / 2**30:,.0f} GiB '
+                        f'(행 {row_bytes:,.0f} B 가정). EBS를 늘리거나(AWS_ARCHITECTURE.md 5절) AWS_SKIP_DISK_CHECK=1로 건너뜁니다')
+    for label, st, gib in (('루트(/)', root, 20), ('결과(/srv/bigdata/observability)', obs, 10)):
+        free = st.f_bavail * st.f_frsize / 2**30
+        if free < gib:
+            problems.append(f'{label} 여유 {free:,.1f} GiB < {gib} GiB')
+    print(f"diskcheck {x['name']}: worker당 계획 {need / 2**30:,.1f} GiB / 허용 {worst / 2**30:,.0f} GiB"
+          + ('' if not problems else ' → 부족'))
+    if problems:
+        for p in problems:
+            print('  - ' + p, file=sys.stderr)
+        sys.exit(1)
 
 
 def main(argv):
@@ -309,6 +460,10 @@ def main(argv):
         cmd_compare_sf(argv[1:])
     elif len(argv) >= 2 and argv[0] == 'compare':
         cmd_compare(argv[1:])
+    elif len(argv) >= 2 and argv[0] == 'plan':
+        cmd_plan(argv[1:])
+    elif len(argv) in (2, 3) and argv[0] == 'diskcheck':
+        cmd_diskcheck(*argv[1:])
     else:
         sys.exit(__doc__)
 

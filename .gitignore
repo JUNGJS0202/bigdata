@@ -24,3 +24,12 @@ downloads/*
 
 # Python bytecode (scripts/*.py)
 __pycache__/
+
+# Terraform (infra/aws): 상태·변수·로컬 파일은 사람마다 다르다
+infra/aws/.terraform/
+infra/aws/*.tfstate
+infra/aws/*.tfstate.*
+infra/aws/terraform.tfvars
+infra/aws/power.auto.tfvars
+infra/aws/.known_hosts
+infra/aws/.terraform.tfstate.lock.info
