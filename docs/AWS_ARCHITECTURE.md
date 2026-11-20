@@ -103,19 +103,6 @@ EC2 m7i.8xlarge (32 vCPU = 16코어 × SMT 2, 128 GiB) · Ubuntu 24.04 amd64 · 
 | 적용 확인 | `docker inspect --format '{{.Name}} cpus={{.HostConfig.NanoCpus}} mem={{.HostConfig.Memory}}' $(bash scripts/aws.sh ps -q)` → worker가 `cpus=3000000000 mem=12884901888`. 실험마다 `meta/resources.txt`에도 기록됨 |
 | 삭제 | 결과를 받은 뒤 `terraform -chdir=infra/aws destroy` (EBS 영구 삭제) |
 
-## 6. 자주 나는 문제
-
-| 증상 | 원인·조치 |
-|---|---|
-| 인스턴스 생성 시 `VcpuLimitExceeded` | vCPU 할당량 부족. Service Quotas에서 증가 요청 |
-| preflight `must be a separate mount` / `use a distinct EBS disk` | 경로에 EBS가 안 붙었거나 두 경로가 같은 디스크. `findmnt -t ext4`, `sudo mount -a` |
-| preflight `keep SMT siblings together` | cpuset이 SMT 형제를 갈라 놓음. `lscpu -e`로 다시 확인 |
-| preflight `CPU quota ... exceeds AWS_SUT_CPUSET` | master + worker 쿼터 합이 SUT 집합보다 큼 |
-| `permission denied ... docker.sock` | docker 그룹 미적용. 다시 SSH 접속 |
-| 빌드 중 Apache·GitHub 다운로드 실패 | 재시도 후에도 실패하면 같은 파일을 `downloads/`에 넣고 다시 빌드(체크섬은 항상 검증) |
-| Prometheus·Grafana가 바로 종료 | 결과 폴더의 `chown` 누락 |
-| `deploy.sh`가 "호스트 준비 실패" | EC2의 `/var/log/bigdata-setup.log` 확인 |
-
 ## 7. 초기 구성에서 바뀐 점
 
 처음 AWS 구성(worker 4개)에서 확장성 실험을 위해 다음을 바꿨습니다. 힙, driver·모니터링 자원, cpuset 배분, EBS 성능·마운트 경로는 그대로입니다.
