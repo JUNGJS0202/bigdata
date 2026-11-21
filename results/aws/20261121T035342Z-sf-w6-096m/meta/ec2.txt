@@ -1,0 +1,4 @@
+instance-type=m7i.8xlarge
+instance-id=i-00b570804222e932e
+placement/availability-zone=ap-northeast-2a
+ami-id=ami-0abf039e1df293d2f

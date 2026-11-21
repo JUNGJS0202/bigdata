@@ -1,0 +1,91 @@
+diff --git a/experiments/sf-w6/extended/sf-w6-192m.env b/experiments/sf-w6/extended/sf-w6-192m.env
+index d2d9356..eb5067b 100644
+--- a/experiments/sf-w6/extended/sf-w6-192m.env
++++ b/experiments/sf-w6/extended/sf-w6-192m.env
+@@ -3,7 +3,7 @@
+ EXPERIMENT_NAME=sf-w6-192m
+ AWS_WORKERS=6
+ RECORDS_PER_WORKER=32000000
+-NUM_INSTANCES_PER_CLIENT=8
++NUM_INSTANCES_PER_CLIENT=12
+ AWS_SPLIT_MIB=1024
+ AWS_FLUSH_MIB=128
+ STATUS_INTERVAL_SEC=120
+diff --git a/experiments/sf-w6/extended/sf-w6-384m.env b/experiments/sf-w6/extended/sf-w6-384m.env
+index 92e8e3f..b868843 100644
+--- a/experiments/sf-w6/extended/sf-w6-384m.env
++++ b/experiments/sf-w6/extended/sf-w6-384m.env
+@@ -3,7 +3,7 @@
+ EXPERIMENT_NAME=sf-w6-384m
+ AWS_WORKERS=6
+ RECORDS_PER_WORKER=64000000
+-NUM_INSTANCES_PER_CLIENT=8
++NUM_INSTANCES_PER_CLIENT=12
+ AWS_SPLIT_MIB=1024
+ AWS_FLUSH_MIB=128
+ STATUS_INTERVAL_SEC=120
+diff --git a/experiments/sf-w6/sf-w6-006m.env b/experiments/sf-w6/sf-w6-006m.env
+index 203640d..fd0f0ce 100644
+--- a/experiments/sf-w6/sf-w6-006m.env
++++ b/experiments/sf-w6/sf-w6-006m.env
+@@ -3,7 +3,7 @@
+ EXPERIMENT_NAME=sf-w6-006m
+ AWS_WORKERS=6
+ RECORDS_PER_WORKER=1000000
+-NUM_INSTANCES_PER_CLIENT=8
++NUM_INSTANCES_PER_CLIENT=12
+ AWS_SPLIT_MIB=1024
+ AWS_FLUSH_MIB=128
+ STATUS_INTERVAL_SEC=120
+diff --git a/experiments/sf-w6/sf-w6-012m.env b/experiments/sf-w6/sf-w6-012m.env
+index 198084a..aa89448 100644
+--- a/experiments/sf-w6/sf-w6-012m.env
++++ b/experiments/sf-w6/sf-w6-012m.env
+@@ -3,7 +3,7 @@
+ EXPERIMENT_NAME=sf-w6-012m
+ AWS_WORKERS=6
+ RECORDS_PER_WORKER=2000000
+-NUM_INSTANCES_PER_CLIENT=8
++NUM_INSTANCES_PER_CLIENT=12
+ AWS_SPLIT_MIB=1024
+ AWS_FLUSH_MIB=128
+ STATUS_INTERVAL_SEC=120
+diff --git a/experiments/sf-w6/sf-w6-024m.env b/experiments/sf-w6/sf-w6-024m.env
+index d909bbb..01a372f 100644
+--- a/experiments/sf-w6/sf-w6-024m.env
++++ b/experiments/sf-w6/sf-w6-024m.env
+@@ -3,7 +3,7 @@
+ EXPERIMENT_NAME=sf-w6-024m
+ AWS_WORKERS=6
+ RECORDS_PER_WORKER=4000000
+-NUM_INSTANCES_PER_CLIENT=8
++NUM_INSTANCES_PER_CLIENT=12
+ AWS_SPLIT_MIB=1024
+ AWS_FLUSH_MIB=128
+ STATUS_INTERVAL_SEC=120
+diff --git a/experiments/sf-w6/sf-w6-048m.env b/experiments/sf-w6/sf-w6-048m.env
+index 2a86009..f6203a7 100644
+--- a/experiments/sf-w6/sf-w6-048m.env
++++ b/experiments/sf-w6/sf-w6-048m.env
+@@ -3,7 +3,7 @@
+ EXPERIMENT_NAME=sf-w6-048m
+ AWS_WORKERS=6
+ RECORDS_PER_WORKER=8000000
+-NUM_INSTANCES_PER_CLIENT=8
++NUM_INSTANCES_PER_CLIENT=12
+ AWS_SPLIT_MIB=1024
+ AWS_FLUSH_MIB=128
+ STATUS_INTERVAL_SEC=120
+diff --git a/experiments/sf-w6/sf-w6-096m.env b/experiments/sf-w6/sf-w6-096m.env
+index cbc6a43..9dc4e41 100644
+--- a/experiments/sf-w6/sf-w6-096m.env
++++ b/experiments/sf-w6/sf-w6-096m.env
+@@ -3,7 +3,7 @@
+ EXPERIMENT_NAME=sf-w6-096m
+ AWS_WORKERS=6
+ RECORDS_PER_WORKER=16000000
+-NUM_INSTANCES_PER_CLIENT=8
++NUM_INSTANCES_PER_CLIENT=12
+ AWS_SPLIT_MIB=1024
+ AWS_FLUSH_MIB=128
+ STATUS_INTERVAL_SEC=120

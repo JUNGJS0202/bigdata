@@ -1,0 +1,374 @@
+Picked up JAVA_TOOL_OPTIONS: -Xms256m -Xmx1g
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/hbase-1.2.12/lib/slf4j-log4j12-1.7.5.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop-2.7.7/share/hadoop/common/lib/slf4j-log4j12-1.7.10.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Log4jLoggerFactory]
+hconnection-0x4f0cab0a
+org.apache.hadoop.hbase.client.HBaseAdmin@2ef0dd86
+Master: master,16000,1795233340031
+Number of backup masters: 0
+Number of live region servers: 6
+  bigdata-hbase-worker-5,16020,1795233336613
+  bigdata-hbase-worker-1,16020,1795233335832
+  bigdata-hbase-worker-4,16020,1795233336579
+  bigdata-hbase-worker-2,16020,1795233335915
+  bigdata-hbase-worker-3,16020,1795233336355
+  bigdata-hbase-worker-6,16020,1795233336500
+Number of dead region servers: 0
+Average load: 36.5
+Number of requests: 25885
+Number of regions: 219
+Number of regions in transition: 0
+CLUSTER live_servers=6 dead_servers=0
+nil
+SERVER name=bigdata-hbase-worker-5 regions=36
+REGION server=bigdata-hbase-worker-5 name=usertable,driver4:cor_5_level:179526081,1795237557250.b34be8dcfdfd61a3081d01ce6059e5cc. reads=0 writes=544642 store_mb=568
+REGION server=bigdata-hbase-worker-5 name=usertable,driver4:mid_1125_Humidity:1795551403,1795237557250.c94ec372aa56c4d5fc71866081625277. reads=0 writes=544831 store_mb=570
+REGION server=bigdata-hbase-worker-5 name=usertable,driver4:mid_1125_level_vibrating:1795263011,1795237560063.e9b10c9f40f1351d906d76c0909b9c59. reads=0 writes=544956 store_mb=1137
+REGION server=bigdata-hbase-worker-5 name=usertable,driver4:side_7_Power:179557713,1795237560063.b5a084c271dc9dfdee32823abb374a1f. reads=0 writes=545147 store_mb=1137
+REGION server=bigdata-hbase-worker-5 name=usertable,driver4:side_7_vibration:1795276053,1795237154224.e62c17cba5747332b8c50721de3c4248. reads=0 writes=557652 store_mb=540
+REGION server=bigdata-hbase-worker-5 name=usertable,driver4:side_8_Temperature:179580421,1795237154224.a3b7a2e51f79b39b1c9600d4b008676f. reads=0 writes=552879 store_mb=532
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:aft_1120_Humidity:179539002,1795237446628.83cdb58a87b05e7a6ce8b5b3376b9b7a. reads=0 writes=538004 store_mb=555
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:aft_1120_level_rotating:179570874,1795237446628.683711fd8e8e7d6d1b479176a16e48c0. reads=0 writes=535182 store_mb=546
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:ang_45_level:1795261192,1795236940912.b170dd79ec4965f95e91f440a67d00f9. reads=0 writes=552221 store_mb=511
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:ang_60_Humidity:179553582,1795236940912.6e4bdd600629313e9d3450a4219fb201. reads=0 writes=553425 store_mb=514
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:ang_60_level_vibrating:179525338,1795236939074.3330d94803d3d534baf0e56c4c2c614e. reads=0 writes=553995 store_mb=512
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:ang_90_Pressure:17955497,1795236939074.9053dba1e4da4a45a4102bd6390062a3. reads=0 writes=553220 store_mb=514
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:bef_1195_Flow:179524432,1795236941818.15afc14d576d8fc139ab34eb79b8b1fb. reads=0 writes=553869 store_mb=515
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:bef_1195_level_admittance:179554601,1795236941818.2fdc9decec623bf73379f5a89c4ee00d. reads=0 writes=553896 store_mb=514
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:cent_9_Pneumatic_level:179524036,1795237269818.c74a487276a9316d1c098d439552bfdd. reads=0 writes=515858 store_mb=511
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:cent_9_level_vibrating:179523651,1795237269818.3fa11546b30bc435f991bdbc12f7ddc4. reads=0 writes=515890 store_mb=512
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:cor_1_Pressure:1795261413,1795237288478.a39aa8e41e26dc5bcb089c8c5b9f6823. reads=0 writes=515511 store_mb=511
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:cor_1_vibration:179526107,1795237288478.371124b485597212cde5b2762ddf7c80. reads=0 writes=515811 store_mb=513
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:cor_4_level:179528772,1795235318358.ed655f7cf0a3949c69ce16b0142785fc. reads=0 writes=1031477 store_mb=1023
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:cor_5_level_rotating:179530936,1795237278456.c26d40cf41e837334c43a38e4958f631. reads=0 writes=514961 store_mb=513
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:mid_1125_Power:179531506,1795237278456.a422978b93743e4c90bf9b10aea34cb2. reads=0 writes=515095 store_mb=513
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:mid_1125_tilt:1795303515,1795237350924.f4636edbadc23be063913a2f81d37c74. reads=0 writes=513341 store_mb=514
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:side_7_Pressure:17953056,1795237350924.f400688a2924bc8c1ddd3babaaef3a5b. reads=0 writes=513323 store_mb=516
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:side_7_vibration:179531128,1795237346483.b3d0adab14efb124faca20c981fd9688. reads=0 writes=513223 store_mb=517
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:side_8_Temperature:179532751,1795237346483.7cf3f1ad1347f1c43138539ce9c6aa32. reads=0 writes=513175 store_mb=515
+REGION server=bigdata-hbase-worker-5 name=usertable,driver6:aft_1120_Flow:179531501,1795236864682.848cb5b43540792999f401d481fc11b6. reads=0 writes=597463 store_mb=568
+REGION server=bigdata-hbase-worker-5 name=usertable,driver6:aft_1120_level_vibrating:179529915,1795236864682.96b40f38df8bff57a3a39d015f0b5e02. reads=0 writes=598098 store_mb=568
+REGION server=bigdata-hbase-worker-5 name=usertable,driver6:ang_30_Temperature:179528272,1795236881278.ab03b086ea0296ddccb2ee796a325169. reads=0 writes=596714 store_mb=568
+REGION server=bigdata-hbase-worker-5 name=usertable,driver6:ang_45_Level:179526132,1795236881278.1d1b647e5c1e0ff5a13fac3642a06850. reads=0 writes=596982 store_mb=568
+REGION server=bigdata-hbase-worker-5 name=usertable,driver6:ang_45_vibration:179523425,1795237365956.caebfc41e120f3edd4e45540e7da11b6. reads=0 writes=504529 store_mb=512
+REGION server=bigdata-hbase-worker-5 name=usertable,driver6:ang_60_level:179556715,1795237365956.3b07d6f858cd84774eb932e892f5c8cf. reads=0 writes=503162 store_mb=514
+REGION server=bigdata-hbase-worker-5 name=usertable,driver6:ang_90_Level:1795268944,1795237370253.54f96823eb022c64e65c19ba0709ed72. reads=0 writes=504288 store_mb=510
+REGION server=bigdata-hbase-worker-5 name=usertable,driver6:ang_90_level_vibrating:17955738,1795237370253.2e79701a8c21d8291402d7947d64e277. reads=0 writes=502926 store_mb=518
+REGION server=bigdata-hbase-worker-5 name=usertable,driver6:bef_1195_Temperature:179531953,1795235333099.93d60191226d78d2db37b40591ec69fc. reads=0 writes=1020749 store_mb=970
+REGION server=bigdata-hbase-worker-5 name=usertable,driver6:cent_9_level_admittance:179543294,1795235333099.c425176014a5a1d260d0627de3f1a34f. reads=0 writes=1037214 store_mb=984
+REGION server=bigdata-hbase-worker-5 name=usertable,driver8:side_8_Pressure:179547314,1795237237666.83ca875aef2eebf5214317a2facf2765. reads=0 writes=21232 store_mb=552
+SERVER name=bigdata-hbase-worker-1 regions=36
+REGION server=bigdata-hbase-worker-1 name=usertable,driver11:cent_9_Temperature:17952453,1795235405678.1c3aa780e666e1cec6f829e1dd84e811. reads=0 writes=845477 store_mb=1021
+REGION server=bigdata-hbase-worker-1 name=usertable,driver11:cor_1_level_admittance:1795331404,1795235405678.8dc1630475d153c6e3173a7333b61724. reads=0 writes=842935 store_mb=1021
+REGION server=bigdata-hbase-worker-1 name=usertable,driver11:cor_4_level_vibrating:1795403471,1795235299118.149c1c647a143bfa2e6f0fa47fb89a9f. reads=0 writes=855480 store_mb=1013
+REGION server=bigdata-hbase-worker-1 name=usertable,driver11:cor_5_vibration:179550214,1795237199053.c70bfd21b02defb7f0ba6f0411ecd6d2. reads=0 writes=438460 store_mb=508
+REGION server=bigdata-hbase-worker-1 name=usertable,driver11:mid_1125_level:179571838,1795237199053.ff28d75cad78fa8d6b4cdb31d31db8a2. reads=0 writes=432911 store_mb=526
+REGION server=bigdata-hbase-worker-1 name=usertable,driver12:side_7_level_rotating:1795261,1795235438897.0738203d0e3105f4ff63b3af46a70a02. reads=0 writes=545871 store_mb=973
+REGION server=bigdata-hbase-worker-1 name=usertable,driver2:ang_30_Power:1795272883,1795237122737.8d6eed44952e686e8a602c4acb44e689. reads=0 writes=446616 store_mb=509
+REGION server=bigdata-hbase-worker-1 name=usertable,driver2:ang_30_tilt:179556084,1795237122737.17ab911c30fab8bcc916c02762a319a2. reads=0 writes=442645 store_mb=514
+REGION server=bigdata-hbase-worker-1 name=usertable,driver2:ang_45_level:179526756,1795237133183.f7389da9b03648a9ceca2f104c3c550e. reads=0 writes=445441 store_mb=511
+REGION server=bigdata-hbase-worker-1 name=usertable,driver2:ang_60_Humidity:179554977,1795237133183.16534e3323f1ce08cf1596735ef7dba8. reads=0 writes=443223 store_mb=515
+REGION server=bigdata-hbase-worker-1 name=usertable,driver2:ang_60_level_vibrating:179525791,1795237119962.6eb8eabc61843c3960f564a33f1e3429. reads=0 writes=445887 store_mb=511
+REGION server=bigdata-hbase-worker-1 name=usertable,driver2:ang_90_Pressure:1795551959,1795237119962.fe3de3c890b2e6b31b76a6cced4e13d1. reads=0 writes=443534 store_mb=512
+REGION server=bigdata-hbase-worker-1 name=usertable,driver2:bef_1195_Flow:1795248282,1795237119038.3eadf1440f12f543a8a4e0602b191118. reads=0 writes=446383 store_mb=512
+REGION server=bigdata-hbase-worker-1 name=usertable,driver2:bef_1195_level_admittance:17955521,1795237119038.4911cd0eb9996e480af094293802a8fb. reads=0 writes=443510 store_mb=514
+REGION server=bigdata-hbase-worker-1 name=usertable,driver5:ang_30_Power:1795259731,1795237313041.0510027551dc81e82540ab214b9cacb8. reads=0 writes=252724 store_mb=550
+REGION server=bigdata-hbase-worker-1 name=usertable,driver5:ang_30_tilt:179554463,1795237313041.e480a66043f315cb24addf42f9604f1d. reads=0 writes=257084 store_mb=549
+REGION server=bigdata-hbase-worker-1 name=usertable,driver6:mid_1125_Temperature:179533231,1795237445546.01437d06579fd1421107f865c0cf9d6b. reads=0 writes=260287 store_mb=518
+REGION server=bigdata-hbase-worker-1 name=usertable,driver6:side_7_Flow:179573335,1795237445546.8d14cf0cc2a7b24f47c6779f5ab760a3. reads=0 writes=260465 store_mb=538
+REGION server=bigdata-hbase-worker-1 name=usertable,driver6:side_7_level_admittance:179554532,1795237407789.d83350e36ce20fb698d94f21bf792976. reads=0 writes=261656 store_mb=534
+REGION server=bigdata-hbase-worker-1 name=usertable,driver6:side_8_Pneumatic_level:1795403554,1795237407789.9b60db8098cebc5297a91b75252b39bc. reads=0 writes=262874 store_mb=529
+REGION server=bigdata-hbase-worker-1 name=usertable,driver6:side_8_tilt:17952478,1795235594959.9c3a137c1a847d05235ba5642a4a6e3a. reads=0 writes=898018 store_mb=1015
+REGION server=bigdata-hbase-worker-1 name=usertable,driver7:ang_30_Humidity:1795278562,1795237569894.0afcafed65dec6c97e4bd09e045d7b31. reads=0 writes=453127 store_mb=1132
+REGION server=bigdata-hbase-worker-1 name=usertable,driver7:ang_30_level_admittance:179556806,1795237569894.89dc30cfd5a97ca983d2e6e1019918c8. reads=0 writes=453681 store_mb=1132
+REGION server=bigdata-hbase-worker-1 name=usertable,driver7:ang_45_Power:179527681,1795237568312.b300ef1a133536daa6565f9c7e726f6e. reads=0 writes=453255 store_mb=1131
+REGION server=bigdata-hbase-worker-1 name=usertable,driver7:ang_45_tilt:179555908,1795237568312.0eab1fd12456c5ff06b8da5113a65d9d. reads=0 writes=453565 store_mb=1131
+REGION server=bigdata-hbase-worker-1 name=usertable,driver7:ang_60_level:1795269635,1795237547005.c352694edb7732c7961800c73f5e7012. reads=0 writes=454119 store_mb=563
+REGION server=bigdata-hbase-worker-1 name=usertable,driver7:ang_90_Humidity:179554857,1795237547005.239ed281b88be99f54adc19ef850fa2a. reads=0 writes=454935 store_mb=566
+REGION server=bigdata-hbase-worker-1 name=usertable,driver7:cor_5_level_rotating:179525682,1795237369628.0d344af873b03e3be27cf5a6440b5c24. reads=0 writes=309412 store_mb=554
+REGION server=bigdata-hbase-worker-1 name=usertable,driver7:mid_1125_Power:1795682377,1795237369628.dd50ddf280243727f80fc1fb6377741b. reads=0 writes=305808 store_mb=573
+REGION server=bigdata-hbase-worker-1 name=usertable,driver7:mid_1125_vibration:17955266,1795237355735.8afc142ce145a5cba32074fde663f13c. reads=0 writes=310629 store_mb=564
+REGION server=bigdata-hbase-worker-1 name=usertable,driver7:side_7_level:1795404007,1795237355735.0366c1b41f60b101b1704ef6862a2b33. reads=0 writes=310289 store_mb=561
+REGION server=bigdata-hbase-worker-1 name=usertable,driver9:cor_4_Humidity:179529726,1795235598276.99562f61455976661987ae48cd33ad14. reads=0 writes=878661 store_mb=1015
+REGION server=bigdata-hbase-worker-1 name=usertable,driver9:cor_5_Pressure:17953249,1795235598276.5136659a59abf69551470290537ff987. reads=0 writes=876318 store_mb=1016
+REGION server=bigdata-hbase-worker-1 name=usertable,driver9:mid_1125_level_admittance:17953424,1795235534495.36d1b72770bbe545174d7f09c101bfd5. reads=0 writes=896057 store_mb=1017
+REGION server=bigdata-hbase-worker-1 name=usertable,driver9:side_7_level_vibrating:179553451,1795237524888.19eaf2567bcd6dfc7c2add7040d6e7fc. reads=0 writes=451972 store_mb=567
+REGION server=bigdata-hbase-worker-1 name=usertable,driver9:side_8_Pressure:179538574,1795237524888.0505de963dd79be232d7515947bfccd2. reads=0 writes=452087 store_mb=568
+SERVER name=bigdata-hbase-worker-4 regions=36
+REGION server=bigdata-hbase-worker-4 name=usertable,driver7:ang_90_level_vibrating:17952716,1795237354731.cb2ae2f9da9e32b7f2fbdd42c1d472fe. reads=0 writes=558684 store_mb=548
+REGION server=bigdata-hbase-worker-4 name=usertable,driver7:bef_1195_Pressure:1795659623,1795237354731.605217779baf3725c4206b17c5637260. reads=0 writes=555715 store_mb=541
+REGION server=bigdata-hbase-worker-4 name=usertable,driver7:cent_9_Flow:179527283,1795237355603.984fb3a9fb8337fa4d4631b2c99134de. reads=0 writes=559564 store_mb=548
+REGION server=bigdata-hbase-worker-4 name=usertable,driver7:cent_9_level:1795643582,1795237355603.74cd4c9f4a47b1941d455f026db36d6a. reads=0 writes=555942 store_mb=539
+REGION server=bigdata-hbase-worker-4 name=usertable,driver7:cor_1_Level:179526491,1795237100873.221f52dea72f7c66d9d60b31b2a146db. reads=0 writes=558995 store_mb=513
+REGION server=bigdata-hbase-worker-4 name=usertable,driver7:cor_1_level_vibrating:179556334,1795237100873.86c9db00a975f25f649e9e445cbbf142. reads=0 writes=555061 store_mb=515
+REGION server=bigdata-hbase-worker-4 name=usertable,driver7:cor_4_Temperature:179526224,1795237099860.0e92930a9b2872db54b0087de9bc2d5c. reads=0 writes=557951 store_mb=513
+REGION server=bigdata-hbase-worker-4 name=usertable,driver7:cor_5_Flow:179554564,1795237099860.3a6cd7ac0a80cc87053d91e8447e1173. reads=0 writes=556810 store_mb=516
+REGION server=bigdata-hbase-worker-4 name=usertable,driver7:side_8_Level:17952522,1795237336560.59114b4c4ca228d5de913470cfe83ab3. reads=0 writes=564228 store_mb=547
+REGION server=bigdata-hbase-worker-4 name=usertable,driver7:side_8_level_rotating:179566296,1795237336560.b0ba1d9d936c52ec496b1b74ba55c65b. reads=0 writes=551118 store_mb=534
+REGION server=bigdata-hbase-worker-4 name=usertable,driver8:aft_1120_Pressure:1795292912,1795235256206.c2ef42045cf640b57c7ee58a8e691e21. reads=0 writes=995785 store_mb=978
+REGION server=bigdata-hbase-worker-4 name=usertable,driver8:ang_30_Temperature:1795245191,1795235294231.d7107c18408788544d03541bc4ad5032. reads=0 writes=1062455 store_mb=1008
+REGION server=bigdata-hbase-worker-4 name=usertable,driver8:ang_45_level_admittance:179552375,1795237057645.5cb7b5bf4e4ebd926ec7c042669b5915. reads=0 writes=547411 store_mb=525
+REGION server=bigdata-hbase-worker-4 name=usertable,driver8:ang_60_Power:1795380357,1795237057645.085ce942f13023e7724aecfaed28b9bb. reads=0 writes=551435 store_mb=521
+REGION server=bigdata-hbase-worker-4 name=usertable,driver8:ang_60_vibration:1795236221,1795237110645.3dae9d8c867a6f3124cc6f24537c87df. reads=0 writes=543631 store_mb=514
+REGION server=bigdata-hbase-worker-4 name=usertable,driver8:bef_1195_Level:179523904,1795237111404.d7acb9ee1eaa444aa71a2bc0cd23e1e4. reads=0 writes=541777 store_mb=514
+REGION server=bigdata-hbase-worker-4 name=usertable,driver8:bef_1195_level_vibrating:179553085,1795237111404.38ab2c07be0e93498397f9ec8866e1df. reads=0 writes=539838 store_mb=515
+REGION server=bigdata-hbase-worker-4 name=usertable,driver8:cent_9_Pressure:17952511,1795237451184.be32dc7de63cab32e5625d5ff0f29bd3. reads=0 writes=541269 store_mb=547
+REGION server=bigdata-hbase-worker-4 name=usertable,driver8:cent_9_vibration:179556909,1795237451184.06ce41a424be4e8d003101fec64a75f7. reads=0 writes=540192 store_mb=541
+REGION server=bigdata-hbase-worker-4 name=usertable,driver8:cor_1_level_admittance:179525913,1795237440185.f288002b9274989d661da72666a39ca0. reads=0 writes=541489 store_mb=547
+REGION server=bigdata-hbase-worker-4 name=usertable,driver8:cor_4_Level:179560359,1795237440185.03f2f63346eb41d700579ba0587fd5dc. reads=0 writes=540411 store_mb=540
+REGION server=bigdata-hbase-worker-4 name=usertable,driver8:cor_4_tilt:1795256402,1795237488378.d2891aa710df219bef7e3c42edb10581. reads=0 writes=540513 store_mb=550
+REGION server=bigdata-hbase-worker-4 name=usertable,driver8:cor_5_Temperature:1795620572,1795237488378.f2ae71a04aaf9604d3b7812685d27d13. reads=0 writes=539508 store_mb=540
+REGION server=bigdata-hbase-worker-4 name=usertable,driver8:mid_1125_Humidity:179526413,1795237443202.3a653b99b2ff38ffa8e06f4adfa1ecd5. reads=0 writes=541102 store_mb=549
+REGION server=bigdata-hbase-worker-4 name=usertable,driver8:mid_1125_level_rotating:179561257,1795237443202.5e200e591321abe9b2ae99a13de13c23. reads=0 writes=540108 store_mb=539
+REGION server=bigdata-hbase-worker-4 name=usertable,driver9:aft_1120_level_rotating:17953203,1795237558707.04de1fe8062225992607dc59ef9e025b. reads=0 writes=560036 store_mb=1132
+REGION server=bigdata-hbase-worker-4 name=usertable,driver9:ang_30_Pneumatic_level:179571205,1795237558707.ed484fd353e92ad91ecb56dcced810ae. reads=0 writes=559747 store_mb=1132
+REGION server=bigdata-hbase-worker-4 name=usertable,driver9:ang_30_tilt:1795533068,1795237532794.89bc2b0bb70d97df0cb4b4f0681d4ba3. reads=0 writes=561924 store_mb=569
+REGION server=bigdata-hbase-worker-4 name=usertable,driver9:ang_45_level:1795392,1795237532794.19ada6cbc931239839b70221d7017821. reads=0 writes=561818 store_mb=567
+REGION server=bigdata-hbase-worker-4 name=usertable,driver9:ang_60_level_vibrating:17955207,1795237093098.6e8dafd21ae85a785d0391b8fe1dc774. reads=0 writes=540922 store_mb=513
+REGION server=bigdata-hbase-worker-4 name=usertable,driver9:ang_90_Temperature:1795243934,1795237072301.887fc927cf53db08bc591ecd37470a6f. reads=0 writes=544202 store_mb=511
+REGION server=bigdata-hbase-worker-4 name=usertable,driver9:bef_1195_Flow:179555009,1795237072301.1845b4e6a821268ce1c61e4fe96b341d. reads=0 writes=539547 store_mb=516
+REGION server=bigdata-hbase-worker-4 name=usertable,driver9:bef_1195_level_rotating:179527945,1795237087141.0d158058b0e82fb19c74d6f6584054f6. reads=0 writes=543506 store_mb=510
+REGION server=bigdata-hbase-worker-4 name=usertable,driver9:cent_9_Pneumatic_level:1795578921,1795237087141.3772fa6fcd9ad4d40c3366cb9c926fc7. reads=0 writes=538422 store_mb=517
+REGION server=bigdata-hbase-worker-4 name=usertable,driver9:cent_9_tilt:1795277091,1795237085407.8f4fec2ece4365a5f0fddb5cfa225e6c. reads=0 writes=544697 store_mb=510
+REGION server=bigdata-hbase-worker-4 name=usertable,driver9:cor_1_Temperature:179559989,1795237085407.ecf48eb089844231216a02c97a826bd3. reads=0 writes=538899 store_mb=517
+SERVER name=bigdata-hbase-worker-2 regions=35
+REGION server=bigdata-hbase-worker-2 name=usertable,driver12:side_8_tilt:179524941,1795235573087.f301df43a9d16d165ea74b2f80b8b1eb. reads=0 writes=1025011 store_mb=1017
+REGION server=bigdata-hbase-worker-2 name=usertable,driver1:ang_30_Flow:17956771,1795235573087.f1a23754755b71fc20e069e429ca7509. reads=0 writes=1032551 store_mb=1014
+REGION server=bigdata-hbase-worker-2 name=usertable,driver1:ang_45_Level:179542716,1795235518056.86c4663d28333b5cb579dcf62fd2b438. reads=0 writes=1046380 store_mb=1014
+REGION server=bigdata-hbase-worker-2 name=usertable,driver1:ang_60_Temperature:179536377,1795235518056.caa9be948abad12dcf473e11c43d0e02. reads=0 writes=1045367 store_mb=1018
+REGION server=bigdata-hbase-worker-2 name=usertable,driver1:cor_5_level_admittance:17952376,1795235573654.b05f4ba3b47d82d5b096d76e4bcafacc. reads=0 writes=1025352 store_mb=1018
+REGION server=bigdata-hbase-worker-2 name=usertable,driver1:mid_1125_level_vibrating:179556832,1795235573654.ec5b0f18317a3c18be4ce4473c7299b2. reads=0 writes=1029663 store_mb=1019
+REGION server=bigdata-hbase-worker-2 name=usertable,driver1:side_7_vibration:179537215,1795235523186.4eb35161b6e9582c18c414d0634a68c9. reads=0 writes=1027638 store_mb=1006
+REGION server=bigdata-hbase-worker-2 name=usertable,driver2:aft_1120_Flow:179566827,1795237027682.417bf782b82df4733470e574ea2ffe96. reads=0 writes=546070 store_mb=522
+REGION server=bigdata-hbase-worker-2 name=usertable,driver2:aft_1120_level_rotating:17954797,1795237027682.5d84dd816230c8bbc4aa8bb9a640f74a. reads=0 writes=549945 store_mb=510
+REGION server=bigdata-hbase-worker-2 name=usertable,driver2:cent_9_Pneumatic_level:17952461,1795235661990.d86e6abb6ef86890cafb25e42383d830. reads=0 writes=1031010 store_mb=1012
+REGION server=bigdata-hbase-worker-2 name=usertable,driver2:cor_1_Pressure:1795388084,1795237236985.1e8efbb12c5650c88ea772aefc8a0d1a. reads=0 writes=527218 store_mb=514
+REGION server=bigdata-hbase-worker-2 name=usertable,driver2:cor_1_vibration:1795604247,1795237236985.b96d55db875c4ee9938b3cd32d8cdddc. reads=0 writes=522122 store_mb=521
+REGION server=bigdata-hbase-worker-2 name=usertable,driver2:cor_4_level_admittance:179524872,1795235658457.18338f8af352e1b09ca135f8f9d4ae3b. reads=0 writes=1031015 store_mb=1012
+REGION server=bigdata-hbase-worker-2 name=usertable,driver2:cor_5_level_vibrating:179539176,1795237225794.dd11e008c34a201c78f034b0c815c60f. reads=0 writes=526860 store_mb=512
+REGION server=bigdata-hbase-worker-2 name=usertable,driver2:mid_1125_Pressure:179562145,1795237225794.83f1168c116cba5afe8643520f49d5dc. reads=0 writes=521763 store_mb=520
+REGION server=bigdata-hbase-worker-2 name=usertable,driver2:side_7_Flow:179524025,1795235664894.ce786b7ee0b4bcfda2ec5051a8420d51. reads=0 writes=1028754 store_mb=1010
+REGION server=bigdata-hbase-worker-2 name=usertable,driver2:side_8_Humidity:1795353881,1795235664894.77df77d7eb33690e5f4bf9c2a52d5393. reads=0 writes=1024901 store_mb=1012
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:aft_1120_tilt:1795459956,1795236729262.86fcbd5b53407f43501cb50add40e0ff. reads=0 writes=576106 store_mb=512
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:ang_45_Humidity:179563664,1795236660904.41dcf418f8210a2a751dcabd3f14cd95. reads=0 writes=583064 store_mb=530
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:ang_45_tilt:179523996,1795237369987.5384872c4d33556036f2796b75ff8bd3. reads=0 writes=540426 store_mb=549
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:ang_60_Temperature:179561613,1795237369987.9fe2ab3d4f86c400f515154092ecbd1f. reads=0 writes=537987 store_mb=540
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:ang_90_Humidity:1795255043,1795237375207.8b1dc4e3c4463c45c60f169baca62c8f. reads=0 writes=540464 store_mb=548
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:ang_90_level_rotating:1795616826,1795237375207.77e8d4d6e80a861d9e411aea1d0c3e0c. reads=0 writes=537518 store_mb=541
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:bef_1195_Pressure:179527166,1795237347279.e8b5b156d39cb341e27a2c4c75b57e6d. reads=0 writes=540593 store_mb=548
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:bef_1195_vibration:1795623,1795237347279.ef981e0f27e557407947da098e38bf67. reads=0 writes=538065 store_mb=540
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:cent_9_level:1795280815,1795237368349.de6970d87e06185e81cb2c32b603084f. reads=0 writes=540994 store_mb=548
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:cor_1_Humidity:179564197,1795237368349.704e84b7a7a74639e032fa4bcd40fe59. reads=0 writes=538466 store_mb=542
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:cor_1_level_vibrating:17953029,1795237385984.001e9f78eb6f8388dbe350ce4494be4b. reads=0 writes=553948 store_mb=559
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:cor_4_Pressure:1795866562,1795237385984.d3caf2917d8c34f9cab070307780127a. reads=0 writes=551394 store_mb=558
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:cor_5_Flow:17955224,1795237350480.50b94480425af7135d3db4a791b7982a. reads=0 writes=555718 store_mb=557
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:cor_5_level_rotating:179537364,1795237350480.f65d46338dbd79dd2867f0a7f9613f75. reads=0 writes=555737 store_mb=564
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:mid_1125_Pressure:179527101,1795237358791.1284f0ad7fef44fffb58129a8313caab. reads=0 writes=553456 store_mb=560
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:mid_1125_vibration:1795795533,1795237358791.9d9ea70e69758b1c793f5f3b6e79616c. reads=0 writes=551157 store_mb=557
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:side_7_level:1795499546,1795237321272.505917523e67b39a33476c231aa5aefd. reads=0 writes=556299 store_mb=557
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:side_8_Level:1795344634,1795237321272.ce63eded700f4759c85b59238b263ab7. reads=0 writes=556391 store_mb=562
+SERVER name=bigdata-hbase-worker-3 regions=34
+REGION server=bigdata-hbase-worker-3 name=usertable,,1795235603012.4483ac03c31279e00cf1d35364365bd4. reads=0 writes=1065496 store_mb=1018
+REGION server=bigdata-hbase-worker-3 name=usertable,driver10:ang_30_Level:17955673,1795235603012.200dd99aa88b46de20a394e57b8f04e6. reads=0 writes=1069130 store_mb=1021
+REGION server=bigdata-hbase-worker-3 name=usertable,driver10:ang_45_Pressure:179537278,1795237554001.e0507101a1fc016b0882d155638ef9ea. reads=0 writes=544381 store_mb=1136
+REGION server=bigdata-hbase-worker-3 name=usertable,driver10:ang_45_vibration:1795634154,1795237554001.66e62e8f32277df4d48bcd0d442bccbf. reads=0 writes=543942 store_mb=1136
+REGION server=bigdata-hbase-worker-3 name=usertable,driver10:ang_60_level_admittance:179532585,1795237552716.554e80fd408f37c7c7027907cae383e0. reads=0 writes=543816 store_mb=567
+REGION server=bigdata-hbase-worker-3 name=usertable,driver10:ang_90_Level:179559303,1795237552716.832f120757c557e8a813740bcf7fabe5. reads=0 writes=544099 store_mb=569
+REGION server=bigdata-hbase-worker-3 name=usertable,driver10:cor_5_level_vibrating:179524699,1795235597546.2da2ebcdd784fbaa8dc8eeec35f2e1e7. reads=0 writes=1059636 store_mb=1012
+REGION server=bigdata-hbase-worker-3 name=usertable,driver10:mid_1125_vibration:1795487665,1795237058409.c64c4b520ca9f055984ba9a44cd4e736. reads=0 writes=544800 store_mb=501
+REGION server=bigdata-hbase-worker-3 name=usertable,driver10:side_7_Temperature:179577988,1795237058409.09be17972c5026cc6b2f0b66dd0eef1b. reads=0 writes=538136 store_mb=530
+REGION server=bigdata-hbase-worker-3 name=usertable,driver10:side_8_Humidity:1795462894,1795237326322.4cb914c7f384d179ddcac1572f9dc823. reads=0 writes=564768 store_mb=557
+REGION server=bigdata-hbase-worker-3 name=usertable,driver10:side_8_level_admittance:1796011858,1795237326322.bde6e3afa8efad2748ce675218e8bbf2. reads=0 writes=564438 store_mb=550
+REGION server=bigdata-hbase-worker-3 name=usertable,driver11:aft_1120_Power:179550342,1795236965096.558b5b2aa0faae6a9a0553076e83dca0. reads=0 writes=548181 store_mb=531
+REGION server=bigdata-hbase-worker-3 name=usertable,driver11:aft_1120_vibration:179535199,1795236965096.19ef3451e080636d37d2171f3321e6f3. reads=0 writes=550143 store_mb=531
+REGION server=bigdata-hbase-worker-3 name=usertable,driver11:ang_30_level:1795239004,1795235212642.9be2234b24a6275f6d30a57101b1c0c7. reads=0 writes=1064634 store_mb=1013
+REGION server=bigdata-hbase-worker-3 name=usertable,driver11:ang_45_level_rotating:17955089,1795237028452.47a797a0b356b1b1d2adb5bad8b1c5ed. reads=0 writes=544144 store_mb=502
+REGION server=bigdata-hbase-worker-3 name=usertable,driver11:ang_60_Power:1795805791,1795237028452.f04ae947c928dc654bd7a4ab676c9a28. reads=0 writes=538852 store_mb=532
+REGION server=bigdata-hbase-worker-3 name=usertable,driver11:ang_60_vibration:1795486277,1795237511495.907c79731e4a9ea0122d7fd1e5e9ce55. reads=0 writes=553599 store_mb=554
+REGION server=bigdata-hbase-worker-3 name=usertable,driver11:ang_90_level:17957895,1795237511495.48b9182cbef76f4c30f309bc12b88279. reads=0 writes=552595 store_mb=580
+REGION server=bigdata-hbase-worker-3 name=usertable,driver11:bef_1195_Level:17955057,1795236834688.1ab1870fa5702cb63a77673acb6e66a9. reads=0 writes=562126 store_mb=521
+REGION server=bigdata-hbase-worker-3 name=usertable,driver11:bef_1195_tilt:179536462,1795236834688.ad1032a5f874eaa10e18c88420ce13a9. reads=0 writes=565435 store_mb=518
+REGION server=bigdata-hbase-worker-3 name=usertable,driver11:side_7_Level:179530857,1795235161040.3b00c41b7556c563800d3a4e4b2a4de3. reads=0 writes=1015304 store_mb=969
+REGION server=bigdata-hbase-worker-3 name=usertable,driver11:side_8_Pneumatic_level:179534375,1795237425313.f5412df1208dc1a681145a48c665daac. reads=0 writes=531997 store_mb=554
+REGION server=bigdata-hbase-worker-3 name=usertable,driver11:side_8_level_vibrating:179567769,1795237425313.ea64211e57e269ae20316d8599ebb9e2. reads=0 writes=525723 store_mb=535
+REGION server=bigdata-hbase-worker-3 name=usertable,driver12:aft_1120_Temperature:179535673,1795237350012.43f73d392bf144a20ff7453d19b4f20a. reads=0 writes=560235 store_mb=565
+REGION server=bigdata-hbase-worker-3 name=usertable,driver12:ang_30_Humidity:179544007,1795237350012.7aaccca1e0bb16f1adf32e72980b07a4. reads=0 writes=562476 store_mb=563
+REGION server=bigdata-hbase-worker-3 name=usertable,driver12:ang_30_level_rotating:179552026,1795237270944.d24da47ea4e3e463aab372b81a4d8048. reads=0 writes=566079 store_mb=555
+REGION server=bigdata-hbase-worker-3 name=usertable,driver12:ang_45_Pressure:179565074,1795237270944.91af68147dca875b6d8c4051e23e648b. reads=0 writes=566306 store_mb=576
+REGION server=bigdata-hbase-worker-3 name=usertable,driver12:ang_60_Humidity:1795235364,1795235454636.436e6bf17de9343aed81a087f8251d7d. reads=0 writes=1023114 store_mb=973
+REGION server=bigdata-hbase-worker-3 name=usertable,driver12:ang_90_Pressure:179523732,1795235454636.e6572addfdfbf92779a3b3972023eab7. reads=0 writes=1023906 store_mb=973
+REGION server=bigdata-hbase-worker-3 name=usertable,driver12:bef_1195_level_admittance:179524452,1795235460194.cf3062314b5630f5e335b7d22f1e958f. reads=0 writes=1022464 store_mb=973
+REGION server=bigdata-hbase-worker-3 name=usertable,driver12:cent_9_level_vibrating:179523821,1795235460194.cbbf2a7a4b87dceacbbbaf95ca4407e5. reads=0 writes=1022472 store_mb=972
+REGION server=bigdata-hbase-worker-3 name=usertable,driver12:cor_4_Flow:1795241474,1795235443205.17e13dd5d111d32ac2215987971cd61e. reads=0 writes=1026136 store_mb=972
+REGION server=bigdata-hbase-worker-3 name=usertable,driver12:cor_5_Power:179525484,1795235443205.cc4454aececc203c064051a2c8d1b4fa. reads=0 writes=1024552 store_mb=973
+REGION server=bigdata-hbase-worker-3 name=usertable,driver12:mid_1125_level:179526006,1795235438897.6e20ac4dcc960e4054d61819636f0495. reads=0 writes=1025093 store_mb=972
+SERVER name=bigdata-hbase-worker-6 regions=42
+REGION server=bigdata-hbase-worker-6 name=hbase:meta,,1 reads=2284 writes=120 store_mb=0
+REGION server=bigdata-hbase-worker-6 name=hbase:namespace,,1795233348599.c1fec8c75fbd35163972b75029ca887a. reads=6 writes=2 store_mb=0
+REGION server=bigdata-hbase-worker-6 name=usertable,driver10:ang_90_tilt:1795263686,1795237396835.010bb19c7456fce0a1e5ceb36a948566. reads=0 writes=448670 store_mb=565
+REGION server=bigdata-hbase-worker-6 name=usertable,driver10:bef_1195_Temperature:179562831,1795237396835.55b85820c3d316141b4388d272a2406d. reads=0 writes=447164 store_mb=557
+REGION server=bigdata-hbase-worker-6 name=usertable,driver10:cent_9_Humidity:179527568,1795237442470.36bfb8cd802e42f32fdb5a9321a8adc1. reads=0 writes=447336 store_mb=565
+REGION server=bigdata-hbase-worker-6 name=usertable,driver10:cent_9_level_admittance:179559621,1795237442470.6c1da66d6d96a9dfafb635ae52f13a78. reads=0 writes=446299 store_mb=557
+REGION server=bigdata-hbase-worker-6 name=usertable,driver10:cor_1_Power:179524689,1795237404370.cc178f54aeaedbe663f3cfcb8060248b. reads=0 writes=447139 store_mb=562
+REGION server=bigdata-hbase-worker-6 name=usertable,driver10:cor_1_tilt:1795545,1795237404370.3ee82631fe0255e6ca2424ff0fe1a065. reads=0 writes=448786 store_mb=559
+REGION server=bigdata-hbase-worker-6 name=usertable,driver10:cor_4_level:1795257393,1795237423802.08ee03e45a5f2460a9e1d88f71fdba29. reads=0 writes=446018 store_mb=1122
+REGION server=bigdata-hbase-worker-6 name=usertable,driver10:cor_5_Humidity:179556613,1795237423802.7ad2da6d1239ef01c3ea85bd3eea06c1. reads=0 writes=447609 store_mb=558
+REGION server=bigdata-hbase-worker-6 name=usertable,driver1:ang_90_level_rotating:17952813,1795237520891.454514fa0c67643acf0040ce0f8a73c1. reads=0 writes=429256 store_mb=1089
+REGION server=bigdata-hbase-worker-6 name=usertable,driver1:bef_1195_Power:179562227,1795237520891.01cb9a8ec4f73dbccde1199897c1d350. reads=0 writes=428227 store_mb=1089
+REGION server=bigdata-hbase-worker-6 name=usertable,driver1:bef_1195_vibration:1795247156,1795237484773.4b0d6fd23c95775f6999d1e921d4a166. reads=0 writes=431335 store_mb=1088
+REGION server=bigdata-hbase-worker-6 name=usertable,driver1:cent_9_Temperature:1795600636,1795237484773.ef46cd5fe1c785bdcbb05ffc3a88289e. reads=0 writes=430010 store_mb=1088
+REGION server=bigdata-hbase-worker-6 name=usertable,driver1:cor_1_Humidity:1795243864,1795237516360.88f4b3e10c78c0003d9efc7812303d88. reads=0 writes=430923 store_mb=1089
+REGION server=bigdata-hbase-worker-6 name=usertable,driver1:cor_1_level_rotating:17955716,1795237516360.45fb5bc8b689ccba6affb2fb261eb04b. reads=0 writes=429785 store_mb=1089
+REGION server=bigdata-hbase-worker-6 name=usertable,driver1:cor_4_Pressure:17952422,1795237498387.82413ef646a6fd653b83783786330533. reads=0 writes=431332 store_mb=1089
+REGION server=bigdata-hbase-worker-6 name=usertable,driver1:cor_4_vibration:17955499,1795237498387.e782679ffbd65cdc117da91af70ec769. reads=0 writes=431177 store_mb=1089
+REGION server=bigdata-hbase-worker-6 name=usertable,driver3:aft_1120_Level:179545716,1795236729262.6472396a477afe07c7bab35087e97254. reads=0 writes=28004 store_mb=573
+REGION server=bigdata-hbase-worker-6 name=usertable,driver3:ang_30_Temperature:179548578,1795236660904.33ae6c99348f8e9949e563423de6c31d. reads=0 writes=31061 store_mb=583
+REGION server=bigdata-hbase-worker-6 name=usertable,driver3:side_8_level_vibrating:179523557,1795235468443.d38c6424df6e2681c4e4ecf2af7292c2. reads=0 writes=858757 store_mb=1003
+REGION server=bigdata-hbase-worker-6 name=usertable,driver4:aft_1120_vibration:179559759,1795235468443.ebd553f7cc84198225b34ce2d4974c7a. reads=0 writes=859566 store_mb=1006
+REGION server=bigdata-hbase-worker-6 name=usertable,driver4:ang_45_Humidity:179535943,1795237499199.023faa7bf6b74567cfcb326063f56624. reads=0 writes=440210 store_mb=1126
+REGION server=bigdata-hbase-worker-6 name=usertable,driver4:ang_45_level_rotating:1795630083,1795237499199.a0bccce7f186f69e8460dcf800f5782f. reads=0 writes=439622 store_mb=566
+REGION server=bigdata-hbase-worker-6 name=usertable,driver4:ang_60_Pressure:179533304,1795237517445.991dfe4e96333dbaaeedc6706e9c67e4. reads=0 writes=439647 store_mb=1126
+REGION server=bigdata-hbase-worker-6 name=usertable,driver4:ang_60_vibration:179559075,1795237517445.7ea91b65e6ffc21cb34a5bd10777e44f. reads=0 writes=438906 store_mb=1126
+REGION server=bigdata-hbase-worker-6 name=usertable,driver4:ang_90_level_admittance:179530141,1795237483776.f18e73a5bbdada86e8edd0203267cbf9. reads=0 writes=440071 store_mb=562
+REGION server=bigdata-hbase-worker-6 name=usertable,driver4:bef_1195_Level:179558663,1795237483776.8096717a2fa4d1f3f0eef065f2829836. reads=0 writes=439985 store_mb=566
+REGION server=bigdata-hbase-worker-6 name=usertable,driver4:bef_1195_tilt:1795290196,1795237511001.ef8eb5394c85c07e63c35b16cef64054. reads=0 writes=439230 store_mb=1127
+REGION server=bigdata-hbase-worker-6 name=usertable,driver4:cent_9_Pressure:179559193,1795237511001.027cad016810f478805fc1deb77d65cc. reads=0 writes=438698 store_mb=1127
+REGION server=bigdata-hbase-worker-6 name=usertable,driver4:cor_1_Flow:17952744,1795237478585.7458c392f79d15bd5b9a93beb9e5de9a. reads=0 writes=441178 store_mb=1128
+REGION server=bigdata-hbase-worker-6 name=usertable,driver4:cor_1_level_admittance:1795561151,1795237478585.d7df0fa0ecc232ed31c3e70a296ac2b1. reads=0 writes=441939 store_mb=564
+REGION server=bigdata-hbase-worker-6 name=usertable,driver4:cor_4_Power:1795266532,1795237496191.6a7d42a910627d19e44baf06ab8f612e. reads=0 writes=440463 store_mb=563
+REGION server=bigdata-hbase-worker-6 name=usertable,driver4:cor_4_tilt:1795549538,1795237496191.b074d7adf58e2ce906c5fdd33954f37e. reads=0 writes=441049 store_mb=565
+REGION server=bigdata-hbase-worker-6 name=usertable,driver6:cor_1_vibration:1795252659,1795237541894.e6080a12110073fc9d344a92cd69c95c. reads=0 writes=255151 store_mb=1048
+REGION server=bigdata-hbase-worker-6 name=usertable,driver6:cor_4_level:1795576811,1795237541894.976a7f69117d16afaa0ae80f58a37b2e. reads=0 writes=255031 store_mb=1048
+REGION server=bigdata-hbase-worker-6 name=usertable,driver6:cor_5_Level:179529494,1795237547050.f3fff8dc75abd610b68c52276fcb6900. reads=0 writes=254842 store_mb=1048
+REGION server=bigdata-hbase-worker-6 name=usertable,driver6:cor_5_level_vibrating:179561484,1795237547050.745bcf36bc8c758c2334259c42e170cf. reads=0 writes=254601 store_mb=1048
+REGION server=bigdata-hbase-worker-6 name=usertable,driver8:ang_90_level:1795556042,1795237110645.93ba2485e9509fdf045255154490367c. reads=0 writes=18583 store_mb=531
+REGION server=bigdata-hbase-worker-6 name=usertable,driver8:side_7_Power:179526975,1795235184308.b9b40aa0a74b9f661a7c97b02de27a6a. reads=0 writes=433827 store_mb=956
+REGION server=bigdata-hbase-worker-6 name=usertable,driver9:aft_1120_Flow:1795350531,1795237237666.a340f0a7336de0e666f4eba299c26bf7. reads=0 writes=25185 store_mb=559
+REGION server=bigdata-hbase-worker-6 name=usertable,driver9:ang_60_Level:179523474,1795237093098.668ad31ebd7ff6b60246450da06e1e9b. reads=0 writes=23267 store_mb=529
+nil
+nil
+nil
+Picked up JAVA_TOOL_OPTIONS: -Xms256m -Xmx1g
+Configured Capacity: 1261449363456 (1.15 TB)
+Present Capacity: 1193403211219 (1.09 TB)
+DFS Remaining: 666406756064 (620.64 GB)
+DFS Used: 526996455155 (490.80 GB)
+DFS Used%: 44.16%
+Under replicated blocks: 0
+Blocks with corrupt replicas: 0
+Missing blocks: 0
+Missing blocks (with replication factor 1): 0
+
+-------------------------------------------------
+Live datanodes (6):
+
+Name: 172.18.0.8:50010 (bigdata-hbase-worker-2.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-2
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 88831346219 (82.73 GB)
+Non DFS Used: 0 (0 B)
+DFS Remaining: 110612433062 (103.02 GB)
+DFS Used%: 42.25%
+DFS Remaining%: 52.61%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 3
+Last contact: Sat Nov 21 05:06:27 UTC 2026
+
+
+Name: 172.18.0.7:50010 (bigdata-hbase-worker-1.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-1
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 87468997667 (81.46 GB)
+Non DFS Used: 231474141 (220.75 MB)
+DFS Remaining: 110923221955 (103.31 GB)
+DFS Used%: 41.60%
+DFS Remaining%: 52.76%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 31
+Last contact: Sat Nov 21 05:06:27 UTC 2026
+
+
+Name: 172.18.0.9:50010 (bigdata-hbase-worker-3.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-3
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 89000426716 (82.89 GB)
+Non DFS Used: 50615076 (48.27 MB)
+DFS Remaining: 110039076099 (102.48 GB)
+DFS Used%: 42.33%
+DFS Remaining%: 52.34%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 19
+Last contact: Sat Nov 21 05:06:27 UTC 2026
+
+
+Name: 172.18.0.12:50010 (bigdata-hbase-worker-6.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-6
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 83474439055 (77.74 GB)
+Non DFS Used: 0 (0 B)
+DFS Remaining: 115142997784 (107.24 GB)
+DFS Used%: 39.70%
+DFS Remaining%: 54.77%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 29
+Last contact: Sat Nov 21 05:06:27 UTC 2026
+
+
+Name: 172.18.0.10:50010 (bigdata-hbase-worker-4.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-4
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 93157271155 (86.76 GB)
+Non DFS Used: 0 (0 B)
+DFS Remaining: 105668987454 (98.41 GB)
+DFS Used%: 44.31%
+DFS Remaining%: 50.26%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 23
+Last contact: Sat Nov 21 05:06:27 UTC 2026
+
+
+Name: 172.18.0.11:50010 (bigdata-hbase-worker-5.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-5
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 85063974343 (79.22 GB)
+Non DFS Used: 0 (0 B)
+DFS Remaining: 114020039710 (106.19 GB)
+DFS Used%: 40.46%
+DFS Remaining%: 54.23%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 21
+Last contact: Sat Nov 21 05:06:27 UTC 2026
+
+

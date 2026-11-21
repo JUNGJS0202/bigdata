@@ -4,9 +4,8 @@
 
 ## 0. 준비 (한 번)
 
-- Terraform 설치, AWS 액세스 키 설정, EC2 vCPU 할당량 32 이상 확인
-- SSH 키(`~/.ssh/id_ed25519`), 키트 zip을 `kit/`에 두기
-- `cp infra/aws/terraform.tfvars.example infra/aws/terraform.tfvars` 후 `owner` 수정
+- IAM 사용자 액세스 키 발급, EC2 vCPU 할당량 32 이상 확인(콘솔), 키트 zip을 `kit/`에 두기
+- `bash infra/aws/setup-local.sh`: Terraform 설치, 액세스 키 등록, SSH 키, `terraform.tfvars`, 자격 증명 확인
 
 ## 1. 환경 만들기 (로컬 PC)
 
@@ -32,14 +31,15 @@ bash scripts/aws.sh batch experiments/batches/sf-1-calibrate.list   # yes 입력
 ```
 
 - 배치 순서: `sf-1-calibrate` → `sf-2-medium` → `sf-3-large` (선택: `sf-4`, `sf-5`는 EBS 증설 후)
-- 배치 1 뒤에 driver 병목(`012m` vs `012m-i16`)과 남은 시간(`plan`)을 확인합니다.
+- 키트 JVM은 12개입니다(8·12·16 비교 결과, AWS_EXPERIMENTS.md 2.1). 배치 1은 이미 끝났고, 배치 2·3부터 진행합니다.
 - 중간에 `Ctrl-b d`로 tmux에서 나와도 계속 돕니다. 다시 붙기: `tmux attach -t sf`
 
 ## 4. 결과 확인·받기
 
 ```bash
 # EC2: SF 비교표
-bash scripts/aws.sh compare-sf /srv/bigdata/observability/runs/*-sf-w6-[0-9][0-9][0-9]m/
+R=/srv/bigdata/observability/runs
+bash scripts/aws.sh compare-sf $R/*-sf-w6-012m-i12/ $R/*-sf-w6-024m/ $R/*-sf-w6-048m/ $R/*-sf-w6-096m/
 
 # 로컬: 결과 압축본 받기
 mkdir -p results/aws

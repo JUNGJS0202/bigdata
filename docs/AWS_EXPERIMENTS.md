@@ -9,7 +9,7 @@
 | 구분 | 내용 |
 |---|---|
 | SF | 수집할 레코드 수(규격 4.1). 600만 → 1,200만 → 2,400만 → 4,800만 → 9,600만 (선택: 1억 9,200만, 3억 8,400만) |
-| 고정 조건 | worker 6개, worker당 CPU 쿼터 3·메모리 12g·EBS 1개, RS 힙 6g·DN 힙 1g, 키트 JVM 8개·스레드 10, 분할 1024 MiB·flush 128 MiB, balancer 기본값(5분) |
+| 고정 조건 | worker 6개, worker당 CPU 쿼터 3·메모리 12g·EBS 1개, RS 힙 6g·DN 힙 1g, 키트 JVM **12개**·스레드 10(2.1 driver 병목 확인 결과), 분할 1024 MiB·flush 128 MiB, balancer 기본값(5분) |
 | 바뀌는 것 | SF(측정)와 워밍업 레코드 수(같은 값). 매 실험은 데이터 초기화부터 시작 |
 | 주 지표 | 대표 IoTps = SF ÷ 측정 시간(4.3), Run 1·2 중 낮은 값(2.3). 가장 작은 SF 대비 비율(1.0에 가까울수록 처리량 유지) |
 | 부 지표 | INSERT 지연(평균·p99), 측정·검증 시간 |
@@ -59,13 +59,27 @@ bash scripts/aws.sh experiment experiments/sf-w6/sf-w6-024m.env      # 실험 �
 
 배치 1 뒤에 확인합니다.
 
-1. **driver 병목**: `012m`과 `012m-i16`(키트 JVM 16개)의 대표 IoTps를 비교합니다. `012m-i16`이 측정 편차 이상으로 높으면 JVM 8개로는 부하가 모자란 것입니다. 그때는 `sf-w6-*.env` 전부의 `NUM_INSTANCES_PER_CLIENT`를 16으로 바꾸고 006m·012m을 다시 측정합니다.
+1. **driver 병목**: SF 1,200만에서 키트 JVM 수만 바꿔 비교합니다(아래 2.1의 결과로 12개를 선택함).
 2. **남은 시간**: `bash scripts/aws.sh plan experiments/batches/sf-2-medium.list experiments/batches/sf-3-large.list`
 3. **디스크**: `df -h /srv/bigdata/worker-root/workers/*`, 실행 중 최고 사용량은 Grafana "HDFS 사용량".
 
 진행 상황은 `tmux attach -t sf`, 다른 창에서 `tail -f /srv/bigdata/observability/runs/<폴더>/experiment.log`, 또는 Grafana로 봅니다. 한 실험이 실패하면 `FAILED` 표시를 남기고 다음 실험으로 넘어가고, Ctrl-C는 진행 중인 실험을 정리한 뒤 배치 전체를 멈춥니다.
 
-### 2.1 실험 파일
+### 2.1 driver 병목 확인 결과 (키트 JVM 수 선택)
+
+SF 1,200만, worker 6개, 나머지 조건 동일. 처리량 = SF ÷ 측정 시간.
+
+| JVM 수 | 처리량 Run 1 / Run 2 (건/s) | 낮은 값 | driver 평균 / 최대 코어 (8 vCPU) | 포화 샘플(≥7.6코어) |
+|---|---|---|---|---|
+| 8 (`012m`) | 34,453 / 33,121 | 33,121 | 4.7~4.9 / 6.8 | 0% |
+| **12 (`012m-i12`)** | 39,399 / 36,370 | **36,370** | 5.1~5.4 / 7.5 | 0% |
+| 16 (`012m-i16`) | 35,155 / 35,898 | 35,155 | 6.0 / 7.85 | 16~17% |
+
+- 8개는 부하가 부족합니다(12개에서 약 10% 증가). 16개는 driver CPU가 포화되어 처리량이 오히려 줄었습니다. 그래서 **12개**로 정했습니다.
+- 동시 요청 ÷ 처리량으로 역산한 평균 지연은 약 2.4 → 3.2 → 4.5 ms입니다. 동시성을 50% 늘렸을 때 처리량은 12%만 늘었으므로, 12개는 SUT 포화 지점 근처입니다.
+- SF 시리즈는 JVM 12개로 측정합니다. 12M 지점은 `012m-i12` 결과를 쓰고, 6M 지점은 JVM 8개로만 측정돼 있습니다(`006m`을 12개로 다시 돌리면 시리즈에 포함 가능, 약 30분). 실험 파일(`experiments/sf-w6/*.env`)은 모두 12로 바꿨고, 이미 측정한 결과의 실제 값은 각 결과의 `meta/params.env`에 남아 있습니다.
+
+### 2.2 실험 파일
 
 | 변수 | 의미 |
 |---|---|
@@ -79,7 +93,7 @@ bash scripts/aws.sh experiment experiments/sf-w6/sf-w6-024m.env      # 실험 �
 
 worker당 자원과 cpuset은 `.env.aws`에서만 정합니다(실험 파일에 넣으면 거부). 키트 파라미터(`Benchmark_Parameters.sh`)는 실험마다 위 값으로 만든 사본을 driver에 넣고, 사본은 결과 폴더에 남습니다.
 
-### 2.2 실험 하나가 하는 일
+### 2.3 실험 하나가 하는 일
 
 preflight → 이미지 빌드 → 이전 클러스터 정상 종료 → HDFS·HBase 데이터 초기화(결과·Prometheus·Grafana는 유지) → 기동 → smoke-test → 키트 파라미터 적용·실행 환경 기록 → 키트 실행(측정 중 리전 배치·자원 주기 기록) → 결과 수집(키트 로그, Prometheus 지표, 컨테이너 로그) → 정상 종료 → 요약·압축. 중간에 실패하거나 Ctrl-C로 멈춰도 수집·정상 종료·압축은 실행됩니다.
 
@@ -105,10 +119,13 @@ preflight → 이미지 빌드 → 이전 클러스터 정상 종료 → HDFS·H
 ### 3.2 비교표
 
 ```bash
-bash scripts/aws.sh compare-sf /srv/bigdata/observability/runs/*-sf-w6-[0-9][0-9][0-9]m/
+R=/srv/bigdata/observability/runs
+bash scripts/aws.sh compare-sf $R/*-sf-w6-012m-i12/ $R/*-sf-w6-024m/ $R/*-sf-w6-048m/ $R/*-sf-w6-096m/
 ```
 
-SF 순으로 Run 1·2 IoTps, 대표 IoTps(낮은 값), 가장 작은 SF 대비 비율, 측정·검증 시간, p99, 검증 결과, 키트 시간 조건을 보여 줍니다. 패턴은 driver 확인용 `012m-i16`을 뺍니다(설정이 섞이면 거부). 같은 실험을 다시 돌렸으면 가장 최근 결과만 씁니다. Run 1·2 차이가 측정 편차이므로, SF 간 차이가 이보다 작으면 의미 있는 차이로 보기 어렵습니다.
+JVM 12개 결과만 묶습니다. JVM 8개로 측정한 `006m`·`012m` 결과를 함께 넣으면 설정이 섞여 거부됩니다(`006m`을 12개로 다시 측정했다면 `$R/*-sf-w6-006m/`의 최근 결과를 앞에 추가). 같은 실험을 다시 돌렸으면 가장 최근 결과만 씁니다.
+
+SF 순으로 Run 1·2 IoTps, 대표 IoTps(낮은 값), 가장 작은 SF 대비 비율, 측정·검증 시간, p99, 검증 결과, 키트 시간 조건을 보여 줍니다. Run 1·2 차이가 측정 편차이므로, SF 간 차이가 이보다 작으면 의미 있는 차이로 보기 어렵습니다.
 
 ### 3.3 로컬로 받기
 
@@ -116,7 +133,7 @@ SF 순으로 Run 1·2 IoTps, 대표 IoTps(낮은 값), 가장 작은 SF 대비 �
 mkdir -p results/aws
 scp -i ~/.ssh/id_ed25519 "ubuntu@$(terraform -chdir=infra/aws output -raw public_ip):/srv/bigdata/observability/runs/*.tar.gz" results/aws/
 cd results/aws && for f in *.tar.gz; do tar -xzf "$f"; done
-python3 scripts/aws-summarize.py compare-sf results/aws/*-sf-w6-[0-9][0-9][0-9]m/   # 로컬에서도 같은 스크립트 사용 가능
+python3 scripts/aws-summarize.py compare-sf results/aws/*-sf-w6-012m-i12/ results/aws/*-sf-w6-0[249][468]m/   # 로컬에서도 같은 스크립트 사용 가능
 ```
 
 `results/`는 gitignore 대상입니다. 최종 결과를 저장소에 남길 때는 별도 브랜치에 `git add -f`로 올립니다(로컬 측정의 `final` 브랜치와 같은 방식).
