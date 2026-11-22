@@ -1,0 +1,82 @@
+{
+ "run_dir": "20261120T101850Z-sf-w6-024m",
+ "failed": false,
+ "params": {
+  "EXPERIMENT_NAME": "sf-w6-024m",
+  "AWS_WORKERS": "6",
+  "RECORDS_PER_WORKER": "4000000",
+  "WARMUP_RECORDS_PER_WORKER": "4000000",
+  "DATABASE_RECORDS_COUNT": "24000000",
+  "WARMUP_RECORDS_COUNT": "24000000",
+  "NUM_INSTANCES_PER_CLIENT": "12",
+  "AWS_SPLIT_MIB": "1024",
+  "AWS_FLUSH_MIB": "128",
+  "AWS_WORKER_CPUS": "3",
+  "AWS_WORKER_MEMORY": "12g",
+  "AWS_MASTER_CPUS": "2"
+ },
+ "workers": 6,
+ "records": 24000000,
+ "warmup_records": 24000000,
+ "runs": [
+  {
+   "run": 1,
+   "warmup_s": 753.345,
+   "run_s": 636.633,
+   "warmup_rate": 31857.91370487625,
+   "iotps_calc": 37698.328550357895,
+   "iotps_official": null,
+   "both_ge_1800": false,
+   "kit_metric": false,
+   "validation_s": 332.0,
+   "latency": {
+    "instances": 12,
+    "insert_ops": 24958785,
+    "avg_ms": 2.842175431656629,
+    "p95_ms_mean": 4.197666666666667,
+    "p95_ms_max": 4.415,
+    "p99_ms_mean": 24.419,
+    "p99_ms_max": 26.911,
+    "max_ms": 8896.511,
+    "ycsb_throughput_sum": 41704.13995890255
+   }
+  },
+  {
+   "run": 2,
+   "warmup_s": 725.041,
+   "run_s": 652.91,
+   "warmup_rate": 33101.57632464923,
+   "iotps_calc": 36758.5118929102,
+   "iotps_official": null,
+   "both_ge_1800": false,
+   "kit_metric": false,
+   "validation_s": 332.0,
+   "latency": {
+    "instances": 12,
+    "insert_ops": 24958685,
+    "avg_ms": 2.814555124638978,
+    "p95_ms_mean": 4.110333333333333,
+    "p95_ms_max": 4.591,
+    "p99_ms_mean": 24.665666666666667,
+    "p99_ms_max": 26.527,
+    "max_ms": 10403.839,
+    "ycsb_throughput_sum": 42147.90894823834
+   }
+  }
+ ],
+ "replication_checks_ok": 2,
+ "rows_inserted": [
+  49917011,
+  49916922
+ ],
+ "validation_failures": [],
+ "row_bytes": 1018.2788259460389,
+ "iotps_rep": 36758.5118929102,
+ "complete": true,
+ "recommendation": {
+  "records_per_worker": 14760000,
+  "based_on_rate": 37698.328550357895,
+  "split_mib": 1536,
+  "per_worker_data_mib_per_run": 28667
+ }
+}

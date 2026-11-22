@@ -1,0 +1,82 @@
+{
+ "run_dir": "20261120T044105Z-sf-w6-012m",
+ "failed": false,
+ "params": {
+  "EXPERIMENT_NAME": "sf-w6-012m",
+  "AWS_WORKERS": "6",
+  "RECORDS_PER_WORKER": "2000000",
+  "WARMUP_RECORDS_PER_WORKER": "2000000",
+  "DATABASE_RECORDS_COUNT": "12000000",
+  "WARMUP_RECORDS_COUNT": "12000000",
+  "NUM_INSTANCES_PER_CLIENT": "8",
+  "AWS_SPLIT_MIB": "1024",
+  "AWS_FLUSH_MIB": "128",
+  "AWS_WORKER_CPUS": "3",
+  "AWS_WORKER_MEMORY": "12g",
+  "AWS_MASTER_CPUS": "2"
+ },
+ "workers": 6,
+ "records": 12000000,
+ "warmup_records": 12000000,
+ "runs": [
+  {
+   "run": 1,
+   "warmup_s": 420.916,
+   "run_s": 348.3,
+   "warmup_rate": 28509.251252031285,
+   "iotps_calc": 34453.05770887166,
+   "iotps_official": null,
+   "both_ge_1800": false,
+   "kit_metric": false,
+   "validation_s": 151.0,
+   "latency": {
+    "instances": 8,
+    "insert_ops": 12479342,
+    "avg_ms": 2.020091608435765,
+    "p95_ms_mean": 2.51125,
+    "p95_ms_max": 2.617,
+    "p99_ms_mean": 24.311,
+    "p99_ms_max": 27.615,
+    "max_ms": 6299.647,
+    "ycsb_throughput_sum": 38798.50429045658
+   }
+  },
+  {
+   "run": 2,
+   "warmup_s": 493.921,
+   "run_s": 362.312,
+   "warmup_rate": 24295.383269794158,
+   "iotps_calc": 33120.62531740599,
+   "iotps_official": null,
+   "both_ge_1800": false,
+   "kit_metric": false,
+   "validation_s": 154.0,
+   "latency": {
+    "instances": 8,
+    "insert_ops": 12479351,
+    "avg_ms": 2.0595346181063423,
+    "p95_ms_mean": 2.7275,
+    "p95_ms_max": 2.871,
+    "p99_ms_mean": 19.898,
+    "p99_ms_max": 23.055,
+    "max_ms": 4231.167,
+    "ycsb_throughput_sum": 38425.23961950672
+   }
+  }
+ ],
+ "replication_checks_ok": 2,
+ "rows_inserted": [
+  24958275,
+  24958361
+ ],
+ "validation_failures": [],
+ "row_bytes": 1023.3683983094884,
+ "iotps_rep": 33120.62531740599,
+ "complete": true,
+ "recommendation": {
+  "records_per_worker": 13440000,
+  "based_on_rate": 34453.05770887166,
+  "split_mib": 1536,
+  "per_worker_data_mib_per_run": 26234
+ }
+}

@@ -1,0 +1,46 @@
+[1/3] driver 중지
+ Container bigdata-hbase-driver-1 Stopping 
+ Container bigdata-hbase-driver-1 Stopped 
+[2/3] HBase 클러스터 종료 요청 (hbase master stop)
+      종료 대기 중: HBase 프로세스 7개 실행 중 (0s)
+      종료 대기 중: HBase 프로세스 6개 실행 중 (5s)
+      종료 대기 중: HBase 프로세스 3개 실행 중 (10s)
+      HBase 종료 완료
+[3/3] HDFS·ZooKeeper·모니터링 컨테이너 중지
+ Container bigdata-hbase-driver-1 Stopping 
+ Container bigdata-hbase-node-exporter-1 Stopping 
+ Container bigdata-hbase-grafana-1 Stopping 
+ Container bigdata-hbase-cadvisor-1 Stopping 
+ Container bigdata-hbase-driver-1 Stopped 
+ Container bigdata-hbase-worker-1 Stopping 
+ Container bigdata-hbase-worker-2 Stopping 
+ Container bigdata-hbase-worker-3 Stopping 
+ Container bigdata-hbase-worker-4 Stopping 
+ Container bigdata-hbase-worker-6 Stopping 
+ Container bigdata-hbase-worker-5 Stopping 
+ Container bigdata-hbase-cadvisor-1 Stopped 
+ Container bigdata-hbase-node-exporter-1 Stopped 
+ Container bigdata-hbase-grafana-1 Stopped 
+ Container bigdata-hbase-prometheus-1 Stopping 
+ Container bigdata-hbase-prometheus-1 Stopped 
+ Container bigdata-hbase-worker-3 Stopped 
+ Container bigdata-hbase-worker-4 Stopped 
+ Container bigdata-hbase-worker-2 Stopped 
+ Container bigdata-hbase-worker-5 Stopped 
+ Container bigdata-hbase-worker-1 Stopped 
+ Container bigdata-hbase-worker-6 Stopped 
+ Container bigdata-hbase-master-1 Stopping 
+ Container bigdata-hbase-master-1 Stopped 
+NAME                            STATUS
+bigdata-hbase-cadvisor-1        Exited (0) 1 second ago
+bigdata-hbase-driver-1          Exited (0) 22 seconds ago
+bigdata-hbase-grafana-1         Exited (0) 1 second ago
+bigdata-hbase-master-1          Exited (0) Less than a second ago
+bigdata-hbase-node-exporter-1   Exited (143) 1 second ago
+bigdata-hbase-prometheus-1      Exited (0) 1 second ago
+bigdata-hbase-worker-1          Exited (0) Less than a second ago
+bigdata-hbase-worker-2          Exited (0) Less than a second ago
+bigdata-hbase-worker-3          Exited (0) Less than a second ago
+bigdata-hbase-worker-4          Exited (0) Less than a second ago
+bigdata-hbase-worker-5          Exited (0) Less than a second ago
+bigdata-hbase-worker-6          Exited (0) Less than a second ago

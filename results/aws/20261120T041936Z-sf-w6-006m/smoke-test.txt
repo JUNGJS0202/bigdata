@@ -1,0 +1,225 @@
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/hbase-1.2.12/lib/slf4j-log4j12-1.7.5.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop-2.7.7/share/hadoop/common/lib/slf4j-log4j12-1.7.10.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Log4jLoggerFactory]
+active master:  master:16000 1795148390893
+0 backup masters
+6 live servers
+    bigdata-hbase-worker-1:16020 1795148386795
+        requestsPerSecond=3.0, numberOfOnlineRegions=1, usedHeapMB=458, maxHeapMB=5888, numberOfStores=1, numberOfStorefiles=0, storefileUncompressedSizeMB=0, storefileSizeMB=0, memstoreSizeMB=0, storefileIndexSizeMB=0, readRequestsCount=1, writeRequestsCount=2, rootIndexSizeKB=0, totalStaticIndexSizeKB=0, totalStaticBloomSizeKB=0, totalCompactingKVs=0, currentCompactedKVs=0, compactionProgressPct=NaN, coprocessors=[MultiRowMutationEndpoint]
+    bigdata-hbase-worker-6:16020 1795148387664
+        requestsPerSecond=1.0, numberOfOnlineRegions=1, usedHeapMB=410, maxHeapMB=5888, numberOfStores=1, numberOfStorefiles=0, storefileUncompressedSizeMB=0, storefileSizeMB=0, memstoreSizeMB=0, storefileIndexSizeMB=0, readRequestsCount=6, writeRequestsCount=2, rootIndexSizeKB=0, totalStaticIndexSizeKB=0, totalStaticBloomSizeKB=0, totalCompactingKVs=0, currentCompactedKVs=0, compactionProgressPct=NaN, coprocessors=[]
+    bigdata-hbase-worker-5:16020 1795148387355
+        requestsPerSecond=0.0, numberOfOnlineRegions=0, usedHeapMB=247, maxHeapMB=5888, numberOfStores=0, numberOfStorefiles=0, storefileUncompressedSizeMB=0, storefileSizeMB=0, memstoreSizeMB=0, storefileIndexSizeMB=0, readRequestsCount=0, writeRequestsCount=0, rootIndexSizeKB=0, totalStaticIndexSizeKB=0, totalStaticBloomSizeKB=0, totalCompactingKVs=0, currentCompactedKVs=0, compactionProgressPct=NaN, coprocessors=[]
+    bigdata-hbase-worker-2:16020 1795148386863
+        requestsPerSecond=0.0, numberOfOnlineRegions=0, usedHeapMB=247, maxHeapMB=5888, numberOfStores=0, numberOfStorefiles=0, storefileUncompressedSizeMB=0, storefileSizeMB=0, memstoreSizeMB=0, storefileIndexSizeMB=0, readRequestsCount=0, writeRequestsCount=0, rootIndexSizeKB=0, totalStaticIndexSizeKB=0, totalStaticBloomSizeKB=0, totalCompactingKVs=0, currentCompactedKVs=0, compactionProgressPct=NaN, coprocessors=[]
+    bigdata-hbase-worker-3:16020 1795148386955
+        requestsPerSecond=0.0, numberOfOnlineRegions=0, usedHeapMB=248, maxHeapMB=5888, numberOfStores=0, numberOfStorefiles=0, storefileUncompressedSizeMB=0, storefileSizeMB=0, memstoreSizeMB=0, storefileIndexSizeMB=0, readRequestsCount=0, writeRequestsCount=0, rootIndexSizeKB=0, totalStaticIndexSizeKB=0, totalStaticBloomSizeKB=0, totalCompactingKVs=0, currentCompactedKVs=0, compactionProgressPct=NaN, coprocessors=[]
+    bigdata-hbase-worker-4:16020 1795148387369
+        requestsPerSecond=0.0, numberOfOnlineRegions=0, usedHeapMB=247, maxHeapMB=5888, numberOfStores=0, numberOfStorefiles=0, storefileUncompressedSizeMB=0, storefileSizeMB=0, memstoreSizeMB=0, storefileIndexSizeMB=0, readRequestsCount=0, writeRequestsCount=0, rootIndexSizeKB=0, totalStaticIndexSizeKB=0, totalStaticBloomSizeKB=0, totalCompactingKVs=0, currentCompactedKVs=0, compactionProgressPct=NaN, coprocessors=[]
+0 dead servers
+Aggregate load: 4, regions: 2
+
+nil
+Configured Capacity: 1261449363456 (1.15 TB)
+Present Capacity: 1194776154198 (1.09 TB)
+DFS Remaining: 1194776004944 (1.09 TB)
+DFS Used: 149254 (145.76 KB)
+DFS Used%: 0.00%
+Under replicated blocks: 0
+Blocks with corrupt replicas: 0
+Missing blocks: 0
+Missing blocks (with replication factor 1): 0
+
+-------------------------------------------------
+Live datanodes (6):
+
+Name: 172.18.0.10:50010 (bigdata-hbase-worker-4.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-4
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 24619 (24.04 KB)
+Non DFS Used: 106453 (103.96 KB)
+DFS Remaining: 198816149549 (185.16 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.57%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 11
+Last contact: Fri Nov 20 04:20:08 UTC 2026
+
+
+Name: 172.18.0.11:50010 (bigdata-hbase-worker-5.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-5
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 24952 (24.37 KB)
+Non DFS Used: 97928 (95.63 KB)
+DFS Remaining: 199084590203 (185.41 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.69%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 7
+Last contact: Fri Nov 20 04:20:08 UTC 2026
+
+
+Name: 172.18.0.7:50010 (bigdata-hbase-worker-1.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-1
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 25056 (24.47 KB)
+Non DFS Used: 97824 (95.53 KB)
+DFS Remaining: 199218807848 (185.54 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.76%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 5
+Last contact: Fri Nov 20 04:20:07 UTC 2026
+
+
+Name: 172.18.0.8:50010 (bigdata-hbase-worker-2.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-2
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 24629 (24.05 KB)
+Non DFS Used: 81867 (79.95 KB)
+DFS Remaining: 199218826560 (185.54 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.76%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 5
+Last contact: Fri Nov 20 04:20:07 UTC 2026
+
+
+Name: 172.18.0.9:50010 (bigdata-hbase-worker-3.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-3
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 24576 (24 KB)
+Non DFS Used: 65536 (64 KB)
+DFS Remaining: 199218839718 (185.54 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.76%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 5
+Last contact: Fri Nov 20 04:20:07 UTC 2026
+
+
+Name: 172.18.0.12:50010 (bigdata-hbase-worker-6.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-6
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 25422 (24.83 KB)
+Non DFS Used: 113842 (111.17 KB)
+DFS Remaining: 199218791066 (185.54 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.76%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 5
+Last contact: Fri Nov 20 04:20:08 UTC 2026
+
+
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/hbase-1.2.12/lib/slf4j-log4j12-1.7.5.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop-2.7.7/share/hadoop/common/lib/slf4j-log4j12-1.7.10.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Log4jLoggerFactory]
+active master:  master:16000 1795148390893
+0 backup masters
+6 live servers
+    bigdata-hbase-worker-1:16020 1795148386795
+        requestsPerSecond=0.0, numberOfOnlineRegions=1, usedHeapMB=460, maxHeapMB=5888, numberOfStores=1, numberOfStorefiles=0, storefileUncompressedSizeMB=0, storefileSizeMB=0, memstoreSizeMB=0, storefileIndexSizeMB=0, readRequestsCount=1, writeRequestsCount=2, rootIndexSizeKB=0, totalStaticIndexSizeKB=0, totalStaticBloomSizeKB=0, totalCompactingKVs=0, currentCompactedKVs=0, compactionProgressPct=NaN, coprocessors=[MultiRowMutationEndpoint]
+    bigdata-hbase-worker-6:16020 1795148387664
+        requestsPerSecond=0.0, numberOfOnlineRegions=1, usedHeapMB=410, maxHeapMB=5888, numberOfStores=1, numberOfStorefiles=0, storefileUncompressedSizeMB=0, storefileSizeMB=0, memstoreSizeMB=0, storefileIndexSizeMB=0, readRequestsCount=6, writeRequestsCount=2, rootIndexSizeKB=0, totalStaticIndexSizeKB=0, totalStaticBloomSizeKB=0, totalCompactingKVs=0, currentCompactedKVs=0, compactionProgressPct=NaN, coprocessors=[]
+    bigdata-hbase-worker-5:16020 1795148387355
+        requestsPerSecond=0.0, numberOfOnlineRegions=0, usedHeapMB=247, maxHeapMB=5888, numberOfStores=0, numberOfStorefiles=0, storefileUncompressedSizeMB=0, storefileSizeMB=0, memstoreSizeMB=0, storefileIndexSizeMB=0, readRequestsCount=0, writeRequestsCount=0, rootIndexSizeKB=0, totalStaticIndexSizeKB=0, totalStaticBloomSizeKB=0, totalCompactingKVs=0, currentCompactedKVs=0, compactionProgressPct=NaN, coprocessors=[]
+    bigdata-hbase-worker-2:16020 1795148386863
+        requestsPerSecond=0.0, numberOfOnlineRegions=0, usedHeapMB=247, maxHeapMB=5888, numberOfStores=0, numberOfStorefiles=0, storefileUncompressedSizeMB=0, storefileSizeMB=0, memstoreSizeMB=0, storefileIndexSizeMB=0, readRequestsCount=0, writeRequestsCount=0, rootIndexSizeKB=0, totalStaticIndexSizeKB=0, totalStaticBloomSizeKB=0, totalCompactingKVs=0, currentCompactedKVs=0, compactionProgressPct=NaN, coprocessors=[]
+    bigdata-hbase-worker-3:16020 1795148386955
+        requestsPerSecond=0.0, numberOfOnlineRegions=0, usedHeapMB=248, maxHeapMB=5888, numberOfStores=0, numberOfStorefiles=0, storefileUncompressedSizeMB=0, storefileSizeMB=0, memstoreSizeMB=0, storefileIndexSizeMB=0, readRequestsCount=0, writeRequestsCount=0, rootIndexSizeKB=0, totalStaticIndexSizeKB=0, totalStaticBloomSizeKB=0, totalCompactingKVs=0, currentCompactedKVs=0, compactionProgressPct=NaN, coprocessors=[]
+    bigdata-hbase-worker-4:16020 1795148387369
+        requestsPerSecond=0.0, numberOfOnlineRegions=0, usedHeapMB=247, maxHeapMB=5888, numberOfStores=0, numberOfStorefiles=0, storefileUncompressedSizeMB=0, storefileSizeMB=0, memstoreSizeMB=0, storefileIndexSizeMB=0, readRequestsCount=0, writeRequestsCount=0, rootIndexSizeKB=0, totalStaticIndexSizeKB=0, totalStaticBloomSizeKB=0, totalCompactingKVs=0, currentCompactedKVs=0, compactionProgressPct=NaN, coprocessors=[]
+0 dead servers
+Aggregate load: 0, regions: 2
+
+nil
+smoke_1795148413
+0 row(s) in 1.3250 seconds
+
+Hbase::Table - smoke_1795148413
+0 row(s) in 0.0620 seconds
+
+nil
+COLUMN  CELL
+ cf:value timestamp=1795148414598, value=hello-hbase
+1 row(s) in 0.0310 seconds
+
+nil
+1 row(s) in 0.0240 seconds
+
+nil
+0 row(s) in 0.3650 seconds
+
+nil
+ROW  COLUMN+CELL
+ row1 column=cf:value, timestamp=1795148414598, value=hello-hbase
+1 row(s) in 0.0180 seconds
+
+nil
+0 row(s) in 2.2550 seconds
+
+nil
+0 row(s) in 1.2530 seconds
+
+nil
+Replication 2 set: /smoke/data
+Waiting for /smoke/data ... done
+Connecting to namenode via http://master:50070/fsck?ugi=root&files=1&blocks=1&locations=1&path=%2Fsmoke%2Fdata
+FSCK started by root (auth:SIMPLE) from /172.18.0.6 for path /smoke/data at Fri Nov 20 04:20:23 UTC 2026
+/smoke/data 17 bytes, 1 block(s):  OK
+0. BP-1707740361-172.18.0.6-1795148381387:blk_1073741842_1018 len=17 repl=2 [DatanodeInfoWithStorage[172.18.0.10:50010,DS-b1748aad-cf99-448d-a9f1-55df9f13e1e8,DISK], DatanodeInfoWithStorage[172.18.0.12:50010,DS-2d7aabf2-aa98-4ac6-bd5e-51f4542d58ca,DISK]]
+
+Status: HEALTHY
+ Total size:	17 B
+ Total dirs:	0
+ Total files:	1
+ Total symlinks:		0
+ Total blocks (validated):	1 (avg. block size 17 B)
+ Minimally replicated blocks:	1 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	2
+ Average block replication:	2.0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Number of data-nodes:		6
+ Number of racks:		1
+FSCK ended at Fri Nov 20 04:20:23 UTC 2026 in 2 milliseconds
+
+
+The filesystem under path '/smoke/data' is HEALTHY

@@ -1,0 +1,147 @@
+{
+ "start": "2026-11-20T04:19:29Z",
+ "end": "2026-11-20T04:41:36Z",
+ "step_s": 15,
+ "queries": [
+  {
+   "file": "01.json",
+   "title": "수집 대상 UP",
+   "expr": "sum(up)"
+  },
+  {
+   "file": "02.json",
+   "title": "수집 대상 DOWN",
+   "expr": "count(up) - sum(up)"
+  },
+  {
+   "file": "03.json",
+   "title": "RegionServer (HMaster 기준)",
+   "expr": "max(hadoop_hbase_numregionservers{sub=\"Server\"})"
+  },
+  {
+   "file": "04.json",
+   "title": "Live DataNode",
+   "expr": "max(hadoop_namenode_numlivedatanodes)"
+  },
+  {
+   "file": "05.json",
+   "title": "복제 부족 블록",
+   "expr": "max(hadoop_namenode_underreplicatedblocks)"
+  },
+  {
+   "file": "06.json",
+   "title": "리전 수 합계",
+   "expr": "sum(hadoop_hbase_regioncount{sub=\"Server\"})"
+  },
+  {
+   "file": "07.json",
+   "title": "쓰기 요청 / 초",
+   "expr": "rate(hadoop_hbase_writerequestcount{sub=\"Server\"}[1m])"
+  },
+  {
+   "file": "08.json",
+   "title": "읽기 요청 / 초",
+   "expr": "rate(hadoop_hbase_readrequestcount{sub=\"Server\"}[1m])"
+  },
+  {
+   "file": "09.json",
+   "title": "리전 수",
+   "expr": "hadoop_hbase_regioncount{sub=\"Server\"}"
+  },
+  {
+   "file": "10.json",
+   "title": "Mutate 지연 p99",
+   "expr": "hadoop_hbase_mutate_99th_percentile{sub=\"Server\"}"
+  },
+  {
+   "file": "11.json",
+   "title": "WAL sync 지연 p99",
+   "expr": "hadoop_hbase_synctime_99th_percentile{sub=\"WAL\"}"
+  },
+  {
+   "file": "12.json",
+   "title": "MemStore 크기",
+   "expr": "hadoop_hbase_memstoresize{sub=\"Server\"}"
+  },
+  {
+   "file": "13.json",
+   "title": "flush 대기열",
+   "expr": "hadoop_hbase_flushqueuelength{sub=\"Server\"}"
+  },
+  {
+   "file": "14.json",
+   "title": "compaction 대기열",
+   "expr": "hadoop_hbase_compactionqueuelength{sub=\"Server\"}"
+  },
+  {
+   "file": "15.json",
+   "title": "StoreFile 수",
+   "expr": "hadoop_hbase_storefilecount{sub=\"Server\"}"
+  },
+  {
+   "file": "16.json",
+   "title": "DataNode 쓰기량 / 초",
+   "expr": "rate(hadoop_datanode_byteswritten[1m])"
+  },
+  {
+   "file": "17.json",
+   "title": "DataNode 읽기량 / 초",
+   "expr": "rate(hadoop_datanode_bytesread[1m])"
+  },
+  {
+   "file": "18.json",
+   "title": "HDFS 사용량",
+   "expr": "max(hadoop_namenode_capacityused)"
+  },
+  {
+   "file": "19.json",
+   "title": "CPU 사용 (코어)",
+   "expr": "sum by (name) (rate(container_cpu_usage_seconds_total{name=~\"bigdata-hbase-.+\"}[1m]))"
+  },
+  {
+   "file": "20.json",
+   "title": "메모리 사용 / 상한",
+   "expr": "container_memory_working_set_bytes{name=~\"bigdata-hbase-.+\"} / container_spec_memory_limit_bytes{name=~\"bigdata-hbase-.+\"}"
+  },
+  {
+   "file": "21.json",
+   "title": "네트워크 수신 / 초",
+   "expr": "sum by (name) (rate(container_network_receive_bytes_total{name=~\"bigdata-hbase-.+\"}[1m]))"
+  },
+  {
+   "file": "22.json",
+   "title": "디스크 쓰기 / 초",
+   "expr": "sum by (name) (rate(container_fs_writes_bytes_total{name=~\"bigdata-hbase-.+\"}[1m]))"
+  },
+  {
+   "file": "23.json",
+   "title": "worker CPU 스로틀링 발생 비율",
+   "expr": "100 * sum by (name) (rate(container_cpu_cfs_throttled_periods_total{name=~\"bigdata-hbase-worker-[0-9]+\"}[1m])) / sum by (name) (rate(container_cpu_cfs_periods_total{name=~\"bigdata-hbase-worker-[0-9]+\"}[1m]))"
+  },
+  {
+   "file": "24.json",
+   "title": "힙 사용량",
+   "expr": "jvm_memory_used_bytes{area=\"heap\"}"
+  },
+  {
+   "file": "25.json",
+   "title": "GC 시간 비율",
+   "expr": "rate(jvm_gc_collection_seconds_sum[1m])"
+  },
+  {
+   "file": "26.json",
+   "title": "CPU 사용률",
+   "expr": "1 - avg(rate(node_cpu_seconds_total{mode=\"idle\"}[1m]))"
+  },
+  {
+   "file": "27.json",
+   "title": "메모리 사용",
+   "expr": "node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes"
+  },
+  {
+   "file": "28.json",
+   "title": "디스크 쓰기 / 초",
+   "expr": "sum(rate(node_disk_written_bytes_total[1m]))"
+  }
+ ]
+}

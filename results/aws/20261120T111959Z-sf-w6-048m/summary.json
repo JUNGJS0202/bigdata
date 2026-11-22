@@ -1,0 +1,82 @@
+{
+ "run_dir": "20261120T111959Z-sf-w6-048m",
+ "failed": false,
+ "params": {
+  "EXPERIMENT_NAME": "sf-w6-048m",
+  "AWS_WORKERS": "6",
+  "RECORDS_PER_WORKER": "8000000",
+  "WARMUP_RECORDS_PER_WORKER": "8000000",
+  "DATABASE_RECORDS_COUNT": "48000000",
+  "WARMUP_RECORDS_COUNT": "48000000",
+  "NUM_INSTANCES_PER_CLIENT": "12",
+  "AWS_SPLIT_MIB": "1024",
+  "AWS_FLUSH_MIB": "128",
+  "AWS_WORKER_CPUS": "3",
+  "AWS_WORKER_MEMORY": "12g",
+  "AWS_MASTER_CPUS": "2"
+ },
+ "workers": 6,
+ "records": 48000000,
+ "warmup_records": 48000000,
+ "runs": [
+  {
+   "run": 1,
+   "warmup_s": 1391.048,
+   "run_s": 1328.251,
+   "warmup_rate": 34506.35779642399,
+   "iotps_calc": 36137.74806117218,
+   "iotps_official": null,
+   "both_ge_1800": false,
+   "kit_metric": false,
+   "validation_s": 691.0,
+   "latency": {
+    "instances": 12,
+    "insert_ops": 49917457,
+    "avg_ms": 2.946534124805276,
+    "p95_ms_mean": 4.047666666666666,
+    "p95_ms_max": 4.247,
+    "p99_ms_mean": 22.105666666666668,
+    "p99_ms_max": 23.695,
+    "max_ms": 8740.863,
+    "ycsb_throughput_sum": 40266.20000982133
+   }
+  },
+  {
+   "run": 2,
+   "warmup_s": 1414.724,
+   "run_s": 1271.138,
+   "warmup_rate": 33928.87941393516,
+   "iotps_calc": 37761.4389625674,
+   "iotps_official": null,
+   "both_ge_1800": false,
+   "kit_metric": false,
+   "validation_s": 671.0,
+   "latency": {
+    "instances": 12,
+    "insert_ops": 49917490,
+    "avg_ms": 2.56554579286739,
+    "p95_ms_mean": 3.6153333333333335,
+    "p95_ms_max": 4.001,
+    "p99_ms_mean": 24.25766666666667,
+    "p99_ms_max": 30.879,
+    "max_ms": 18268.159,
+    "ycsb_throughput_sum": 46903.99335606294
+   }
+  }
+ ],
+ "replication_checks_ok": 2,
+ "rows_inserted": [
+  99833937,
+  99833834
+ ],
+ "validation_failures": [],
+ "row_bytes": 1002.6890788848198,
+ "iotps_rep": 36137.74806117218,
+ "complete": true,
+ "recommendation": {
+  "records_per_worker": 14760000,
+  "based_on_rate": 37761.4389625674,
+  "split_mib": 1536,
+  "per_worker_data_mib_per_run": 28228
+ }
+}

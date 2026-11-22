@@ -1,0 +1,155 @@
+## uname
+Linux ip-172-31-15-87 7.0.0-1017-aws #18~24.04.1-Ubuntu SMP PREEMPT Thu Oct 29 17:57:24 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+## os-release
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+## lscpu
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  32
+On-line CPU(s) list:                     0-31
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) Platinum 8488C
+CPU family:                              6
+Model:                                   143
+Thread(s) per core:                      2
+Core(s) per socket:                      16
+Socket(s):                               1
+Stepping:                                8
+BogoMIPS:                                4800.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               768 KiB (16 instances)
+L1i cache:                               512 KiB (16 instances)
+L2 cache:                                32 MiB (16 instances)
+L3 cache:                                105 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-31
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+## lscpu -e
+CPU CORE SOCKET NODE
+  0    0      0    0
+  1    1      0    0
+  2    2      0    0
+  3    3      0    0
+  4    4      0    0
+  5    5      0    0
+  6    6      0    0
+  7    7      0    0
+  8    8      0    0
+  9    9      0    0
+ 10   10      0    0
+ 11   11      0    0
+ 12   12      0    0
+ 13   13      0    0
+ 14   14      0    0
+ 15   15      0    0
+ 16    0      0    0
+ 17    1      0    0
+ 18    2      0    0
+ 19    3      0    0
+ 20    4      0    0
+ 21    5      0    0
+ 22    6      0    0
+ 23    7      0    0
+ 24    8      0    0
+ 25    9      0    0
+ 26   10      0    0
+ 27   11      0    0
+ 28   12      0    0
+ 29   13      0    0
+ 30   14      0    0
+ 31   15      0    0
+## free -g
+               total        used        free      shared  buff/cache   available
+Mem:             123           9         108           0           6         114
+Swap:              0           0           0
+## lsblk (SERIAL = EBS volume id)
+NAME          SIZE TYPE MODEL                      SERIAL               MOUNTPOINT
+loop0        28.4M loop                                                 /snap/amazon-ssm-agent/13349
+loop1          74M loop                                                 /snap/core22/3129
+loop2        32.5M loop                                                 /snap/snapd/28332
+nvme0n1       100G disk Amazon Elastic Block Store vol06d12f52deb7ea022 
+├─nvme0n1p1    99G part                                                 /
+├─nvme0n1p14    4M part                                                 
+├─nvme0n1p15  106M part                                                 /boot/efi
+└─nvme0n1p16  913M part                                                 /boot
+nvme1n1       100G disk Amazon Elastic Block Store vol0043fe0b1c5d64247 /srv/bigdata/observability
+nvme2n1       200G disk Amazon Elastic Block Store vol06007ca41019cd88e /srv/bigdata/worker-root/workers/bigdata-hbase-worker-3
+nvme3n1       200G disk Amazon Elastic Block Store vol07c7e8186f9d57aef /srv/bigdata/worker-root/workers/bigdata-hbase-worker-2
+nvme4n1       200G disk Amazon Elastic Block Store vol08a3158d16844758b /srv/bigdata/worker-root/workers/bigdata-hbase-worker-6
+nvme5n1        50G disk Amazon Elastic Block Store vol0b7334d7454ee51d2 /srv/bigdata/master
+nvme6n1       200G disk Amazon Elastic Block Store vol08769e4b426e122b1 /srv/bigdata/worker-root/workers/bigdata-hbase-worker-1
+nvme7n1       200G disk Amazon Elastic Block Store vol006e4fe47657b8615 /srv/bigdata/worker-root/workers/bigdata-hbase-worker-5
+nvme8n1       200G disk Amazon Elastic Block Store vol0922ebc245cf486e9 /srv/bigdata/worker-root/workers/bigdata-hbase-worker-4
+## df
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme5n1     49G  1.1M   47G   1% /srv/bigdata/master
+/dev/nvme1n1     98G  167M   93G   1% /srv/bigdata/observability
+/dev/nvme6n1    196G  120K  186G   1% /srv/bigdata/worker-root/workers/bigdata-hbase-worker-1
+/dev/nvme3n1    196G  112K  186G   1% /srv/bigdata/worker-root/workers/bigdata-hbase-worker-2
+/dev/nvme2n1    196G  108K  186G   1% /srv/bigdata/worker-root/workers/bigdata-hbase-worker-3
+/dev/nvme8n1    196G  144K  186G   1% /srv/bigdata/worker-root/workers/bigdata-hbase-worker-4
+/dev/nvme7n1    196G  132K  186G   1% /srv/bigdata/worker-root/workers/bigdata-hbase-worker-5
+/dev/nvme4n1    196G  144K  186G   1% /srv/bigdata/worker-root/workers/bigdata-hbase-worker-6
+## docker
+Client: Docker Engine - Community
+ Version:           29.10.0
+ API version:       1.57
+ Go version:        go1.27.4
+ Git commit:        fdd4b8e
+ Built:             Mon Nov 16 11:00:49 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.10.0
+  API version:      1.57 (minimum version 1.40)
+  Go version:       go1.27.4
+  Git commit:       06db173
+  Built:            Mon Nov 16 11:01:38 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+Docker Compose version v5.8.0

@@ -1,0 +1,180 @@
+Picked up JAVA_TOOL_OPTIONS: -Xms256m -Xmx1g
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/hbase-1.2.12/lib/slf4j-log4j12-1.7.5.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop-2.7.7/share/hadoop/common/lib/slf4j-log4j12-1.7.10.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Log4jLoggerFactory]
+hconnection-0x4f0cab0a
+org.apache.hadoop.hbase.client.HBaseAdmin@2ef0dd86
+Master: master,16000,1795173616287
+Number of backup masters: 0
+Number of live region servers: 6
+  bigdata-hbase-worker-2,16020,1795173612560
+  bigdata-hbase-worker-5,16020,1795173613217
+  bigdata-hbase-worker-1,16020,1795173611901
+  bigdata-hbase-worker-3,16020,1795173612836
+  bigdata-hbase-worker-6,16020,1795173613048
+  bigdata-hbase-worker-4,16020,1795173612806
+Number of dead region servers: 0
+Average load: 4.166666666666667
+Number of requests: 28690
+Number of regions: 25
+Number of regions in transition: 0
+CLUSTER live_servers=6 dead_servers=0
+nil
+SERVER name=bigdata-hbase-worker-2 regions=4
+REGION server=bigdata-hbase-worker-2 name=usertable,driver2:cent_9_level:179518373,1795177617257.201428a86d84e179b9d6f9b876507ec8. reads=0 writes=854434 store_mb=838
+REGION server=bigdata-hbase-worker-2 name=usertable,driver3:ang_60_Level:1795193117,1795177617257.33224fcd708b0a3d4df3997087beb111. reads=0 writes=915283 store_mb=894
+REGION server=bigdata-hbase-worker-2 name=usertable,driver7:aft_1120_Flow:179518762,1795177599759.4b7cefb3a8852cf18135b92b269ce4a8. reads=0 writes=1017672 store_mb=982
+REGION server=bigdata-hbase-worker-2 name=usertable,driver7:cor_5_level_vibrating:179521304,1795177599759.232820021aa3b81c8d95de6c1981de0f. reads=0 writes=955207 store_mb=847
+SERVER name=bigdata-hbase-worker-5 regions=4
+REGION server=bigdata-hbase-worker-5 name=usertable,driver1:aft_1120_Level:17951835,1795177608554.3ff7dd74970e27f024e7c630ae1a5e5a. reads=0 writes=553629 store_mb=890
+REGION server=bigdata-hbase-worker-5 name=usertable,driver1:cor_5_vibration:179518792,1795177608554.60902eb265dd4a903989632d654c2027. reads=0 writes=512712 store_mb=833
+REGION server=bigdata-hbase-worker-5 name=usertable,driver5:cent_9_Pressure:1795192386,1795177587207.051d772a046d8965db949aeb776f6bae. reads=0 writes=650176 store_mb=976
+REGION server=bigdata-hbase-worker-5 name=usertable,driver6:ang_60_Level:179519326,1795177587207.6d1c79dd6bf5d3a41a7858605e152b65. reads=0 writes=733882 store_mb=999
+SERVER name=bigdata-hbase-worker-1 regions=4
+REGION server=bigdata-hbase-worker-1 name=usertable,,1795177713241.9d4ca83d481e0507689430a6adadb90b. reads=0 writes=463001 store_mb=560
+REGION server=bigdata-hbase-worker-1 name=usertable,driver10:ang_90_vibration:179518915,1795177713241.0c88d773702b3cecdb2ba17dcc6c3f70. reads=0 writes=463026 store_mb=561
+REGION server=bigdata-hbase-worker-1 name=usertable,driver10:cor_5_tilt:17951907388,1795177769121.5f6dd09a35cb44fc57b21c2142d36f71. reads=0 writes=383877 store_mb=1090
+REGION server=bigdata-hbase-worker-1 name=usertable,driver11:ang_30_Pneumatic_level:17952538,1795177769121.d95916207066744f944572326d6dd95a. reads=0 writes=385546 store_mb=532
+SERVER name=bigdata-hbase-worker-3 regions=4
+REGION server=bigdata-hbase-worker-3 name=usertable,driver3:side_8_vibration:17951797,1795177695205.c50280444f234a3882b6ec59d29a33fc. reads=0 writes=493212 store_mb=679
+REGION server=bigdata-hbase-worker-3 name=usertable,driver4:ang_90_level_vibrating:179523683,1795177695205.4e7e9544b59321c64743af609378e9fc. reads=0 writes=495927 store_mb=687
+REGION server=bigdata-hbase-worker-3 name=usertable,driver4:cor_5_level_rotating:179520964,1795177764713.152438a390078c651b59467a7aed3bd3. reads=0 writes=384535 store_mb=545
+REGION server=bigdata-hbase-worker-3 name=usertable,driver5:aft_1120_level_vibrating:179518287,1795177764713.3a50629f409c127f28bc7ffd5fd01575. reads=0 writes=385971 store_mb=525
+SERVER name=bigdata-hbase-worker-6 regions=5
+REGION server=bigdata-hbase-worker-6 name=hbase:meta,,1 reads=10432 writes=718 store_mb=0
+REGION server=bigdata-hbase-worker-6 name=usertable,driver11:cent_9_level:179519468,1795177753349.38596753776ec6a1b60eebe20ca54068. reads=0 writes=394016 store_mb=515
+REGION server=bigdata-hbase-worker-6 name=usertable,driver11:side_7_level_vibrating:179528801,1795177753349.511bd6482b5ab438bae5e2be29b1de95. reads=0 writes=396681 store_mb=560
+REGION server=bigdata-hbase-worker-6 name=usertable,driver12:ang_60_Pressure:17951807,1795177713896.e32bd37019f473a4b423cdf2dd1fb5e6. reads=0 writes=487927 store_mb=672
+REGION server=bigdata-hbase-worker-6 name=usertable,driver12:cor_4_Power:1795225355,1795177713896.90e397c0d7a8c12d7c2031c82997be5d. reads=0 writes=487916 store_mb=672
+SERVER name=bigdata-hbase-worker-4 regions=4
+REGION server=bigdata-hbase-worker-4 name=hbase:namespace,,1795173625027.0bd10c1b6b46a0fb5eb17e9686963d66. reads=0 writes=0 store_mb=0
+REGION server=bigdata-hbase-worker-4 name=usertable,driver8:cent_9_level:17951854,1795177570161.63a331265f7b94c2e138d2e3755aed10. reads=0 writes=737927 store_mb=1050
+REGION server=bigdata-hbase-worker-4 name=usertable,driver9:ang_60_Power:17951823,1795177717866.2dd197e546f7854d0912a932225d3dcc. reads=0 writes=470191 store_mb=569
+REGION server=bigdata-hbase-worker-4 name=usertable,driver9:cor_4_Level:1795178286,1795177717866.e22f43fb8f28a42ecd0073e4ff1c0544. reads=0 writes=470839 store_mb=570
+nil
+nil
+nil
+Picked up JAVA_TOOL_OPTIONS: -Xms256m -Xmx1g
+Configured Capacity: 1261449363456 (1.15 TB)
+Present Capacity: 1193628643984 (1.09 TB)
+DFS Remaining: 998482960486 (929.91 GB)
+DFS Used: 195145683498 (181.74 GB)
+DFS Used%: 16.35%
+Under replicated blocks: 0
+Blocks with corrupt replicas: 0
+Missing blocks: 0
+Missing blocks (with replication factor 1): 0
+
+-------------------------------------------------
+Live datanodes (6):
+
+Name: 172.18.0.5:50010 (bigdata-hbase-worker-1.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-1
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 29877532805 (27.83 GB)
+Non DFS Used: 205981563 (196.44 MB)
+DFS Remaining: 169119942659 (157.51 GB)
+DFS Used%: 14.21%
+DFS Remaining%: 80.44%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 10
+Last contact: Fri Nov 20 12:29:48 UTC 2026
+
+
+Name: 172.18.0.11:50010 (bigdata-hbase-worker-5.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-5
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 32313170956 (30.09 GB)
+Non DFS Used: 365392884 (348.47 MB)
+DFS Remaining: 166256116997 (154.84 GB)
+DFS Used%: 15.37%
+DFS Remaining%: 79.08%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 23
+Last contact: Fri Nov 20 12:29:49 UTC 2026
+
+
+Name: 172.18.0.9:50010 (bigdata-hbase-worker-3.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-3
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 29964950083 (27.91 GB)
+Non DFS Used: 298182077 (284.37 MB)
+DFS Remaining: 169073179321 (157.46 GB)
+DFS Used%: 14.25%
+DFS Remaining%: 80.42%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 9
+Last contact: Fri Nov 20 12:29:48 UTC 2026
+
+
+Name: 172.18.0.10:50010 (bigdata-hbase-worker-4.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-4
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 29650534011 (27.61 GB)
+Non DFS Used: 154128773 (146.99 MB)
+DFS Remaining: 169212957872 (157.59 GB)
+DFS Used%: 14.10%
+DFS Remaining%: 80.49%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 19
+Last contact: Fri Nov 20 12:29:49 UTC 2026
+
+
+Name: 172.18.0.12:50010 (bigdata-hbase-worker-6.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-6
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 29183324628 (27.18 GB)
+Non DFS Used: 0 (0 B)
+DFS Remaining: 170027087807 (158.35 GB)
+DFS Used%: 13.88%
+DFS Remaining%: 80.87%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 8
+Last contact: Fri Nov 20 12:29:49 UTC 2026
+
+
+Name: 172.18.0.8:50010 (bigdata-hbase-worker-2.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-2
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 44156171015 (41.12 GB)
+Non DFS Used: 30838009 (29.41 MB)
+DFS Remaining: 154793675830 (144.16 GB)
+DFS Used%: 21.00%
+DFS Remaining%: 73.63%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 17
+Last contact: Fri Nov 20 12:29:48 UTC 2026
+
+

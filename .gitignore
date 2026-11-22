@@ -5,7 +5,7 @@ kit/
 .env
 
 # 실행 결과·로그
-results/
+
 logs/
 *.log
 

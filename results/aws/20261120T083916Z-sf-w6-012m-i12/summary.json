@@ -1,0 +1,82 @@
+{
+ "run_dir": "20261120T083916Z-sf-w6-012m-i12",
+ "failed": false,
+ "params": {
+  "EXPERIMENT_NAME": "sf-w6-012m-i12",
+  "AWS_WORKERS": "6",
+  "RECORDS_PER_WORKER": "2000000",
+  "WARMUP_RECORDS_PER_WORKER": "2000000",
+  "DATABASE_RECORDS_COUNT": "12000000",
+  "WARMUP_RECORDS_COUNT": "12000000",
+  "NUM_INSTANCES_PER_CLIENT": "12",
+  "AWS_SPLIT_MIB": "1024",
+  "AWS_FLUSH_MIB": "128",
+  "AWS_WORKER_CPUS": "3",
+  "AWS_WORKER_MEMORY": "12g",
+  "AWS_MASTER_CPUS": "2"
+ },
+ "workers": 6,
+ "records": 12000000,
+ "warmup_records": 12000000,
+ "runs": [
+  {
+   "run": 1,
+   "warmup_s": 417.898,
+   "run_s": 304.578,
+   "warmup_rate": 28715.141015271667,
+   "iotps_calc": 39398.77469810689,
+   "iotps_official": null,
+   "both_ge_1800": false,
+   "kit_metric": false,
+   "validation_s": 155.0,
+   "latency": {
+    "instances": 12,
+    "insert_ops": 12479383,
+    "avg_ms": 2.709012363992675,
+    "p95_ms_mean": 4.604666666666667,
+    "p95_ms_max": 4.899,
+    "p99_ms_mean": 28.39766666666667,
+    "p99_ms_max": 30.527,
+    "max_ms": 9420.799,
+    "ycsb_throughput_sum": 43328.38811355159
+   }
+  },
+  {
+   "run": 2,
+   "warmup_s": 386.512,
+   "run_s": 329.938,
+   "warmup_rate": 31046.90151922838,
+   "iotps_calc": 36370.46960338003,
+   "iotps_official": null,
+   "both_ge_1800": false,
+   "kit_metric": false,
+   "validation_s": 156.0,
+   "latency": {
+    "instances": 12,
+    "insert_ops": 12479386,
+    "avg_ms": 2.8287456414922976,
+    "p95_ms_mean": 4.574333333333333,
+    "p95_ms_max": 4.855,
+    "p99_ms_mean": 28.627,
+    "p99_ms_max": 31.727,
+    "max_ms": 8175.615,
+    "ycsb_throughput_sum": 42077.14695370595
+   }
+  }
+ ],
+ "replication_checks_ok": 2,
+ "rows_inserted": [
+  24958475,
+  24951950
+ ],
+ "validation_failures": [],
+ "row_bytes": 1008.0206769410808,
+ "iotps_rep": 36370.46960338003,
+ "complete": true,
+ "recommendation": {
+  "records_per_worker": 15480000,
+  "based_on_rate": 39398.77469810689,
+  "split_mib": 1536,
+  "per_worker_data_mib_per_run": 29763
+ }
+}
