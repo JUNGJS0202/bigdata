@@ -1,0 +1,8 @@
+d16c707b0c470e91d5c2b3744928bad16dcafb04
+ M experiments/sf-w6/extended/sf-w6-192m.env
+ M experiments/sf-w6/extended/sf-w6-384m.env
+ M experiments/sf-w6/sf-w6-006m.env
+ M experiments/sf-w6/sf-w6-012m.env
+ M experiments/sf-w6/sf-w6-024m.env
+ M experiments/sf-w6/sf-w6-048m.env
+ M experiments/sf-w6/sf-w6-096m.env
