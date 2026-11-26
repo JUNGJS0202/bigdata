@@ -33,3 +33,5 @@ infra/aws/terraform.tfvars
 infra/aws/power.auto.tfvars
 infra/aws/.known_hosts
 infra/aws/.terraform.tfstate.lock.info
+infra/aws/power.tfplan
+infra/aws/.power-plan.txt

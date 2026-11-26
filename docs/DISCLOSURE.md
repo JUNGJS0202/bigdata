@@ -4,7 +4,7 @@ TPCx-IoT 규격 2.4·6.4에 따라 기본값에서 바꾼 설정을 모두 공�
 모든 변경은 Run 1 시작 전에 적용하며, Run 사이에는 바꾸지 않습니다.
 기본값은 Hadoop 2.7.7, HBase 1.2.12, ZooKeeper 3.4.14의 배포본 설정 파일과 소스 기준입니다.
 
-현재 `aws/main`의 적용값은 아래 AWS 표를 우선합니다. 이후 절의 기존 표는 로컬 리허설 기준선이며 비교 목적으로 남깁니다. 환경 구성은 [AWS_ARCHITECTURE.md](AWS_ARCHITECTURE.md), 실험 실행은 [AWS_EXPERIMENTS.md](AWS_EXPERIMENTS.md)를 참고합니다.
+맨 위 AWS 표가 실험에 실제로 적용한 값입니다. 그 아래 절의 표는 저장소 설정 파일의 기본값이고, AWS 실행에서는 `compose.aws.yaml`·`.env.aws`·실험 파일이 이를 덮어씁니다(AWS 표에 표시). 환경은 [AWS_ARCHITECTURE.md](AWS_ARCHITECTURE.md), 실험은 [AWS_EXPERIMENTS.md](AWS_EXPERIMENTS.md).
 
 ## AWS M7i 8xlarge 적용값 (확장성 실험, weak scaling)
 
@@ -31,9 +31,9 @@ TPCx-IoT 규격 2.4·6.4에 따라 기본값에서 바꾼 설정을 모두 공�
 | 항목 | 기본값 | 변경값 | 변경 이유 |
 |---|---|---|---|
 | `NUM_CLIENTS` | 3 | 1 | 드라이버 1대 구성 |
-| `NUM_INSTANCES_PER_CLIENT` | 40 | 4 | 로컬 메모리 한도. 인스턴스마다 JVM 1개 |
-| `DATABASE_RECORDS_COUNT` | 18,000,000,000 | 40,000 | 로컬 스모크 실행 |
-| `WARMUP_RECORDS_COUNT` | 18,000,000,000 | 40,000 | 로컬 스모크 실행 |
+| `NUM_INSTANCES_PER_CLIENT` | 40 | 4 | 기본값. AWS 실험은 실험 파일 값(12) |
+| `DATABASE_RECORDS_COUNT` | 18,000,000,000 | 40,000 | 기본값(스모크). AWS는 실험 파일의 `RECORDS_PER_WORKER` × 6 |
+| `WARMUP_RECORDS_COUNT` | 18,000,000,000 | 40,000 | 기본값(스모크). AWS는 실험 파일의 `RECORDS_PER_WORKER` × 6 |
 | `DATABASE_CLIENT` | timechodb | hbase12 | 대상 DB(HBase 1.2)의 YCSB 바인딩 |
 | `USER` | timechodb | root | 컨테이너 실행 사용자 |
 | `client_driver_host_list.txt` | tpcxiotclient1~3 | driver | 드라이버 호스트 이름 |
@@ -53,7 +53,7 @@ TPCx-IoT 규격 2.4·6.4에 따라 기본값에서 바꾼 설정을 모두 공�
 | `dfs.namenode.datanode.registration.ip-hostname-check` | true | false | `hdfs-site.xml` | Docker 네트워크의 역방향 DNS 불일치로 DataNode 등록이 거부되는 것을 방지 |
 | `dfs.client.use.datanode.hostname` | false | true | `hdfs-site.xml` | IP 대신 이름으로 DataNode 접속 (컨테이너 재생성 시 IP 변경) |
 | `dfs.datanode.use.datanode.hostname` | false | true | `hdfs-site.xml` | 위와 같음 (DataNode 간 복제) |
-| `HADOOP_HEAPSIZE` | 1000 MB | 512 MB | `hadoop-env.sh` | NameNode·DataNode 힙. 로컬 메모리 한도 |
+| `HADOOP_HEAPSIZE` | 1000 MB | 512 MB | `hadoop-env.sh` | CLI 기본 힙. 데몬 힙은 AWS 표(역할별 OPTS) |
 | `HADOOP_NAMENODE_OPTS` | 없음 | `-javaagent:…jmx_prometheus_javaagent.jar=7072:…` | `hadoop-env.sh` | 모니터링 지표 노출 (jmx_exporter 1.7.0) |
 | `HADOOP_DATANODE_OPTS` | 없음 | `-javaagent:…jmx_prometheus_javaagent.jar=7074:…` | `hadoop-env.sh` | 모니터링 지표 노출 (jmx_exporter 1.7.0) |
 
@@ -67,11 +67,11 @@ TPCx-IoT 규격 2.4·6.4에 따라 기본값에서 바꾼 설정을 모두 공�
 | `hbase.master.hostname` | 없음 | master | `hbase-site.xml` | 고정 이름으로 등록 |
 | `hbase.regionserver.hostname` | 없음 | worker 이름 | `hbase-site.xml` (시작 시 치환) | 역방향 DNS로 같은 서버가 다른 이름으로 중복 등록되는 것을 방지 |
 | `HBASE_MANAGES_ZK` | true | false | `hbase-env.sh` | ZooKeeper를 별도 프로세스로 실행 |
-| `HBASE_HEAPSIZE` | 미지정 (JVM 기본값) | 768 MB | `hbase-env.sh` | HMaster·RegionServer 공통 힙. 로컬 메모리 한도 |
+| `HBASE_HEAPSIZE` | 미지정 (JVM 기본값) | 768 MB | `hbase-env.sh` | CLI 기본 힙. 데몬 힙은 AWS 표(역할별 OPTS) |
 | `HBASE_MASTER_OPTS` | 미지정 | `-javaagent:…jmx_prometheus_javaagent.jar=7073:…` | `hbase-env.sh` | 모니터링 지표 노출 (jmx_exporter 1.7.0) |
 | `HBASE_REGIONSERVER_OPTS` | 미지정 | `-javaagent:…jmx_prometheus_javaagent.jar=7075:…` | `hbase-env.sh` | 모니터링 지표 노출 (jmx_exporter 1.7.0) |
 | `hbase.regionserver.region.split.policy` | `IncreasingToUpperBoundRegionSplitPolicy` | `ConstantSizeRegionSplitPolicy` | `prepare-worker.sh` (worker) | 키트의 `truncate`가 사전 분할을 지우므로, 크기 기준 자동 분할로 리전을 나누고 HMaster balancer가 여러 worker에 분산 |
-| `hbase.hregion.max.filesize` | 10 GiB | 16 MiB | `compose.yaml` worker 2번째 인자 | 로컬의 작은 데이터량에서도 분할이 일어나도록 함 |
+| `hbase.hregion.max.filesize` | 10 GiB | 16 MiB | `compose.yaml` worker 2번째 인자 | 기본값. AWS는 실험 파일의 `AWS_SPLIT_MIB`(1024 MiB) |
 | `hbase.hregion.max.filesize.jitter` | 0.25 | 0 | `prepare-worker.sh` | 분할 기준을 무작위 변동 없이 고정 |
 | `hbase.hregion.memstore.flush.size` | 128 MiB | 8 MiB (분할 기준의 절반) | `prepare-worker.sh`, `compose.yaml` worker 3번째 인자(선택) | 분할 기준보다 먼저 flush되도록 함. 작은 힙 기준 |
 
@@ -84,7 +84,7 @@ HMaster의 균형 조정 주기(`hbase.balancer.period`, 300000 ms)는 바꾸지
 |---|---|---|---|---|
 | `maxClientCnxns` | 60 | 100 | `zoo.cfg` | 키트 인스턴스·RegionServer의 동시 접속 여유 |
 | `dataDir` | 샘플 설정 `/tmp/zookeeper` | `/data/zk` | `zoo.cfg` | 영속 볼륨에 저장 |
-| 힙 (`JVMFLAGS`) | 미지정 (JVM 기본값) | 256 MB | `compose.yaml` master | 로컬 메모리 한도 |
+| 힙 (`JVMFLAGS`) | 미지정 (JVM 기본값) | 256 MB | `compose.yaml` master | 기본값. AWS는 512 MB(`compose.aws.yaml`) |
 | `SERVER_JVMFLAGS` | 미지정 | `-javaagent:…jmx_prometheus_javaagent.jar=7071:…` | `compose.yaml` master | 모니터링 지표 노출 (jmx_exporter 1.7.0) |
 
 ## 5. 로그
@@ -108,9 +108,9 @@ driver 컨테이너의 HBase 클라이언트 설정에만 적용합니다. SUT �
 
 | 항목 | 기본값 | 변경값 | 위치 | 변경 이유 |
 |---|---|---|---|---|
-| master 메모리 상한 | 없음 | 3 GiB (ZooKeeper + NameNode + HMaster) | `compose.yaml` | 로컬 메모리 한도 |
-| worker 수 / 메모리 상한 | — | 3개 / 각 2 GiB (DataNode + RegionServer) | `compose.yaml` | 로컬 메모리 한도 |
-| driver 메모리 상한 | 없음 | 2 GiB | `compose.yaml` | 로컬 메모리 한도 |
+| master 메모리 상한 | 없음 | 3 GiB (ZooKeeper + NameNode + HMaster) | `compose.yaml` | 기본값. AWS 값은 위 AWS 표 |
+| worker 수 / 메모리 상한 | — | 3개 / 각 2 GiB (DataNode + RegionServer) | `compose.yaml` | 기본값. AWS 값은 위 AWS 표 |
+| driver 메모리 상한 | 없음 | 2 GiB | `compose.yaml` | 기본값. AWS 값은 위 AWS 표 |
 | 파일 핸들 한도 (`ulimits.nofile`) | Docker 기본값 | 65536 (master, worker, driver) | `compose.yaml` | HDFS·HBase가 HFile, WAL, 블록 파일, 소켓을 많이 엶 |
 
 ## 8. 배포본 구성 변경

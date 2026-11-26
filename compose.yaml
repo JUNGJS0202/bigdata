@@ -39,7 +39,7 @@ services:
     scale: 3 # worker 개수. 늘린 뒤 docker compose up -d --no-deps worker
     # 두 번째 숫자: 자동 리전 분할 기준(MiB). 변경 시 worker가 재생성됩니다.
     # 세 번째 숫자(선택): MemStore flush 크기(MiB). 생략하면 분할 기준의 절반, 최대 64 MiB.
-    # 로컬 개발용 값입니다. AWS 값은 compose.aws.yaml, docs/AWS_ARCHITECTURE.md 참고.
+    # 기본값입니다. AWS 실행 값은 compose.aws.yaml과 실험 파일(experiments/)이 덮어씁니다.
     command: ["worker", "16"]
     mem_limit: 2g
     healthcheck:
@@ -116,7 +116,7 @@ services:
       - --path.procfs=/host/proc
       - --path.sysfs=/host/sys
     volumes:
-      # Docker Desktop은 호스트 / 마운트를 거부하므로 /proc, /sys만 연결 (AWS에서는 rootfs 추가)
+      # /proc, /sys만 연결. 호스트 루트(rootfs)는 compose.aws.yaml에서 추가
       - /proc:/host/proc:ro
       - /sys:/host/sys:ro
     mem_limit: 128m

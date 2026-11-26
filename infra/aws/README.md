@@ -13,6 +13,8 @@
 
 ## 1. 한 번만 준비
 
+`bash infra/aws/setup-local.sh`가 아래 1·2·4·6을 대신하고, 끝에 `plan`으로 자격 증명까지 확인합니다. 3(할당량)과 5(키트)는 직접 합니다. 직접 하려면 아래를 따릅니다.
+
 1. **Terraform 설치** (1.6 이상): Windows는 `winget install Hashicorp.Terraform`(또는 [다운로드](https://developer.hashicorp.com/terraform/install) 후 PATH에 추가), macOS는 `brew install hashicorp/tap/terraform`. `terraform version`으로 확인.
 2. **AWS 자격 증명**: IAM 사용자(EC2 전체 권한 + SSM 파라미터 읽기 이상)의 액세스 키를 만들고, 아래 중 하나로 설정합니다. 루트 계정 키는 쓰지 않습니다.
    - AWS CLI가 있으면 `aws configure` (리전 `ap-northeast-2`)

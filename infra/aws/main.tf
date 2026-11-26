@@ -117,9 +117,12 @@ resource "aws_instance" "this" {
     monitor_cores = var.cpu_cores.monitor
   })
 
-  # AMI가 새로 게시돼도 기존 인스턴스를 바꾸지 않는다(교체하려면 terraform apply -replace=aws_instance.this)
+  # 인스턴스를 의도치 않게 교체하지 않도록, 바뀌어도 무시할 속성. 교체하려면 terraform apply -replace=aws_instance.this
+  # - ami: 새 Ubuntu AMI가 게시될 때
+  # - user_data: 템플릿을 고쳤을 때(이미 설정된 호스트에는 다시 돌지 않는다)
+  # - associate_public_ip_address: 중지 상태에서는 퍼블릭 IP가 없어 다르게 읽혀 교체를 일으킬 수 있다
   lifecycle {
-    ignore_changes = [ami, user_data]
+    ignore_changes = [ami, user_data, associate_public_ip_address]
   }
 
   tags = { Name = local.prefix }
