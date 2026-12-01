@@ -1,0 +1,12 @@
+bigdata-hbase-driver-1 cpu=794.30% mem=7.533GiB / 24GiB blk=0B / 370MB
+bigdata-hbase-worker-5 cpu=314.47% mem=7.042GiB / 12GiB blk=118GB / 513GB
+bigdata-hbase-worker-4 cpu=270.77% mem=7.048GiB / 12GiB blk=128GB / 521GB
+bigdata-hbase-worker-2 cpu=265.28% mem=7.081GiB / 12GiB blk=128GB / 524GB
+bigdata-hbase-worker-3 cpu=289.48% mem=7.028GiB / 12GiB blk=130GB / 521GB
+bigdata-hbase-worker-6 cpu=277.80% mem=7.06GiB / 12GiB blk=148GB / 553GB
+bigdata-hbase-worker-1 cpu=317.52% mem=7.887GiB / 12GiB blk=140GB / 541GB
+bigdata-hbase-grafana-1 cpu=0.30% mem=91.88MiB / 512MiB blk=0B / 122MB
+bigdata-hbase-master-1 cpu=2.76% mem=1.401GiB / 8GiB blk=0B / 531MB
+bigdata-hbase-prometheus-1 cpu=0.36% mem=75.66MiB / 2GiB blk=0B / 82.4MB
+bigdata-hbase-cadvisor-1 cpu=7.54% mem=225.7MiB / 512MiB blk=279kB / 0B
+bigdata-hbase-node-exporter-1 cpu=0.00% mem=9.922MiB / 256MiB blk=0B / 0B
