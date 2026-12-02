@@ -1,0 +1,354 @@
+
+[0;32mRunning Records test[0m
+[0;32mIoT data size is 12000000[0m
+[0;32mAll Output will be logged to file ./TPCx-IoT-result-Records.log[0m
+
+[0;32m===================================[0m
+[0;32m Running Cluster Validation Suite[0m
+[0;32m===================================[0m
+
+
+[0;32m ============= System  =========== [0m
+[0;32mSystem [0m
+
+
+[0;32mBIOS [0m
+
+
+[0;32mMemory [0m
+---------------
+driver
+---------------
+ MemTotal:       129793956 kB
+
+
+[0;32mNumber of Dimms [0m
+---------------
+driver
+---------------
+ DIMM slots: 0
+---------------
+driver
+---------------
+ DIMM count is: 0
+
+
+[0;32mCPU [0m
+---------------
+driver
+---------------
+ model name	: Intel(R) Xeon(R) Platinum 8488C
+
+---------------
+driver
+---------------
+ Architecture:                            x86_64
+ Address sizes:                           46 bits physical, 48 bits virtual
+ CPU(s):                                  32
+ On-line CPU(s) list:                     0-31
+ Model name:                              Intel(R) Xeon(R) Platinum 8488C
+ Thread(s) per core:                      2
+ Core(s) per socket:                      16
+ Socket(s):                               1
+ Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities
+ Hypervisor vendor:                       KVM
+ L1d cache:                               768 KiB (16 instances)
+ L1i cache:                               512 KiB (16 instances)
+ L2 cache:                                32 MiB (16 instances)
+ L3 cache:                                105 MiB (1 instance)
+ NUMA node0 CPU(s):                       0-31
+ Vulnerability Gather data sampling:      Not affected
+ Vulnerability Ghostwrite:                Not affected
+ Vulnerability Indirect target selection: Not affected
+ Vulnerability Itlb multihit:             Not affected
+ Vulnerability L1tf:                      Not affected
+ Vulnerability Mds:                       Not affected
+ Vulnerability Meltdown:                  Not affected
+ Vulnerability Mmio stale data:           Not affected
+ Vulnerability Old microcode:             Not affected
+ Vulnerability Reg file data sampling:    Not affected
+ Vulnerability Retbleed:                  Not affected
+ Vulnerability Spec rstack overflow:      Not affected
+ Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+ Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+ Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+ Vulnerability Srbds:                     Not affected
+ Vulnerability Tsa:                       Not affected
+ Vulnerability Tsx async abort:           Not affected
+ Vulnerability Vmscape:                   Not affected
+
+
+[0;32mNIC [0m
+
+---------------
+driver
+---------------
+ 27:00.0 Ethernet controller: Amazon.com, Inc. Elastic Network Adapter (ENA)
+
+
+
+[0;32mStorage [0m
+---------------
+driver
+---------------
+ Storage Controller: 
+
+
+---------------
+driver
+---------------
+      1	loop0 28.4M
+      2	loop1 74M
+      3	loop2 32.5M
+      4	NAME SIZE
+      5	nvme0n1 100G
+      6	nvme1n1 100G
+      7	nvme2n1 200G
+      8	nvme3n1 200G
+      9	nvme4n1 200G
+     10	nvme5n1 50G
+     11	nvme6n1 200G
+     12	nvme7n1 200G
+     13	nvme8n1 200G
+
+
+[0;32m ================ Software  ======================= [0m
+
+
+[0;32mLinux Release [0m
+---------------
+driver
+---------------
+ DISTRIB_ID=Ubuntu
+ DISTRIB_RELEASE=22.04
+ DISTRIB_CODENAME=jammy
+ DISTRIB_DESCRIPTION="Ubuntu 22.04.5 LTS"
+ PRETTY_NAME="Ubuntu 22.04.5 LTS"
+ NAME="Ubuntu"
+ VERSION_ID="22.04"
+ VERSION="22.04.5 LTS (Jammy Jellyfish)"
+ VERSION_CODENAME=jammy
+ ID=ubuntu
+ ID_LIKE=debian
+ HOME_URL="https://www.ubuntu.com/"
+ SUPPORT_URL="https://help.ubuntu.com/"
+ BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+ PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+ UBUNTU_CODENAME=jammy
+
+
+[0;32mLinux Version [0m
+---------------
+driver
+---------------
+ Linux 7.0.0-1017-aws #18~24.04.1-Ubuntu SMP PREEMPT Thu Oct 29 17:57:24
+ UTC 2026 x86_64
+
+
+[0;32mDate [0m
+---------------
+driver
+---------------
+ Fri Nov 20 05:18:06 AM UTC 2026
+
+
+[0;32mNTP Status [0m
+---------------
+driver
+---------------
+ bash: line 1: ntpstat: command not found
+
+
+[0;32mSELINUX [0m
+---------------
+driver
+---------------
+ SElinux status: grep: /etc/selinux/config: No such file or directory
+
+
+[0;32mIPTables [0m
+---------------
+driver
+---------------
+ bash: line 1: --list: command not found
+
+---------------
+driver
+---------------
+ iptables: unrecognized service
+
+
+[0;32mTransparent Huge Pages [0m
+---------------
+driver
+---------------
+ always [madvise] never
+
+
+[0;32mCPU Speed[0m
+---------------
+driver
+---------------
+ CPUspeed Service: cpuspeed: unrecognized service
+---------------
+driver
+---------------
+ CPUspeed Service: bash: line 1: --list: command not found
+
+
+[0;32mJava Version[0m
+---------------
+driver
+---------------
+ Picked up JAVA_TOOL_OPTIONS: -Xms256m -Xmx1g
+ openjdk version "1.8.0_512"
+ OpenJDK Runtime Environment (Temurin)(build 1.8.0_512-b09)
+ OpenJDK 64-Bit Server VM (Temurin)(build 25.512-b09, mixed mode)
+ JAVA_HOME is /opt/java/openjdk
+
+
+[0;32mHostname Lookup[0m
+driver: 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+driver:     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+driver:     inet 127.0.0.1/8 scope host lo
+driver:        valid_lft forever preferred_lft forever
+driver:     inet6 ::1/128 scope host 
+driver:        valid_lft forever preferred_lft forever
+driver: 2: eth0@if103: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+driver:     link/ether 12:f0:cc:1d:a4:f5 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+driver:     inet 172.18.0.13/16 brd 172.18.255.255 scope global eth0
+driver:        valid_lft forever preferred_lft forever
+
+
+[0;32mOpen File Limit[0m
+---------------
+driver
+---------------
+ Open file limit(should be >32K): 1024
+
+
+[0;32mDrives mounted[0m
+---------------
+driver
+---------------
+ Drives mounted:overlay / overlay rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/216/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/82/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/81/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/80/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/79/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/70/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/69/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/68/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/65/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/64/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/51/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/50/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/49/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/48/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/47/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/46/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/43/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/41/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/34/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/217/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/217/work,nouserxattr 0 0
+ proc /proc proc rw,nosuid,nodev,noexec,relatime 0 0
+ tmpfs /dev tmpfs rw,nosuid,size=65536k,mode=755,inode64 0 0
+ devpts /dev/pts devpts rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=666 0 0
+ sysfs /sys sysfs ro,nosuid,nodev,noexec,relatime 0 0
+ cgroup /sys/fs/cgroup cgroup2 ro,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot 0 0
+ mqueue /dev/mqueue mqueue rw,nosuid,nodev,noexec,relatime 0 0
+ shm /dev/shm tmpfs rw,nosuid,nodev,noexec,relatime,size=65536k,inode64 0 0
+ /dev/root /usr/sbin/docker-init ext4 ro,relatime,discard,errors=remount-ro,commit=30 0 0
+ /dev/root /config ext4 ro,relatime,discard,errors=remount-ro,commit=30 0 0
+ /dev/root /kit-src ext4 ro,relatime,discard,errors=remount-ro,commit=30 0 0
+ /dev/root /etc/hostname ext4 rw,relatime,discard,errors=remount-ro,commit=30 0 0
+ /dev/root /etc/hosts ext4 rw,relatime,discard,errors=remount-ro,commit=30 0 0
+ /dev/root /etc/resolv.conf ext4 rw,relatime,discard,errors=remount-ro,commit=30 0 0
+ /dev/nvme1n1 /opt/tpcx-iot ext4 rw,noatime 0 0
+ proc /proc/bus proc ro,nosuid,nodev,noexec,relatime 0 0
+ proc /proc/fs proc ro,nosuid,nodev,noexec,relatime 0 0
+ proc /proc/irq proc ro,nosuid,nodev,noexec,relatime 0 0
+ proc /proc/sys proc ro,nosuid,nodev,noexec,relatime 0 0
+ proc /proc/sysrq-trigger proc ro,nosuid,nodev,noexec,relatime 0 0
+ tmpfs /proc/acpi tmpfs ro,relatime,size=4k,nr_inodes=1,inode64 0 0
+ tmpfs /proc/interrupts tmpfs rw,nosuid,size=65536k,mode=755,inode64 0 0
+ tmpfs /proc/kcore tmpfs rw,nosuid,size=65536k,mode=755,inode64 0 0
+ tmpfs /proc/keys tmpfs rw,nosuid,size=65536k,mode=755,inode64 0 0
+ tmpfs /proc/latency_stats tmpfs rw,nosuid,size=65536k,mode=755,inode64 0 0
+ tmpfs /proc/scsi tmpfs ro,relatime,size=4k,nr_inodes=1,inode64 0 0
+ tmpfs /proc/timer_list tmpfs rw,nosuid,size=65536k,mode=755,inode64 0 0
+ tmpfs /sys/firmware tmpfs ro,relatime,size=4k,nr_inodes=1,inode64 0 0
+
+
+[0;32mChecking Database status and stats[0m
+
+HBase Shell; enter 'help<RETURN>' for list of supported commands.
+Type "exit<RETURN>" to leave the HBase Shell
+Version 1.2.12, r91d5ec4c4dcd10ceec984c6e663ea82acf353995, Sat Apr  6 15:27:28 CDT 2019
+
+status 'simple'
+active master:  master:16000 1795151844045
+0 backup masters
+6 live servers
+    bigdata-hbase-worker-1:16020 1795151840156
+        requestsPerSecond=0.0, numberOfOnlineRegions=0, usedHeapMB=293, maxHeapMB=5888, numberOfStores=0, numberOfStorefiles=0, storefileUncompressedSizeMB=0, storefileSizeMB=0, memstoreSizeMB=0, storefileIndexSizeMB=0, readRequestsCount=0, writeRequestsCount=0, rootIndexSizeKB=0, totalStaticIndexSizeKB=0, totalStaticBloomSizeKB=0, totalCompactingKVs=0, currentCompactedKVs=0, compactionProgressPct=NaN, coprocessors=[]
+    bigdata-hbase-worker-6:16020 1795151841011
+        requestsPerSecond=0.0, numberOfOnlineRegions=1, usedHeapMB=598, maxHeapMB=5888, numberOfStores=1, numberOfStorefiles=0, storefileUncompressedSizeMB=0, storefileSizeMB=0, memstoreSizeMB=0, storefileIndexSizeMB=0, readRequestsCount=17, writeRequestsCount=5, rootIndexSizeKB=0, totalStaticIndexSizeKB=0, totalStaticBloomSizeKB=0, totalCompactingKVs=0, currentCompactedKVs=0, compactionProgressPct=NaN, coprocessors=[MultiRowMutationEndpoint]
+    bigdata-hbase-worker-2:16020 1795151840223
+        requestsPerSecond=0.0, numberOfOnlineRegions=0, usedHeapMB=509, maxHeapMB=5888, numberOfStores=0, numberOfStorefiles=0, storefileUncompressedSizeMB=0, storefileSizeMB=0, memstoreSizeMB=0, storefileIndexSizeMB=0, readRequestsCount=0, writeRequestsCount=0, rootIndexSizeKB=0, totalStaticIndexSizeKB=0, totalStaticBloomSizeKB=0, totalCompactingKVs=0, currentCompactedKVs=0, compactionProgressPct=NaN, coprocessors=[]
+    bigdata-hbase-worker-3:16020 1795151840436
+        requestsPerSecond=0.0, numberOfOnlineRegions=1, usedHeapMB=455, maxHeapMB=5888, numberOfStores=1, numberOfStorefiles=0, storefileUncompressedSizeMB=0, storefileSizeMB=0, memstoreSizeMB=0, storefileIndexSizeMB=0, readRequestsCount=6, writeRequestsCount=2, rootIndexSizeKB=0, totalStaticIndexSizeKB=0, totalStaticBloomSizeKB=0, totalCompactingKVs=0, currentCompactedKVs=0, compactionProgressPct=NaN, coprocessors=[]
+    bigdata-hbase-worker-5:16020 1795151840716
+        requestsPerSecond=0.0, numberOfOnlineRegions=0, usedHeapMB=301, maxHeapMB=5888, numberOfStores=0, numberOfStorefiles=0, storefileUncompressedSizeMB=0, storefileSizeMB=0, memstoreSizeMB=0, storefileIndexSizeMB=0, readRequestsCount=0, writeRequestsCount=0, rootIndexSizeKB=0, totalStaticIndexSizeKB=0, totalStaticBloomSizeKB=0, totalCompactingKVs=0, currentCompactedKVs=0, compactionProgressPct=NaN, coprocessors=[]
+    bigdata-hbase-worker-4:16020 1795151840592
+        requestsPerSecond=0.0, numberOfOnlineRegions=0, usedHeapMB=310, maxHeapMB=5888, numberOfStores=0, numberOfStorefiles=0, storefileUncompressedSizeMB=0, storefileSizeMB=0, memstoreSizeMB=0, storefileIndexSizeMB=0, readRequestsCount=0, writeRequestsCount=0, rootIndexSizeKB=0, totalStaticIndexSizeKB=0, totalStaticBloomSizeKB=0, totalCompactingKVs=0, currentCompactedKVs=0, compactionProgressPct=NaN, coprocessors=[]
+0 dead servers
+Aggregate load: 0, regions: 2
+
+
+[0;32m End of Cluster Validation Suite[0m
+
+
+[0;32mChecking if the IoT Data Table exists already [0m
+[0;32mRunning Records test with 1 client [0m
+[0;32m===================================[0m
+[0;32mDeleting Previous Data - Start - Fri Nov 20 05:18:21 AM UTC 2026[0m
+[0;32mDeleting Previous Data - End - Fri Nov 20 05:19:28 AM UTC 2026[0m
+[0;32m===================================[0m
+
+
+[0;32mWarmup Run - Start - Fri Nov 20 05:19:28 AM UTC 2026[0m
+All drivers have completed
+[0;32mWarmup Run - End - Fri Nov 20 05:26:31 AM UTC 2026[0m
+[0;32mMeasured Run - Start - Fri Nov 20 05:26:31 AM UTC 2026[0m
+All drivers have completed
+[0;32mMeasured Run - End - Fri Nov 20 05:32:12 AM UTC 2026[0m
+
+
+[0;32mStarting Data Validation [0m
+[0;32mData Validation Success === Replication factor is greater than or equal to 2 [0m
+
+
+[0;32mStarting count of rows in table [0m
+[0;32mData Validation Success === Run result is ok, 24958491 records are inserted  [0m
+[0;34m - Inserted count :[0m 24958491
+[0;32m - Targeted count :[0m 12000000
+
+
+[0;31m===================================[0m
+[0;31mNo Performance Metric (IoTps) as run time or warm up run time is less than 30 minutes [0m
+[0;31m===================================[0m
+[0;31m===================================[0m
+[0;31mNo Performance Metric (IoTps) as some tests Failed [0m
+[0;31m===================================[0m
+[0;32m===================================[0m
+[0;32mDeleting Previous Data - Start - Fri Nov 20 05:34:37 AM UTC 2026[0m
+[0;32mDeleting Previous Data - End - Fri Nov 20 05:35:47 AM UTC 2026[0m
+[0;32m===================================[0m
+
+
+[0;32mWarmup Run - Start - Fri Nov 20 05:35:47 AM UTC 2026[0m
+All drivers have completed
+[0;32mWarmup Run - End - Fri Nov 20 05:43:50 AM UTC 2026[0m
+[0;32mMeasured Run - Start - Fri Nov 20 05:43:50 AM UTC 2026[0m
+All drivers have completed
+[0;32mMeasured Run - End - Fri Nov 20 05:49:25 AM UTC 2026[0m
+
+
+[0;32mStarting Data Validation [0m
+[0;32mData Validation Success === Replication factor is greater than or equal to 2 [0m
+
+
+[0;32mStarting count of rows in table [0m
+[0;32mData Validation Success === Run result is ok, 24953555 records are inserted  [0m
+[0;34m - Inserted count :[0m 24953555
+[0;32m - Targeted count :[0m 12000000
+
+
+[0;31m===================================[0m
+[0;31mNo Performance Metric (IoTps) as run time or warm up run time is less than 30 minutes [0m
+[0;31m===================================[0m
+[0;31m===================================[0m
+[0;31mNo Performance Metric (IoTps) as some tests Failed [0m
+[0;31m===================================[0m

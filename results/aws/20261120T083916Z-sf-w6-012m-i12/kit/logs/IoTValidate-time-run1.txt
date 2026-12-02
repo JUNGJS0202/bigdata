@@ -1,0 +1,581 @@
+Picked up JAVA_TOOL_OPTIONS: -Xms256m -Xmx1g
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/hbase-1.2.12/lib/slf4j-log4j12-1.7.5.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop-2.7.7/share/hadoop/common/lib/slf4j-log4j12-1.7.10.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Log4jLoggerFactory]
+2026-11-20 09:06:26,141 INFO  org.apache.hadoop.conf.Configuration.deprecation: session.id is deprecated. Instead, use dfs.metrics.session-id
+2026-11-20 09:06:26,141 INFO  org.apache.hadoop.metrics.jvm.JvmMetrics: Initializing JVM Metrics with processName=JobTracker, sessionId=
+2026-11-20 09:06:26,305 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x2e570ded connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:06:26,308 INFO  org.apache.zookeeper.ZooKeeper: Client environment:zookeeper.version=3.4.6-1569965, built on 02/20/2014 09:09 GMT
+2026-11-20 09:06:26,308 INFO  org.apache.zookeeper.ZooKeeper: Client environment:host.name=driver
+2026-11-20 09:06:26,308 INFO  org.apache.zookeeper.ZooKeeper: Client environment:java.version=1.8.0_512
+2026-11-20 09:06:26,308 INFO  org.apache.zookeeper.ZooKeeper: Client environment:java.vendor=Temurin
+2026-11-20 09:06:26,308 INFO  org.apache.zookeeper.ZooKeeper: Client environment:java.home=/opt/java/openjdk/jre
+2026-11-20 09:06:26,308 INFO  org.apache.zookeeper.ZooKeeper: Client environment:java.class.path=/run/hbase-conf:/opt/java/openjdk/lib/tools.jar:/opt/hbase:/opt/hbase/lib/activation-1.1.jar:/opt/hbase/lib/aopalliance-1.0.jar:/opt/hbase/lib/apacheds-i18n-2.0.0-M15.jar:/opt/hbase/lib/apacheds-kerberos-codec-2.0.0-M15.jar:/opt/hbase/lib/api-asn1-api-1.0.0-M20.jar:/opt/hbase/lib/api-util-1.0.0-M20.jar:/opt/hbase/lib/asm-3.1.jar:/opt/hbase/lib/avro-1.7.4.jar:/opt/hbase/lib/commons-beanutils-1.7.0.jar:/opt/hbase/lib/commons-beanutils-core-1.8.0.jar:/opt/hbase/lib/commons-cli-1.2.jar:/opt/hbase/lib/commons-codec-1.9.jar:/opt/hbase/lib/commons-collections-3.2.2.jar:/opt/hbase/lib/commons-compress-1.4.1.jar:/opt/hbase/lib/commons-configuration-1.6.jar:/opt/hbase/lib/commons-daemon-1.0.13.jar:/opt/hbase/lib/commons-digester-1.8.jar:/opt/hbase/lib/commons-el-1.0.jar:/opt/hbase/lib/commons-httpclient-3.1.jar:/opt/hbase/lib/commons-io-2.4.jar:/opt/hbase/lib/commons-lang-2.6.jar:/opt/hbase/lib/commons-logging-1.2.jar:/opt/hbase/lib/commons-math-2.2.jar:/opt/hbase/lib/commons-math3-3.1.1.jar:/opt/hbase/lib/commons-net-3.1.jar:/opt/hbase/lib/disruptor-3.3.0.jar:/opt/hbase/lib/findbugs-annotations-1.3.9-1.jar:/opt/hbase/lib/guava-12.0.1.jar:/opt/hbase/lib/guice-3.0.jar:/opt/hbase/lib/guice-servlet-3.0.jar:/opt/hbase/lib/hadoop-annotations-2.7.7.jar:/opt/hbase/lib/hadoop-auth-2.7.7.jar:/opt/hbase/lib/hadoop-common-2.7.7.jar:/opt/hbase/lib/hadoop-hdfs-2.7.7.jar:/opt/hbase/lib/hadoop-mapreduce-client-app-2.7.7.jar:/opt/hbase/lib/hadoop-mapreduce-client-common-2.7.7.jar:/opt/hbase/lib/hadoop-mapreduce-client-core-2.7.7.jar:/opt/hbase/lib/hadoop-mapreduce-client-jobclient-2.7.7.jar:/opt/hbase/lib/hadoop-mapreduce-client-shuffle-2.7.7.jar:/opt/hbase/lib/hadoop-yarn-api-2.7.7.jar:/opt/hbase/lib/hadoop-yarn-client-2.7.7.jar:/opt/hbase/lib/hadoop-yarn-common-2.7.7.jar:/opt/hbase/lib/hadoop-yarn-server-common-2.7.7.jar:/opt/hbase/lib/hbase-annotations-1.2.12.jar:/opt/hbase/lib/hbase-annotations-1.2.12-tests.jar:/opt/hbase/lib/hbase-client-1.2.12.jar:/opt/hbase/lib/hbase-common-1.2.12.jar:/opt/hbase/lib/hbase-common-1.2.12-tests.jar:/opt/hbase/lib/hbase-examples-1.2.12.jar:/opt/hbase/lib/hbase-external-blockcache-1.2.12.jar:/opt/hbase/lib/hbase-hadoop2-compat-1.2.12.jar:/opt/hbase/lib/hbase-hadoop-compat-1.2.12.jar:/opt/hbase/lib/hbase-it-1.2.12.jar:/opt/hbase/lib/hbase-it-1.2.12-tests.jar:/opt/hbase/lib/hbase-prefix-tree-1.2.12.jar:/opt/hbase/lib/hbase-procedure-1.2.12.jar:/opt/hbase/lib/hbase-protocol-1.2.12.jar:/opt/hbase/lib/hbase-resource-bundle-1.2.12.jar:/opt/hbase/lib/hbase-rest-1.2.12.jar:/opt/hbase/lib/hbase-server-1.2.12.jar:/opt/hbase/lib/hbase-server-1.2.12-tests.jar:/opt/hbase/lib/hbase-shell-1.2.12.jar:/opt/hbase/lib/hbase-thrift-1.2.12.jar:/opt/hbase/lib/htrace-core-3.1.0-incubating.jar:/opt/hbase/lib/httpclient-4.2.5.jar:/opt/hbase/lib/httpcore-4.4.1.jar:/opt/hbase/lib/jackson-core-asl-1.9.13.jar:/opt/hbase/lib/jackson-jaxrs-1.9.13.jar:/opt/hbase/lib/jackson-mapper-asl-1.9.13.jar:/opt/hbase/lib/jackson-xc-1.9.13.jar:/opt/hbase/lib/jamon-runtime-2.4.1.jar:/opt/hbase/lib/jasper-compiler-5.5.23.jar:/opt/hbase/lib/jasper-runtime-5.5.23.jar:/opt/hbase/lib/javax.inject-1.jar:/opt/hbase/lib/java-xmlbuilder-0.4.jar:/opt/hbase/lib/jaxb-api-2.2.2.jar:/opt/hbase/lib/jaxb-impl-2.2.3-1.jar:/opt/hbase/lib/jcodings-1.0.8.jar:/opt/hbase/lib/jersey-client-1.9.jar:/opt/hbase/lib/jersey-core-1.9.jar:/opt/hbase/lib/jersey-guice-1.9.jar:/opt/hbase/lib/jersey-json-1.9.jar:/opt/hbase/lib/jersey-server-1.9.jar:/opt/hbase/lib/jets3t-0.9.0.jar:/opt/hbase/lib/jettison-1.3.3.jar:/opt/hbase/lib/jetty-6.1.26.jar:/opt/hbase/lib/jetty-sslengine-6.1.26.jar:/opt/hbase/lib/jetty-util-6.1.26.jar:/opt/hbase/lib/joni-2.1.2.jar:/opt/hbase/lib/jruby-complete-1.6.8.jar:/opt/hbase/lib/jsch-0.1.42.jar:/opt/hbase/lib/jsp-2.1-6.1.14.jar:/opt/hbase/lib/jsp-api-2.1-6.1.14.jar:/opt/hbase/lib/junit-4.12.jar:/opt/hbase/lib/leveldbjni-all-1.8.jar:/opt/hbase/lib/libthrift-0.9.3-1.jar:/opt/hbase/lib/log4j-1.2.17.jar:/opt/hbase/lib/metrics-core-2.2.0.jar:/opt/hbase/lib/netty-all-4.0.50.Final.jar:/opt/hbase/lib/paranamer-2.3.jar:/opt/hbase/lib/protobuf-java-2.5.0.jar:/opt/hbase/lib/servlet-api-2.5-6.1.14.jar:/opt/hbase/lib/servlet-api-2.5.jar:/opt/hbase/lib/slf4j-api-1.7.7.jar:/opt/hbase/lib/slf4j-log4j12-1.7.5.jar:/opt/hbase/lib/snappy-java-1.0.4.1.jar:/opt/hbase/lib/spymemcached-2.11.6.jar:/opt/hbase/lib/xmlenc-0.52.jar:/opt/hbase/lib/xz-1.0.jar:/opt/hbase/lib/zookeeper-3.4.6.jar:/config/hadoop:/opt/hadoop-2.7.7/share/hadoop/common/lib/commons-beanutils-core-1.8.0.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/commons-codec-1.4.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/apacheds-kerberos-codec-2.0.0-M15.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/commons-collections-3.2.2.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/jsr305-3.0.0.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/jackson-jaxrs-1.9.13.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/jackson-mapper-asl-1.9.13.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/commons-digester-1.8.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/netty-3.6.2.Final.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/httpcore-4.2.5.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/slf4j-api-1.7.10.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/jersey-core-1.9.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/curator-recipes-2.7.1.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/commons-logging-1.1.3.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/jersey-json-1.9.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/xz-1.0.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/htrace-core-3.1.0-incubating.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/commons-compress-1.4.1.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/commons-math3-3.1.1.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/jetty-util-6.1.26.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/mockito-all-1.8.5.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/xmlenc-0.52.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/hadoop-auth-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/jackson-core-asl-1.9.13.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/curator-framework-2.7.1.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/snappy-java-1.0.4.1.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/log4j-1.2.17.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/guava-11.0.2.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/junit-4.11.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/jaxb-impl-2.2.3-1.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/gson-2.2.4.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/apacheds-i18n-2.0.0-M15.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/jaxb-api-2.2.2.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/hadoop-annotations-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/commons-cli-1.2.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/commons-beanutils-1.7.0.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/jersey-server-1.9.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/jsp-api-2.1.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/avro-1.7.4.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/jetty-sslengine-6.1.26.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/commons-lang-2.6.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/asm-3.2.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/api-util-1.0.0-M20.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/commons-net-3.1.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/curator-client-2.7.1.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/api-asn1-api-1.0.0-M20.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/activation-1.1.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/httpclient-4.2.5.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/protobuf-java-2.5.0.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/jettison-1.1.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/hamcrest-core-1.3.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/jets3t-0.9.0.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/paranamer-2.3.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/stax-api-1.0-2.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/zookeeper-3.4.6.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/jetty-6.1.26.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/commons-httpclient-3.1.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/slf4j-log4j12-1.7.10.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/commons-io-2.4.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/java-xmlbuilder-0.4.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/jsch-0.1.54.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/commons-configuration-1.6.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/servlet-api-2.5.jar:/opt/hadoop-2.7.7/share/hadoop/common/lib/jackson-xc-1.9.13.jar:/opt/hadoop-2.7.7/share/hadoop/common/hadoop-nfs-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/common/hadoop-common-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/common/hadoop-common-2.7.7-tests.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/commons-codec-1.4.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/jsr305-3.0.0.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/jackson-mapper-asl-1.9.13.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/netty-3.6.2.Final.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/xercesImpl-2.9.1.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/jersey-core-1.9.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/commons-logging-1.1.3.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/htrace-core-3.1.0-incubating.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/jetty-util-6.1.26.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/xmlenc-0.52.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/jackson-core-asl-1.9.13.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/log4j-1.2.17.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/guava-11.0.2.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/commons-cli-1.2.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/jersey-server-1.9.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/commons-lang-2.6.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/asm-3.2.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/commons-daemon-1.0.13.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/leveldbjni-all-1.8.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/protobuf-java-2.5.0.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/xml-apis-1.3.04.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/netty-all-4.0.23.Final.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/jetty-6.1.26.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/commons-io-2.4.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/lib/servlet-api-2.5.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/hadoop-hdfs-nfs-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/hadoop-hdfs-2.7.7-tests.jar:/opt/hadoop-2.7.7/share/hadoop/hdfs/hadoop-hdfs-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/commons-codec-1.4.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/commons-collections-3.2.2.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/jsr305-3.0.0.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/jackson-jaxrs-1.9.13.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/jackson-mapper-asl-1.9.13.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/netty-3.6.2.Final.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/jersey-guice-1.9.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/jersey-core-1.9.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/commons-logging-1.1.3.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/jersey-json-1.9.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/guice-servlet-3.0.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/xz-1.0.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/commons-compress-1.4.1.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/jetty-util-6.1.26.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/jackson-core-asl-1.9.13.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/log4j-1.2.17.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/guava-11.0.2.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/jersey-client-1.9.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/jaxb-impl-2.2.3-1.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/guice-3.0.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/jaxb-api-2.2.2.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/commons-cli-1.2.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/zookeeper-3.4.6-tests.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/javax.inject-1.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/jersey-server-1.9.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/aopalliance-1.0.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/commons-lang-2.6.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/asm-3.2.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/activation-1.1.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/leveldbjni-all-1.8.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/protobuf-java-2.5.0.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/jettison-1.1.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/stax-api-1.0-2.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/zookeeper-3.4.6.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/jetty-6.1.26.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/commons-io-2.4.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/servlet-api-2.5.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/lib/jackson-xc-1.9.13.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/hadoop-yarn-applications-unmanaged-am-launcher-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/hadoop-yarn-applications-distributedshell-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/hadoop-yarn-server-nodemanager-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/hadoop-yarn-client-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/hadoop-yarn-api-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/hadoop-yarn-server-web-proxy-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/hadoop-yarn-server-resourcemanager-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/hadoop-yarn-server-common-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/hadoop-yarn-common-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/hadoop-yarn-server-applicationhistoryservice-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/hadoop-yarn-server-tests-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/hadoop-yarn-registry-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/yarn/hadoop-yarn-server-sharedcachemanager-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/jackson-mapper-asl-1.9.13.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/netty-3.6.2.Final.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/jersey-guice-1.9.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/jersey-core-1.9.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/guice-servlet-3.0.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/xz-1.0.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/commons-compress-1.4.1.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/jackson-core-asl-1.9.13.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/snappy-java-1.0.4.1.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/log4j-1.2.17.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/junit-4.11.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/guice-3.0.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/hadoop-annotations-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/javax.inject-1.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/jersey-server-1.9.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/aopalliance-1.0.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/avro-1.7.4.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/asm-3.2.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/leveldbjni-all-1.8.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/protobuf-java-2.5.0.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/hamcrest-core-1.3.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/paranamer-2.3.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/lib/commons-io-2.4.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/hadoop-mapreduce-client-jobclient-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/hadoop-mapreduce-client-hs-plugins-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/hadoop-mapreduce-client-jobclient-2.7.7-tests.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/hadoop-mapreduce-client-shuffle-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/hadoop-mapreduce-client-core-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/hadoop-mapreduce-client-hs-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/hadoop-mapreduce-client-common-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/hadoop-mapreduce-client-app-2.7.7.jar:/opt/hadoop-2.7.7/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.7.7.jar
+2026-11-20 09:06:26,308 INFO  org.apache.zookeeper.ZooKeeper: Client environment:java.library.path=/opt/hadoop-2.7.7/lib/native
+2026-11-20 09:06:26,308 INFO  org.apache.zookeeper.ZooKeeper: Client environment:java.io.tmpdir=/tmp
+2026-11-20 09:06:26,308 INFO  org.apache.zookeeper.ZooKeeper: Client environment:java.compiler=<NA>
+2026-11-20 09:06:26,308 INFO  org.apache.zookeeper.ZooKeeper: Client environment:os.name=Linux
+2026-11-20 09:06:26,308 INFO  org.apache.zookeeper.ZooKeeper: Client environment:os.arch=amd64
+2026-11-20 09:06:26,308 INFO  org.apache.zookeeper.ZooKeeper: Client environment:os.version=7.0.0-1017-aws
+2026-11-20 09:06:26,308 INFO  org.apache.zookeeper.ZooKeeper: Client environment:user.name=root
+2026-11-20 09:06:26,308 INFO  org.apache.zookeeper.ZooKeeper: Client environment:user.home=/root
+2026-11-20 09:06:26,308 INFO  org.apache.zookeeper.ZooKeeper: Client environment:user.dir=/opt/tpcx-iot
+2026-11-20 09:06:26,309 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x2e570ded0x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:06:26,322 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:06:26,326 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:06:26,332 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c003c, negotiated timeout = 40000
+2026-11-20 09:06:26,371 INFO  org.apache.hadoop.hbase.util.RegionSizeCalculator: Calculating region sizes for table "usertable".
+2026-11-20 09:06:26,591 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing master protocol: MasterService
+2026-11-20 09:06:26,591 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c003c
+2026-11-20 09:06:26,594 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c003c closed
+2026-11-20 09:06:26,594 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:06:26,612 INFO  org.apache.hadoop.mapreduce.JobSubmitter: number of splits:32
+2026-11-20 09:06:26,617 INFO  org.apache.hadoop.conf.Configuration.deprecation: io.bytes.per.checksum is deprecated. Instead, use dfs.bytes-per-checksum
+2026-11-20 09:06:26,656 INFO  org.apache.hadoop.mapreduce.JobSubmitter: Submitting tokens for job: job_local32366563_0001
+2026-11-20 09:06:26,765 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Creating symlink: /tmp/hadoop-root/mapred/local/1795165586694/hbase-client-1.2.12.jar <- /opt/tpcx-iot/hbase-client-1.2.12.jar
+2026-11-20 09:06:26,770 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Localized file:/opt/hbase-1.2.12/lib/hbase-client-1.2.12.jar as file:/tmp/hadoop-root/mapred/local/1795165586694/hbase-client-1.2.12.jar
+2026-11-20 09:06:26,784 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Creating symlink: /tmp/hadoop-root/mapred/local/1795165586695/guava-12.0.1.jar <- /opt/tpcx-iot/guava-12.0.1.jar
+2026-11-20 09:06:26,787 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Localized file:/opt/hbase-1.2.12/lib/guava-12.0.1.jar as file:/tmp/hadoop-root/mapred/local/1795165586695/guava-12.0.1.jar
+2026-11-20 09:06:26,787 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Creating symlink: /tmp/hadoop-root/mapred/local/1795165586696/zookeeper-3.4.6.jar <- /opt/tpcx-iot/zookeeper-3.4.6.jar
+2026-11-20 09:06:26,792 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Localized file:/opt/hbase-1.2.12/lib/zookeeper-3.4.6.jar as file:/tmp/hadoop-root/mapred/local/1795165586696/zookeeper-3.4.6.jar
+2026-11-20 09:06:26,792 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Creating symlink: /tmp/hadoop-root/mapred/local/1795165586697/hbase-hadoop-compat-1.2.12.jar <- /opt/tpcx-iot/hbase-hadoop-compat-1.2.12.jar
+2026-11-20 09:06:26,795 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Localized file:/opt/hbase-1.2.12/lib/hbase-hadoop-compat-1.2.12.jar as file:/tmp/hadoop-root/mapred/local/1795165586697/hbase-hadoop-compat-1.2.12.jar
+2026-11-20 09:06:26,795 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Creating symlink: /tmp/hadoop-root/mapred/local/1795165586698/protobuf-java-2.5.0.jar <- /opt/tpcx-iot/protobuf-java-2.5.0.jar
+2026-11-20 09:06:26,799 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Localized file:/opt/hbase-1.2.12/lib/protobuf-java-2.5.0.jar as file:/tmp/hadoop-root/mapred/local/1795165586698/protobuf-java-2.5.0.jar
+2026-11-20 09:06:26,799 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Creating symlink: /tmp/hadoop-root/mapred/local/1795165586699/htrace-core-3.1.0-incubating.jar <- /opt/tpcx-iot/htrace-core-3.1.0-incubating.jar
+2026-11-20 09:06:26,801 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Localized file:/opt/hbase-1.2.12/lib/htrace-core-3.1.0-incubating.jar as file:/tmp/hadoop-root/mapred/local/1795165586699/htrace-core-3.1.0-incubating.jar
+2026-11-20 09:06:26,801 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Creating symlink: /tmp/hadoop-root/mapred/local/1795165586700/hbase-common-1.2.12.jar <- /opt/tpcx-iot/hbase-common-1.2.12.jar
+2026-11-20 09:06:26,803 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Localized file:/opt/hbase-1.2.12/lib/hbase-common-1.2.12.jar as file:/tmp/hadoop-root/mapred/local/1795165586700/hbase-common-1.2.12.jar
+2026-11-20 09:06:26,803 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Creating symlink: /tmp/hadoop-root/mapred/local/1795165586701/hbase-protocol-1.2.12.jar <- /opt/tpcx-iot/hbase-protocol-1.2.12.jar
+2026-11-20 09:06:26,804 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Localized file:/opt/hbase-1.2.12/lib/hbase-protocol-1.2.12.jar as file:/tmp/hadoop-root/mapred/local/1795165586701/hbase-protocol-1.2.12.jar
+2026-11-20 09:06:26,805 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Creating symlink: /tmp/hadoop-root/mapred/local/1795165586702/hbase-server-1.2.12.jar <- /opt/tpcx-iot/hbase-server-1.2.12.jar
+2026-11-20 09:06:26,806 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Localized file:/opt/hbase-1.2.12/lib/hbase-server-1.2.12.jar as file:/tmp/hadoop-root/mapred/local/1795165586702/hbase-server-1.2.12.jar
+2026-11-20 09:06:26,806 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Creating symlink: /tmp/hadoop-root/mapred/local/1795165586703/metrics-core-2.2.0.jar <- /opt/tpcx-iot/metrics-core-2.2.0.jar
+2026-11-20 09:06:26,808 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Localized file:/opt/hbase-1.2.12/lib/metrics-core-2.2.0.jar as file:/tmp/hadoop-root/mapred/local/1795165586703/metrics-core-2.2.0.jar
+2026-11-20 09:06:26,808 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Creating symlink: /tmp/hadoop-root/mapred/local/1795165586704/hadoop-common-2.7.7.jar <- /opt/tpcx-iot/hadoop-common-2.7.7.jar
+2026-11-20 09:06:26,809 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Localized file:/opt/hadoop-2.7.7/share/hadoop/common/hadoop-common-2.7.7.jar as file:/tmp/hadoop-root/mapred/local/1795165586704/hadoop-common-2.7.7.jar
+2026-11-20 09:06:26,809 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Creating symlink: /tmp/hadoop-root/mapred/local/1795165586705/hadoop-mapreduce-client-core-2.7.7.jar <- /opt/tpcx-iot/hadoop-mapreduce-client-core-2.7.7.jar
+2026-11-20 09:06:26,810 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Localized file:/opt/hadoop-2.7.7/share/hadoop/mapreduce/hadoop-mapreduce-client-core-2.7.7.jar as file:/tmp/hadoop-root/mapred/local/1795165586705/hadoop-mapreduce-client-core-2.7.7.jar
+2026-11-20 09:06:26,810 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Creating symlink: /tmp/hadoop-root/mapred/local/1795165586706/hbase-prefix-tree-1.2.12.jar <- /opt/tpcx-iot/hbase-prefix-tree-1.2.12.jar
+2026-11-20 09:06:26,811 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Localized file:/opt/hbase-1.2.12/lib/hbase-prefix-tree-1.2.12.jar as file:/tmp/hadoop-root/mapred/local/1795165586706/hbase-prefix-tree-1.2.12.jar
+2026-11-20 09:06:26,811 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Creating symlink: /tmp/hadoop-root/mapred/local/1795165586707/netty-all-4.0.50.Final.jar <- /opt/tpcx-iot/netty-all-4.0.50.Final.jar
+2026-11-20 09:06:26,812 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: Localized file:/opt/hbase-1.2.12/lib/netty-all-4.0.50.Final.jar as file:/tmp/hadoop-root/mapred/local/1795165586707/netty-all-4.0.50.Final.jar
+2026-11-20 09:06:26,833 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: file:/tmp/hadoop-root/mapred/local/1795165586694/hbase-client-1.2.12.jar
+2026-11-20 09:06:26,833 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: file:/tmp/hadoop-root/mapred/local/1795165586695/guava-12.0.1.jar
+2026-11-20 09:06:26,833 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: file:/tmp/hadoop-root/mapred/local/1795165586696/zookeeper-3.4.6.jar
+2026-11-20 09:06:26,833 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: file:/tmp/hadoop-root/mapred/local/1795165586697/hbase-hadoop-compat-1.2.12.jar
+2026-11-20 09:06:26,833 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: file:/tmp/hadoop-root/mapred/local/1795165586698/protobuf-java-2.5.0.jar
+2026-11-20 09:06:26,833 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: file:/tmp/hadoop-root/mapred/local/1795165586699/htrace-core-3.1.0-incubating.jar
+2026-11-20 09:06:26,833 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: file:/tmp/hadoop-root/mapred/local/1795165586700/hbase-common-1.2.12.jar
+2026-11-20 09:06:26,833 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: file:/tmp/hadoop-root/mapred/local/1795165586701/hbase-protocol-1.2.12.jar
+2026-11-20 09:06:26,833 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: file:/tmp/hadoop-root/mapred/local/1795165586702/hbase-server-1.2.12.jar
+2026-11-20 09:06:26,833 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: file:/tmp/hadoop-root/mapred/local/1795165586703/metrics-core-2.2.0.jar
+2026-11-20 09:06:26,833 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: file:/tmp/hadoop-root/mapred/local/1795165586704/hadoop-common-2.7.7.jar
+2026-11-20 09:06:26,833 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: file:/tmp/hadoop-root/mapred/local/1795165586705/hadoop-mapreduce-client-core-2.7.7.jar
+2026-11-20 09:06:26,833 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: file:/tmp/hadoop-root/mapred/local/1795165586706/hbase-prefix-tree-1.2.12.jar
+2026-11-20 09:06:26,833 INFO  org.apache.hadoop.mapred.LocalDistributedCacheManager: file:/tmp/hadoop-root/mapred/local/1795165586707/netty-all-4.0.50.Final.jar
+2026-11-20 09:06:26,835 INFO  org.apache.hadoop.mapreduce.Job: The url to track the job: http://localhost:8080/
+2026-11-20 09:06:26,836 INFO  org.apache.hadoop.mapreduce.Job: Running job: job_local32366563_0001
+2026-11-20 09:06:26,836 INFO  org.apache.hadoop.mapred.LocalJobRunner: OutputCommitter set in config null
+2026-11-20 09:06:26,838 INFO  org.apache.hadoop.mapred.LocalJobRunner: OutputCommitter is org.apache.hadoop.mapreduce.lib.output.NullOutputFormat$2
+2026-11-20 09:06:26,864 INFO  org.apache.hadoop.mapred.LocalJobRunner: Waiting for map tasks
+2026-11-20 09:06:26,865 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000000_0
+2026-11-20 09:06:26,883 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver4:cor_5_level_admittance:179520109, end row: driver5:ang_30_Temperature:1795169021, region location: bigdata-hbase-worker-4.bigdata-hbase_default)
+2026-11-20 09:06:26,887 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x57a270a7 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:06:26,887 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x57a270a70x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:06:26,888 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:06:26,888 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:06:26,894 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c003d, negotiated timeout = 40000
+2026-11-20 09:06:26,896 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 805 M bytes.
+2026-11-20 09:06:27,837 INFO  org.apache.hadoop.mapreduce.Job: Job job_local32366563_0001 running in uber mode : false
+2026-11-20 09:06:27,838 INFO  org.apache.hadoop.mapreduce.Job:  map 0% reduce 0%
+2026-11-20 09:06:30,585 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:06:30,591 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c003d
+2026-11-20 09:06:30,594 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c003d closed
+2026-11-20 09:06:30,594 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:06:30,610 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:06:30,612 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000000_0
+2026-11-20 09:06:30,612 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000001_0
+2026-11-20 09:06:30,614 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver11:ang_30_level:1795235836, end row: driver11:cent_9_level:1795173942, region location: bigdata-hbase-worker-2.bigdata-hbase_default)
+2026-11-20 09:06:30,615 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x10237032 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:06:30,615 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x102370320x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:06:30,616 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:06:30,617 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:06:30,620 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c003e, negotiated timeout = 40000
+2026-11-20 09:06:30,622 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 801 M bytes.
+2026-11-20 09:06:30,840 INFO  org.apache.hadoop.mapreduce.Job:  map 100% reduce 0%
+2026-11-20 09:06:34,235 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:06:34,254 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c003e
+2026-11-20 09:06:34,256 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c003e closed
+2026-11-20 09:06:34,256 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:06:34,268 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:06:34,268 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000001_0
+2026-11-20 09:06:34,268 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000002_0
+2026-11-20 09:06:34,270 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver9:cor_4_Humidity:179522538, end row: , region location: bigdata-hbase-worker-6.bigdata-hbase_default)
+2026-11-20 09:06:34,270 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x46022e2c connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:06:34,270 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x46022e2c0x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:06:34,271 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:06:34,271 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:06:34,274 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c003f, negotiated timeout = 40000
+2026-11-20 09:06:34,275 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 800 M bytes.
+2026-11-20 09:06:38,773 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:06:38,785 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c003f
+2026-11-20 09:06:38,787 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c003f closed
+2026-11-20 09:06:38,787 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:06:38,799 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:06:38,799 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000002_0
+2026-11-20 09:06:38,799 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000003_0
+2026-11-20 09:06:38,800 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver11:cent_9_level:1795173942, end row: driver11:side_7_Temperature:179517315, region location: bigdata-hbase-worker-2.bigdata-hbase_default)
+2026-11-20 09:06:38,801 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x4b07f6f6 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:06:38,801 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x4b07f6f60x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:06:38,802 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:06:38,802 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:06:38,804 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c0040, negotiated timeout = 40000
+2026-11-20 09:06:38,805 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 799 M bytes.
+2026-11-20 09:06:42,687 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:06:42,692 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c0040
+2026-11-20 09:06:42,695 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c0040 closed
+2026-11-20 09:06:42,695 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:06:42,706 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:06:42,706 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000003_0
+2026-11-20 09:06:42,707 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000004_0
+2026-11-20 09:06:42,709 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver11:side_7_Temperature:179517315, end row: driver12:ang_60_Power:1795181453, region location: bigdata-hbase-worker-2.bigdata-hbase_default)
+2026-11-20 09:06:42,710 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x5a0ce3f5 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:06:42,710 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x5a0ce3f50x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:06:42,711 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:06:42,711 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:06:42,713 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c0041, negotiated timeout = 40000
+2026-11-20 09:06:42,714 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 799 M bytes.
+2026-11-20 09:06:48,111 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:06:48,116 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c0041
+2026-11-20 09:06:48,118 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c0041 closed
+2026-11-20 09:06:48,118 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:06:48,131 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:06:48,131 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000004_0
+2026-11-20 09:06:48,131 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000005_0
+2026-11-20 09:06:48,133 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver7:ang_90_tilt:179517554, end row: driver7:cor_5_level_vibrating:179521658, region location: bigdata-hbase-worker-6.bigdata-hbase_default)
+2026-11-20 09:06:48,133 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x371f0eb7 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:06:48,133 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x371f0eb70x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:06:48,134 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:06:48,134 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:06:48,136 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c0042, negotiated timeout = 40000
+2026-11-20 09:06:48,137 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 799 M bytes.
+2026-11-20 09:06:52,543 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:06:52,548 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c0042
+2026-11-20 09:06:52,550 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c0042 closed
+2026-11-20 09:06:52,550 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:06:52,562 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:06:52,562 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000005_0
+2026-11-20 09:06:52,562 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000006_0
+2026-11-20 09:06:52,564 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver9:ang_60_Level:179522221, end row: driver9:cor_4_Humidity:179522538, region location: bigdata-hbase-worker-6.bigdata-hbase_default)
+2026-11-20 09:06:52,564 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x1afeb3d5 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:06:52,564 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x1afeb3d50x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:06:52,565 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:06:52,566 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:06:52,568 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c0043, negotiated timeout = 40000
+2026-11-20 09:06:52,569 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 799 M bytes.
+2026-11-20 09:06:58,571 INFO  org.apache.hadoop.mapred.LocalJobRunner: map > map
+2026-11-20 09:06:58,849 INFO  org.apache.hadoop.mapreduce.Job:  map 19% reduce 0%
+2026-11-20 09:07:00,320 INFO  org.apache.hadoop.mapred.LocalJobRunner: map > map
+2026-11-20 09:07:00,326 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c0043
+2026-11-20 09:07:00,328 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c0043 closed
+2026-11-20 09:07:00,328 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:07:00,340 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:07:00,340 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000006_0
+2026-11-20 09:07:00,340 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000007_0
+2026-11-20 09:07:00,342 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver6:side_8_vibration:179517593, end row: driver7:ang_90_tilt:179517554, region location: bigdata-hbase-worker-6.bigdata-hbase_default)
+2026-11-20 09:07:00,342 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x720f9c8f connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:07:00,342 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x720f9c8f0x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:07:00,344 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:07:00,344 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:07:00,346 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c0044, negotiated timeout = 40000
+2026-11-20 09:07:00,348 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 796 M bytes.
+2026-11-20 09:07:00,850 INFO  org.apache.hadoop.mapreduce.Job:  map 100% reduce 0%
+2026-11-20 09:07:06,347 INFO  org.apache.hadoop.mapred.LocalJobRunner: map > map
+2026-11-20 09:07:06,489 INFO  org.apache.hadoop.mapred.LocalJobRunner: map > map
+2026-11-20 09:07:06,495 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c0044
+2026-11-20 09:07:06,497 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c0044 closed
+2026-11-20 09:07:06,497 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:07:06,509 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:07:06,509 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000007_0
+2026-11-20 09:07:06,509 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000008_0
+2026-11-20 09:07:06,510 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver8:cent_9_level:179517172, end row: driver8:side_7_Temperature:1795167915, region location: bigdata-hbase-worker-6.bigdata-hbase_default)
+2026-11-20 09:07:06,511 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x6dcc2745 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:07:06,511 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x6dcc27450x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:07:06,512 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:07:06,512 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:07:06,515 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c0045, negotiated timeout = 40000
+2026-11-20 09:07:06,516 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 791 M bytes.
+2026-11-20 09:07:12,514 INFO  org.apache.hadoop.mapred.LocalJobRunner: map > map
+2026-11-20 09:07:12,816 INFO  org.apache.hadoop.mapred.LocalJobRunner: map > map
+2026-11-20 09:07:12,822 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c0045
+2026-11-20 09:07:12,824 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c0045 closed
+2026-11-20 09:07:12,824 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:07:12,836 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:07:12,836 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000008_0
+2026-11-20 09:07:12,836 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000009_0
+2026-11-20 09:07:12,837 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver1:ang_90_tilt:179523393, end row: driver1:cor_5_level_vibrating:1795225656, region location: bigdata-hbase-worker-1.bigdata-hbase_default)
+2026-11-20 09:07:12,837 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x4e9fa843 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:07:12,837 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x4e9fa8430x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:07:12,838 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:07:12,839 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:07:12,841 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c0046, negotiated timeout = 40000
+2026-11-20 09:07:12,842 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 777 M bytes.
+2026-11-20 09:07:16,258 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:07:16,263 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c0046
+2026-11-20 09:07:16,266 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c0046 closed
+2026-11-20 09:07:16,266 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:07:16,277 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:07:16,277 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000009_0
+2026-11-20 09:07:16,277 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000010_0
+2026-11-20 09:07:16,279 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver1:aft_1120_Flow:179516853, end row: driver1:ang_90_tilt:179523393, region location: bigdata-hbase-worker-1.bigdata-hbase_default)
+2026-11-20 09:07:16,279 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x3f4c4368 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:07:16,279 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x3f4c43680x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:07:16,280 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:07:16,280 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:07:16,282 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c0047, negotiated timeout = 40000
+2026-11-20 09:07:16,283 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 776 M bytes.
+2026-11-20 09:07:20,630 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:07:20,635 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c0047
+2026-11-20 09:07:20,637 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c0047 closed
+2026-11-20 09:07:20,637 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:07:20,648 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:07:20,649 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000010_0
+2026-11-20 09:07:20,649 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000011_0
+2026-11-20 09:07:20,650 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver7:cor_5_level_vibrating:179521658, end row: driver8:ang_30_level_admittance:179517015, region location: bigdata-hbase-worker-1.bigdata-hbase_default)
+2026-11-20 09:07:20,650 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x9e5ee9e connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:07:20,650 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x9e5ee9e0x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:07:20,651 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:07:20,651 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:07:20,653 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c0048, negotiated timeout = 40000
+2026-11-20 09:07:20,655 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 772 M bytes.
+2026-11-20 09:07:24,970 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:07:24,975 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c0048
+2026-11-20 09:07:24,977 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c0048 closed
+2026-11-20 09:07:24,977 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:07:24,989 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:07:24,989 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000011_0
+2026-11-20 09:07:24,989 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000012_0
+2026-11-20 09:07:24,991 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver8:ang_30_level_admittance:179517015, end row: driver8:cent_9_level:179517172, region location: bigdata-hbase-worker-1.bigdata-hbase_default)
+2026-11-20 09:07:24,991 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x6a91c8d7 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:07:24,991 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x6a91c8d70x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:07:24,992 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:07:24,992 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:07:24,994 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c0049, negotiated timeout = 40000
+2026-11-20 09:07:24,995 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 771 M bytes.
+2026-11-20 09:07:29,304 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:07:29,310 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c0049
+2026-11-20 09:07:29,313 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c0049 closed
+2026-11-20 09:07:29,313 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:07:29,324 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:07:29,324 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000012_0
+2026-11-20 09:07:29,324 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000013_0
+2026-11-20 09:07:29,326 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver12:ang_60_Power:1795181453, end row: driver12:cor_4_Level:179518769, region location: bigdata-hbase-worker-5.bigdata-hbase_default)
+2026-11-20 09:07:29,326 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x63ee61d7 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:07:29,326 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x63ee61d70x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:07:29,327 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:07:29,327 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:07:29,329 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c004a, negotiated timeout = 40000
+2026-11-20 09:07:29,330 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 770 M bytes.
+2026-11-20 09:07:32,695 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:07:32,699 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c004a
+2026-11-20 09:07:32,701 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c004a closed
+2026-11-20 09:07:32,701 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:07:32,713 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:07:32,713 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000013_0
+2026-11-20 09:07:32,713 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000014_0
+2026-11-20 09:07:32,715 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver12:cor_4_Level:179518769, end row: driver1:aft_1120_Flow:179516853, region location: bigdata-hbase-worker-5.bigdata-hbase_default)
+2026-11-20 09:07:32,716 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x4860167f connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:07:32,716 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x4860167f0x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:07:32,718 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:07:32,718 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:07:32,720 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c004b, negotiated timeout = 40000
+2026-11-20 09:07:32,721 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 767 M bytes.
+2026-11-20 09:07:37,001 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:07:37,005 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c004b
+2026-11-20 09:07:37,008 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c004b closed
+2026-11-20 09:07:37,008 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:07:37,019 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:07:37,019 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000014_0
+2026-11-20 09:07:37,019 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000015_0
+2026-11-20 09:07:37,021 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver3:side_8_tilt:179516833, end row: driver4:ang_90_level_rotating:17952313, region location: bigdata-hbase-worker-5.bigdata-hbase_default)
+2026-11-20 09:07:37,022 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x3b33cfe6 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:07:37,022 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x3b33cfe60x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:07:37,022 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:07:37,023 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:07:37,025 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c004c, negotiated timeout = 40000
+2026-11-20 09:07:37,026 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 767 M bytes.
+2026-11-20 09:07:39,840 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:07:39,845 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c004c
+2026-11-20 09:07:39,847 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c004c closed
+2026-11-20 09:07:39,847 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:07:39,858 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:07:39,858 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000015_0
+2026-11-20 09:07:39,858 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000016_0
+2026-11-20 09:07:39,860 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver4:ang_90_level_rotating:17952313, end row: driver4:cor_5_level_admittance:179520109, region location: bigdata-hbase-worker-5.bigdata-hbase_default)
+2026-11-20 09:07:39,860 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x543b4383 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:07:39,860 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x543b43830x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:07:39,861 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:07:39,861 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:07:39,863 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c004d, negotiated timeout = 40000
+2026-11-20 09:07:39,864 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 767 M bytes.
+2026-11-20 09:07:42,949 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:07:42,952 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c004d
+2026-11-20 09:07:42,954 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c004d closed
+2026-11-20 09:07:42,954 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:07:42,966 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:07:42,966 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000016_0
+2026-11-20 09:07:42,966 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000017_0
+2026-11-20 09:07:42,968 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver5:side_7_Flow:179522687, end row: driver6:ang_45_tilt:1795171401, region location: bigdata-hbase-worker-4.bigdata-hbase_default)
+2026-11-20 09:07:42,968 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x4ed69600 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:07:42,968 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x4ed696000x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:07:42,969 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:07:42,969 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:07:42,972 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c004e, negotiated timeout = 40000
+2026-11-20 09:07:42,973 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 765 M bytes.
+2026-11-20 09:07:47,196 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:07:47,200 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c004e
+2026-11-20 09:07:47,202 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c004e closed
+2026-11-20 09:07:47,202 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:07:47,214 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:07:47,214 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000017_0
+2026-11-20 09:07:47,214 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000018_0
+2026-11-20 09:07:47,215 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: , end row: driver10:ang_90_vibration:179516772, region location: bigdata-hbase-worker-2.bigdata-hbase_default)
+2026-11-20 09:07:47,216 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x31151572 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:07:47,216 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x311515720x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:07:47,217 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:07:47,217 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:07:47,219 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c004f, negotiated timeout = 40000
+2026-11-20 09:07:47,220 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 754 M bytes.
+2026-11-20 09:07:52,173 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:07:52,177 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c004f
+2026-11-20 09:07:52,179 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c004f closed
+2026-11-20 09:07:52,179 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:07:52,190 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:07:52,190 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000018_0
+2026-11-20 09:07:52,190 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000019_0
+2026-11-20 09:07:52,192 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver10:ang_90_vibration:179516772, end row: driver10:cor_5_tilt:17951665, region location: bigdata-hbase-worker-2.bigdata-hbase_default)
+2026-11-20 09:07:52,192 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x5f230e81 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:07:52,192 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x5f230e810x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:07:52,193 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:07:52,193 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:07:52,196 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c0050, negotiated timeout = 40000
+2026-11-20 09:07:52,197 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 752 M bytes.
+2026-11-20 09:07:58,193 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:07:58,201 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:07:58,204 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c0050
+2026-11-20 09:07:58,206 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c0050 closed
+2026-11-20 09:07:58,206 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:07:58,218 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:07:58,218 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000019_0
+2026-11-20 09:07:58,218 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000020_0
+2026-11-20 09:07:58,220 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver6:cor_1_vibration:179516912, end row: driver6:side_8_vibration:179517593, region location: bigdata-hbase-worker-4.bigdata-hbase_default)
+2026-11-20 09:07:58,220 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x5aa72045 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:07:58,220 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x5aa720450x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:07:58,221 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:07:58,221 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:07:58,224 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c0051, negotiated timeout = 40000
+2026-11-20 09:07:58,225 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 744 M bytes.
+2026-11-20 09:08:02,275 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:08:02,282 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c0051
+2026-11-20 09:08:02,284 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c0051 closed
+2026-11-20 09:08:02,284 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:08:02,295 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:08:02,295 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000020_0
+2026-11-20 09:08:02,295 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000021_0
+2026-11-20 09:08:02,297 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver6:ang_45_tilt:1795171401, end row: driver6:cor_1_vibration:179516912, region location: bigdata-hbase-worker-4.bigdata-hbase_default)
+2026-11-20 09:08:02,297 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x1f27c50d connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:08:02,297 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x1f27c50d0x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:08:02,298 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:08:02,298 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:08:02,301 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c0052, negotiated timeout = 40000
+2026-11-20 09:08:02,302 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 743 M bytes.
+2026-11-20 09:08:07,602 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:08:07,607 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c0052
+2026-11-20 09:08:07,609 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c0052 closed
+2026-11-20 09:08:07,609 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:08:07,620 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:08:07,620 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000021_0
+2026-11-20 09:08:07,621 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000022_0
+2026-11-20 09:08:07,622 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver5:cent_9_Pressure:179516708, end row: driver5:side_7_Flow:179522687, region location: bigdata-hbase-worker-4.bigdata-hbase_default)
+2026-11-20 09:08:07,622 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x111595c4 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:08:07,622 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x111595c40x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:08:07,624 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:08:07,625 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:08:07,627 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c0053, negotiated timeout = 40000
+2026-11-20 09:08:07,628 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 737 M bytes.
+2026-11-20 09:08:13,495 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:08:13,499 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c0053
+2026-11-20 09:08:13,501 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c0053 closed
+2026-11-20 09:08:13,501 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:08:13,512 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:08:13,513 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000022_0
+2026-11-20 09:08:13,513 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000023_0
+2026-11-20 09:08:13,514 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver3:cor_1_tilt:179523309, end row: driver3:side_8_tilt:179516833, region location: bigdata-hbase-worker-3.bigdata-hbase_default)
+2026-11-20 09:08:13,514 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x15a56bbc connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:08:13,514 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x15a56bbc0x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:08:13,515 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:08:13,515 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:08:13,517 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c0054, negotiated timeout = 40000
+2026-11-20 09:08:13,518 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 713 M bytes.
+2026-11-20 09:08:18,235 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:08:18,240 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c0054
+2026-11-20 09:08:18,242 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c0054 closed
+2026-11-20 09:08:18,242 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:08:18,253 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:08:18,254 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000023_0
+2026-11-20 09:08:18,254 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000024_0
+2026-11-20 09:08:18,255 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver3:ang_45_tilt:179522368, end row: driver3:cor_1_tilt:179523309, region location: bigdata-hbase-worker-3.bigdata-hbase_default)
+2026-11-20 09:08:18,256 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x1955234a connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:08:18,256 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x1955234a0x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:08:18,256 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:08:18,257 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:08:18,259 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c0055, negotiated timeout = 40000
+2026-11-20 09:08:18,260 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 711 M bytes.
+2026-11-20 09:08:23,924 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:08:23,929 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c0055
+2026-11-20 09:08:23,931 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c0055 closed
+2026-11-20 09:08:23,931 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:08:23,942 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:08:23,942 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000024_0
+2026-11-20 09:08:23,942 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000025_0
+2026-11-20 09:08:23,943 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver2:ang_30_level:179520303, end row: driver2:cent_9_Temperature:1795175015, region location: bigdata-hbase-worker-3.bigdata-hbase_default)
+2026-11-20 09:08:23,944 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x6e7440b3 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:08:23,944 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x6e7440b30x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:08:23,945 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:08:23,945 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:08:23,948 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c0058, negotiated timeout = 40000
+2026-11-20 09:08:23,949 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 703 M bytes.
+2026-11-20 09:08:29,542 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:08:29,549 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c0058
+2026-11-20 09:08:29,551 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c0058 closed
+2026-11-20 09:08:29,551 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:08:29,562 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:08:29,562 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000025_0
+2026-11-20 09:08:29,562 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000026_0
+2026-11-20 09:08:29,564 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver2:side_7_Level:17951715, end row: driver3:ang_45_tilt:179522368, region location: bigdata-hbase-worker-3.bigdata-hbase_default)
+2026-11-20 09:08:29,564 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x3dde3e45 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:08:29,564 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x3dde3e450x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:08:29,565 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:08:29,565 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:08:29,568 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c0059, negotiated timeout = 40000
+2026-11-20 09:08:29,569 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 703 M bytes.
+2026-11-20 09:08:35,174 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:08:35,178 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c0059
+2026-11-20 09:08:35,180 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c0059 closed
+2026-11-20 09:08:35,180 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:08:35,192 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:08:35,192 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000026_0
+2026-11-20 09:08:35,192 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000027_0
+2026-11-20 09:08:35,193 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver5:ang_30_Temperature:1795169021, end row: driver5:cent_9_Pressure:179516708, region location: bigdata-hbase-worker-4.bigdata-hbase_default)
+2026-11-20 09:08:35,193 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x2dd8e81b connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:08:35,193 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x2dd8e81b0x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:08:35,194 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:08:35,194 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:08:35,197 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c005a, negotiated timeout = 40000
+2026-11-20 09:08:35,198 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 703 M bytes.
+2026-11-20 09:08:39,833 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:08:39,837 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c005a
+2026-11-20 09:08:39,840 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c005a closed
+2026-11-20 09:08:39,840 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:08:39,851 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:08:39,852 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000027_0
+2026-11-20 09:08:39,852 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000028_0
+2026-11-20 09:08:39,853 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver1:cor_5_level_vibrating:1795225656, end row: driver2:ang_30_level:179520303, region location: bigdata-hbase-worker-3.bigdata-hbase_default)
+2026-11-20 09:08:39,853 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x1667fa2c connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:08:39,853 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x1667fa2c0x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:08:39,855 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:08:39,855 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:08:39,857 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c005b, negotiated timeout = 40000
+2026-11-20 09:08:39,858 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 697 M bytes.
+2026-11-20 09:08:44,451 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:08:44,455 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c005b
+2026-11-20 09:08:44,457 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c005b closed
+2026-11-20 09:08:44,457 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:08:44,469 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:08:44,469 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000028_0
+2026-11-20 09:08:44,469 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000029_0
+2026-11-20 09:08:44,470 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver2:cent_9_Temperature:1795175015, end row: driver2:side_7_Level:17951715, region location: bigdata-hbase-worker-3.bigdata-hbase_default)
+2026-11-20 09:08:44,470 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x6af635e1 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:08:44,470 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x6af635e10x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:08:44,471 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:08:44,472 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:08:44,474 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c005c, negotiated timeout = 40000
+2026-11-20 09:08:44,475 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 685 M bytes.
+2026-11-20 09:08:49,933 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:08:49,941 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c005c
+2026-11-20 09:08:49,943 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c005c closed
+2026-11-20 09:08:49,943 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:08:49,955 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:08:49,955 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000029_0
+2026-11-20 09:08:49,955 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000030_0
+2026-11-20 09:08:49,956 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver10:cor_5_tilt:17951665, end row: driver11:ang_30_level:1795235836, region location: bigdata-hbase-worker-2.bigdata-hbase_default)
+2026-11-20 09:08:49,957 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0xdc4a4c8 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:08:49,957 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0xdc4a4c80x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:08:49,957 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:08:49,958 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:08:49,960 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c005d, negotiated timeout = 40000
+2026-11-20 09:08:49,961 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 683 M bytes.
+2026-11-20 09:08:54,438 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:08:54,443 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c005d
+2026-11-20 09:08:54,445 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c005d closed
+2026-11-20 09:08:54,445 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:08:54,456 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:08:54,456 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000030_0
+2026-11-20 09:08:54,456 INFO  org.apache.hadoop.mapred.LocalJobRunner: Starting task: attempt_local32366563_0001_m_000031_0
+2026-11-20 09:08:54,458 INFO  org.apache.hadoop.mapred.MapTask: Processing split: HBase table split(table name: usertable, scan: , start row: driver8:side_7_Temperature:1795167915, end row: driver9:ang_60_Level:179522221, region location: bigdata-hbase-worker-6.bigdata-hbase_default)
+2026-11-20 09:08:54,458 INFO  org.apache.hadoop.hbase.zookeeper.RecoverableZooKeeper: Process identifier=hconnection-0x5c78b8a0 connecting to ZooKeeper ensemble=master:2181
+2026-11-20 09:08:54,458 INFO  org.apache.zookeeper.ZooKeeper: Initiating client connection, connectString=master:2181 sessionTimeout=90000 watcher=hconnection-0x5c78b8a00x0, quorum=master:2181, baseZNode=/hbase
+2026-11-20 09:08:54,459 INFO  org.apache.zookeeper.ClientCnxn: Opening socket connection to server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181. Will not attempt to authenticate using SASL (unknown error)
+2026-11-20 09:08:54,459 INFO  org.apache.zookeeper.ClientCnxn: Socket connection established to bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, initiating session
+2026-11-20 09:08:54,461 INFO  org.apache.zookeeper.ClientCnxn: Session establishment complete on server bigdata-hbase-master-1.bigdata-hbase_default/172.18.0.3:2181, sessionid = 0x1000010534c005e, negotiated timeout = 40000
+2026-11-20 09:08:54,462 INFO  org.apache.hadoop.hbase.mapreduce.TableInputFormatBase: Input split length: 682 M bytes.
+2026-11-20 09:08:58,940 INFO  org.apache.hadoop.mapred.LocalJobRunner: 
+2026-11-20 09:08:58,945 INFO  org.apache.hadoop.hbase.client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0x1000010534c005e
+2026-11-20 09:08:58,947 INFO  org.apache.zookeeper.ZooKeeper: Session: 0x1000010534c005e closed
+2026-11-20 09:08:58,947 INFO  org.apache.zookeeper.ClientCnxn: EventThread shut down
+2026-11-20 09:08:58,958 INFO  org.apache.hadoop.mapred.LocalJobRunner: map
+2026-11-20 09:08:58,958 INFO  org.apache.hadoop.mapred.LocalJobRunner: Finishing task: attempt_local32366563_0001_m_000031_0
+2026-11-20 09:08:58,958 INFO  org.apache.hadoop.mapred.LocalJobRunner: map task executor complete.
+2026-11-20 09:08:59,893 INFO  org.apache.hadoop.mapreduce.Job: Job job_local32366563_0001 completed successfully
+2026-11-20 09:08:59,917 INFO  org.apache.hadoop.mapreduce.Job: Counters: 32
+	File System Counters
+		FILE: Number of bytes read=859225260
+		FILE: Number of bytes written=875513056
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+	Map-Reduce Framework
+		Map input records=24958475
+		Map output records=0
+		Input split bytes=5528
+		Spilled Records=0
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=1118
+		CPU time spent (ms)=29220
+		Physical memory (bytes) snapshot=11429392384
+		Virtual memory (bytes) snapshot=81934692352
+		Total committed heap usage (bytes)=11007426560
+	HBase Counters
+		BYTES_IN_REMOTE_RESULTS=26713075330
+		BYTES_IN_RESULTS=26713075330
+		MILLIS_BETWEEN_NEXTS=151154
+		NOT_SERVING_REGION_EXCEPTION=0
+		NUM_SCANNER_RESTARTS=0
+		NUM_SCAN_RESULTS_STALE=0
+		REGIONS_SCANNED=32
+		REMOTE_RPC_CALLS=13567
+		REMOTE_RPC_RETRIES=0
+		ROWS_FILTERED=0
+		ROWS_SCANNED=24958475
+		RPC_CALLS=13567
+		RPC_RETRIES=0
+	org.apache.hadoop.hbase.mapreduce.RowCounter$RowCounterMapper$Counters
+		ROWS=24958475
+	File Input Format Counters 
+		Bytes Read=0
+	File Output Format Counters 
+		Bytes Written=0

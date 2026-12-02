@@ -1,0 +1,246 @@
+Enter client file
+
+ Running TPCx-IoT Benchmark Suite - Run 1 - Epoch 1795152391530 
+ TPCx-IoT Version  
+
+
+Starting IoT Run 1 output being return to /opt/tpcx-iot/logs/IoT-run-time-run1.txt 
+
+>>>>>>>> /opt/tpcx-iot/TPCx-IoT-instances.sh 12000000 12000000 16 10 0 driver hbase12 run
+>>>>>>>>> entering instances
+instance Operation: 750000
+instance Tread: 10
+1
+insertstart=0
+insertcount=750000
+recordcount=12000000
+operationcount=750000
+workload=com.yahoo.ycsb.workloads.CoreWorkload
+readallfields=true
+readproportion=0.0
+updateproportion=0.0
+# scanproportion=0
+insertproportion=1
+threadcount=10
+requestdistribution=uniform
+./tpcx-iot/bin/tpcx-iot run hbase12 -P ./tpc_iot_instance1_workload -p columnfamily=cf -p client=driver1 -p runtype=run -s > /opt/tpcx-iot/logs/dbrun1.dat &
+2
+insertstart=750000
+insertcount=750000
+recordcount=12000000
+operationcount=750000
+workload=com.yahoo.ycsb.workloads.CoreWorkload
+readallfields=true
+readproportion=0.0
+updateproportion=0.0
+# scanproportion=0
+insertproportion=1
+threadcount=10
+requestdistribution=uniform
+./tpcx-iot/bin/tpcx-iot run hbase12 -P ./tpc_iot_instance2_workload -p columnfamily=cf -p client=driver2 -p runtype=run -s > /opt/tpcx-iot/logs/dbrun2.dat &
+3
+insertstart=1500000
+insertcount=750000
+recordcount=12000000
+operationcount=750000
+workload=com.yahoo.ycsb.workloads.CoreWorkload
+readallfields=true
+readproportion=0.0
+updateproportion=0.0
+# scanproportion=0
+insertproportion=1
+threadcount=10
+requestdistribution=uniform
+./tpcx-iot/bin/tpcx-iot run hbase12 -P ./tpc_iot_instance3_workload -p columnfamily=cf -p client=driver3 -p runtype=run -s > /opt/tpcx-iot/logs/dbrun3.dat &
+4
+insertstart=2250000
+insertcount=750000
+recordcount=12000000
+operationcount=750000
+workload=com.yahoo.ycsb.workloads.CoreWorkload
+readallfields=true
+readproportion=0.0
+updateproportion=0.0
+# scanproportion=0
+insertproportion=1
+threadcount=10
+requestdistribution=uniform
+./tpcx-iot/bin/tpcx-iot run hbase12 -P ./tpc_iot_instance4_workload -p columnfamily=cf -p client=driver4 -p runtype=run -s > /opt/tpcx-iot/logs/dbrun4.dat &
+5
+insertstart=3000000
+insertcount=750000
+recordcount=12000000
+operationcount=750000
+workload=com.yahoo.ycsb.workloads.CoreWorkload
+readallfields=true
+readproportion=0.0
+updateproportion=0.0
+# scanproportion=0
+insertproportion=1
+threadcount=10
+requestdistribution=uniform
+./tpcx-iot/bin/tpcx-iot run hbase12 -P ./tpc_iot_instance5_workload -p columnfamily=cf -p client=driver5 -p runtype=run -s > /opt/tpcx-iot/logs/dbrun5.dat &
+6
+insertstart=3750000
+insertcount=750000
+recordcount=12000000
+operationcount=750000
+workload=com.yahoo.ycsb.workloads.CoreWorkload
+readallfields=true
+readproportion=0.0
+updateproportion=0.0
+# scanproportion=0
+insertproportion=1
+threadcount=10
+requestdistribution=uniform
+./tpcx-iot/bin/tpcx-iot run hbase12 -P ./tpc_iot_instance6_workload -p columnfamily=cf -p client=driver6 -p runtype=run -s > /opt/tpcx-iot/logs/dbrun6.dat &
+7
+insertstart=4500000
+insertcount=750000
+recordcount=12000000
+operationcount=750000
+workload=com.yahoo.ycsb.workloads.CoreWorkload
+readallfields=true
+readproportion=0.0
+updateproportion=0.0
+# scanproportion=0
+insertproportion=1
+threadcount=10
+requestdistribution=uniform
+./tpcx-iot/bin/tpcx-iot run hbase12 -P ./tpc_iot_instance7_workload -p columnfamily=cf -p client=driver7 -p runtype=run -s > /opt/tpcx-iot/logs/dbrun7.dat &
+8
+insertstart=5250000
+insertcount=750000
+recordcount=12000000
+operationcount=750000
+workload=com.yahoo.ycsb.workloads.CoreWorkload
+readallfields=true
+readproportion=0.0
+updateproportion=0.0
+# scanproportion=0
+insertproportion=1
+threadcount=10
+requestdistribution=uniform
+./tpcx-iot/bin/tpcx-iot run hbase12 -P ./tpc_iot_instance8_workload -p columnfamily=cf -p client=driver8 -p runtype=run -s > /opt/tpcx-iot/logs/dbrun8.dat &
+9
+insertstart=6000000
+insertcount=750000
+recordcount=12000000
+operationcount=750000
+workload=com.yahoo.ycsb.workloads.CoreWorkload
+readallfields=true
+readproportion=0.0
+updateproportion=0.0
+# scanproportion=0
+insertproportion=1
+threadcount=10
+requestdistribution=uniform
+./tpcx-iot/bin/tpcx-iot run hbase12 -P ./tpc_iot_instance9_workload -p columnfamily=cf -p client=driver9 -p runtype=run -s > /opt/tpcx-iot/logs/dbrun9.dat &
+10
+insertstart=6750000
+insertcount=750000
+recordcount=12000000
+operationcount=750000
+workload=com.yahoo.ycsb.workloads.CoreWorkload
+readallfields=true
+readproportion=0.0
+updateproportion=0.0
+# scanproportion=0
+insertproportion=1
+threadcount=10
+requestdistribution=uniform
+./tpcx-iot/bin/tpcx-iot run hbase12 -P ./tpc_iot_instance10_workload -p columnfamily=cf -p client=driver10 -p runtype=run -s > /opt/tpcx-iot/logs/dbrun10.dat &
+11
+insertstart=7500000
+insertcount=750000
+recordcount=12000000
+operationcount=750000
+workload=com.yahoo.ycsb.workloads.CoreWorkload
+readallfields=true
+readproportion=0.0
+updateproportion=0.0
+# scanproportion=0
+insertproportion=1
+threadcount=10
+requestdistribution=uniform
+./tpcx-iot/bin/tpcx-iot run hbase12 -P ./tpc_iot_instance11_workload -p columnfamily=cf -p client=driver11 -p runtype=run -s > /opt/tpcx-iot/logs/dbrun11.dat &
+12
+insertstart=8250000
+insertcount=750000
+recordcount=12000000
+operationcount=750000
+workload=com.yahoo.ycsb.workloads.CoreWorkload
+readallfields=true
+readproportion=0.0
+updateproportion=0.0
+# scanproportion=0
+insertproportion=1
+threadcount=10
+requestdistribution=uniform
+./tpcx-iot/bin/tpcx-iot run hbase12 -P ./tpc_iot_instance12_workload -p columnfamily=cf -p client=driver12 -p runtype=run -s > /opt/tpcx-iot/logs/dbrun12.dat &
+13
+insertstart=9000000
+insertcount=750000
+recordcount=12000000
+operationcount=750000
+workload=com.yahoo.ycsb.workloads.CoreWorkload
+readallfields=true
+readproportion=0.0
+updateproportion=0.0
+# scanproportion=0
+insertproportion=1
+threadcount=10
+requestdistribution=uniform
+./tpcx-iot/bin/tpcx-iot run hbase12 -P ./tpc_iot_instance13_workload -p columnfamily=cf -p client=driver13 -p runtype=run -s > /opt/tpcx-iot/logs/dbrun13.dat &
+14
+insertstart=9750000
+insertcount=750000
+recordcount=12000000
+operationcount=750000
+workload=com.yahoo.ycsb.workloads.CoreWorkload
+readallfields=true
+readproportion=0.0
+updateproportion=0.0
+# scanproportion=0
+insertproportion=1
+threadcount=10
+requestdistribution=uniform
+./tpcx-iot/bin/tpcx-iot run hbase12 -P ./tpc_iot_instance14_workload -p columnfamily=cf -p client=driver14 -p runtype=run -s > /opt/tpcx-iot/logs/dbrun14.dat &
+15
+insertstart=10500000
+insertcount=750000
+recordcount=12000000
+operationcount=750000
+workload=com.yahoo.ycsb.workloads.CoreWorkload
+readallfields=true
+readproportion=0.0
+updateproportion=0.0
+# scanproportion=0
+insertproportion=1
+threadcount=10
+requestdistribution=uniform
+./tpcx-iot/bin/tpcx-iot run hbase12 -P ./tpc_iot_instance15_workload -p columnfamily=cf -p client=driver15 -p runtype=run -s > /opt/tpcx-iot/logs/dbrun15.dat &
+16
+insertstart=11250000
+insertcount=750000
+recordcount=12000000
+operationcount=750000
+workload=com.yahoo.ycsb.workloads.CoreWorkload
+readallfields=true
+readproportion=0.0
+updateproportion=0.0
+# scanproportion=0
+insertproportion=1
+threadcount=10
+requestdistribution=uniform
+./tpcx-iot/bin/tpcx-iot run hbase12 -P ./tpc_iot_instance16_workload -p columnfamily=cf -p client=driver16 -p runtype=run -s > /opt/tpcx-iot/logs/dbrun16.dat &
+instaces pids =  7231 7234 7237 7240 7243 7246 7250 7254 7262 7273 7281 7287 7301 7313 7319 7328
+All done
+Run Result SUCCESS===All records can be queried and inserted 
+
+
+======== Workload IoT Run Result SUCCESS ========
+======== Time taken by Workload IoT = ====
+
+
+Test Run 1 on driver details: Total Time = 341.348 
