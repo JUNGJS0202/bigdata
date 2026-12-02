@@ -5,7 +5,7 @@ kit/
 .env
 
 # 실행 결과·로그
-results/
+
 logs/
 *.log
 
@@ -14,7 +14,30 @@ downloads/*
 !downloads/.gitkeep
 *.tar.gz
 
+# AWS 결과 README의 저장소 제외 항목 (원본은 로컬에 보존)
+/results/aws/*/containers.log.gz
+/results/aws/*/experiment.log
+/results/aws/*/kit/kit-console.txt
+/results/aws/20261120T144848Z-sf-w6-096m/
+
 # OS·에디터
 .DS_Store
 .idea/
 .vscode/
+
+# AWS host-specific CPU allocation and credentials
+.env.aws
+
+# Python bytecode (scripts/*.py)
+__pycache__/
+
+# Terraform (infra/aws): 상태·변수·로컬 파일은 사람마다 다르다
+infra/aws/.terraform/
+infra/aws/*.tfstate
+infra/aws/*.tfstate.*
+infra/aws/terraform.tfvars
+infra/aws/power.auto.tfvars
+infra/aws/.known_hosts
+infra/aws/.terraform.tfstate.lock.info
+infra/aws/power.tfplan
+infra/aws/.power-plan.txt

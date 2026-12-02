@@ -1,0 +1,82 @@
+{
+ "run_dir": "20261121T035342Z-sf-w6-096m",
+ "failed": false,
+ "params": {
+  "EXPERIMENT_NAME": "sf-w6-096m",
+  "AWS_WORKERS": "6",
+  "RECORDS_PER_WORKER": "16000000",
+  "WARMUP_RECORDS_PER_WORKER": "16000000",
+  "DATABASE_RECORDS_COUNT": "96000000",
+  "WARMUP_RECORDS_COUNT": "96000000",
+  "NUM_INSTANCES_PER_CLIENT": "12",
+  "AWS_SPLIT_MIB": "1024",
+  "AWS_FLUSH_MIB": "128",
+  "AWS_WORKER_CPUS": "3",
+  "AWS_WORKER_MEMORY": "12g",
+  "AWS_MASTER_CPUS": "2"
+ },
+ "workers": 6,
+ "records": 96000000,
+ "warmup_records": 96000000,
+ "runs": [
+  {
+   "run": 1,
+   "warmup_s": 2757.059,
+   "run_s": 2821.217,
+   "warmup_rate": 34819.711874138346,
+   "iotps_calc": 34027.86811507232,
+   "iotps_official": 34027.8681,
+   "both_ge_1800": true,
+   "kit_metric": true,
+   "validation_s": 1358.0,
+   "latency": {
+    "instances": 12,
+    "insert_ops": 99834966,
+    "avg_ms": 3.205790788770339,
+    "p95_ms_mean": 4.4383333333333335,
+    "p95_ms_max": 4.647,
+    "p99_ms_mean": 24.35233333333333,
+    "p99_ms_max": 26.255,
+    "max_ms": 12238.847,
+    "ycsb_throughput_sum": 36979.49706599513
+   }
+  },
+  {
+   "run": 2,
+   "warmup_s": 2912.241,
+   "run_s": 2771.097,
+   "warmup_rate": 32964.30480856495,
+   "iotps_calc": 34643.319955959676,
+   "iotps_official": 34643.3199,
+   "both_ge_1800": true,
+   "kit_metric": true,
+   "validation_s": 1351.0,
+   "latency": {
+    "instances": 12,
+    "insert_ops": 99835005,
+    "avg_ms": 2.966537862556325,
+    "p95_ms_mean": 4.334166666666667,
+    "p95_ms_max": 4.723,
+    "p99_ms_mean": 25.66433333333333,
+    "p99_ms_max": 28.367,
+    "max_ms": 14393.343,
+    "ycsb_throughput_sum": 40372.126722949055
+   }
+  }
+ ],
+ "replication_checks_ok": 2,
+ "rows_inserted": [
+  199668094,
+  199668020
+ ],
+ "validation_failures": [],
+ "row_bytes": 1019.674910864544,
+ "iotps_rep": 34027.86811507232,
+ "complete": true,
+ "recommendation": {
+  "records_per_worker": 13680000,
+  "based_on_rate": 34819.711874138346,
+  "split_mib": 1536,
+  "per_worker_data_mib_per_run": 26606
+ }
+}

@@ -1,0 +1,7 @@
+# SF 배치 1: 보정. 작은 SF 두 개 + driver 병목 확인. (완료: JVM 8로 측정, 비교 결과 12 선택 → docs/AWS_EXPERIMENTS.md 2.1)
+# 지금 실험 파일은 모두 JVM 12라, 다시 돌리면 006m·012m이 12개로 측정됩니다.
+# 예상(부하 처리량 R에 따라): R=5만 건/s 약 2시간, R=2만 건/s 약 3시간.
+# 끝나면: bash scripts/aws.sh compare-sf <006m> <012m> 와 012m-i16 비교, 이어서 plan 으로 남은 배치 시간 확인.
+experiments/sf-w6/sf-w6-006m.env
+experiments/sf-w6/sf-w6-012m.env
+experiments/sf-w6/check/sf-w6-012m-i16.env

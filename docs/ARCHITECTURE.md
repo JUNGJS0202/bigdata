@@ -2,14 +2,13 @@
 
 이 문서는 저장소의 설계와 구축 내용을 한곳에 모은 자료입니다. 프로젝트 인수인계서의 내용도 함께 담았습니다.
 보고서 작성 시 필요한 부분을 골라 정리하는 것을 전제로, 결정의 근거와 검증 기록까지 가능한 한 모두 남깁니다.
-실행 방법은 `RUN_GUIDE.md`, AWS 이전 시 변경 항목은 `AWS_MIGRATION.md`, 공시 대상 설정은 `DISCLOSURE.md`에 있습니다.
+실행 순서는 `AWS_QUICKSTART.md`, AWS 환경은 `AWS_ARCHITECTURE.md`, 실험은 `AWS_EXPERIMENTS.md`, 공시 대상 설정은 `DISCLOSURE.md`에 있습니다.
 
 ## 1. 실행 환경 결정
 
 | 결정 | 내용 | 근거 |
 |---|---|---|
-| 로컬 리허설 | Docker Desktop에서 같은 Compose 구성으로 구축·검증 | 비용 없이 반복 가능. 팀원 PC(Windows amd64, Mac ARM64) 양쪽에서 동작 확인 |
-| AWS 측정 | EC2 **한 대**에서 같은 Compose 구성 사용 | 구성이 단순하고, 같은 vCPU 기준 비용은 여러 대와 비슷. `cpuset`으로 SUT·driver·모니터링 코어를 나누고 DataNode마다 별도 EBS를 붙여 보완 |
+| AWS 측정 | EC2 **한 대**(m7i.8xlarge)에서 Docker Compose로 구성 | 구성이 단순하고, 같은 vCPU 기준 비용은 여러 대와 비슷. `cpuset`으로 SUT·driver·모니터링 코어를 나누고 DataNode마다 별도 EBS를 붙여 보완 |
 | EKS 미사용 | Kubernetes를 쓰지 않음 | 파드 자동 재시작이 규격의 "실행 중 재시작 금지"(2.3)와 충돌하고 학습 비용이 큼 |
 
 EC2 한 대 구성은 노드 장애와 실제 네트워크 비용을 반영하지 못합니다. 이 점은 보고서의 한계로 명시합니다(10절).
@@ -26,7 +25,7 @@ EC2 한 대 구성은 노드 장애와 실제 네트워크 비용을 반영하�
 | 2.4 | 수동 튜닝은 Run 1 시작 전에만, 전부 공시. 단계 사이의 자동 변경은 허용 | 설정은 `config/`에서만 바꾸고 `DISCLOSURE.md`에 기록. HBase 자동 분할·균형 조정은 자동 변경에 해당 |
 | 3.1 | 별도 장비의 드라이버는 SUT 밖 | driver 컨테이너 분리. AWS에서는 코어도 분리 |
 | 6.4 | 기본값에서 바꾼 모든 사용자 조정 파라미터 공시 | `DISCLOSURE.md` |
-| (키트) | 측정 실행 또는 워밍업이 1800초 미만이면 IoTps를 내지 않음 | 로컬 스모크 실행은 지표 없음이 정상. AWS에서 레코드 수를 실측 기반으로 정함 |
+| (키트) | 측정 실행과 워밍업이 모두 1800초 미만이면 IoTps를 내지 않음 | 작은 SF는 같은 식(SF ÷ 측정 시간)으로 직접 계산해 비공식으로 표시(`AWS_EXPERIMENTS.md`) |
 
 ## 3. 전체 구조
 
@@ -47,24 +46,25 @@ EC2 한 대 구성은 노드 장애와 실제 네트워크 비용을 반영하�
 │  driver ─ TPCx-IoT 키트 (YCSB 기반 인스턴스 JVM N개 × 스레드 10), HBase·Hadoop CLI          │
 │                                                                                        │
 │  [SUT 밖, --profile monitoring]                                                         │
-│  prometheus :9090 ── 15초마다 수집 ──▶ jmx 7071~7075, node-exporter :9100, cadvisor :8080 │
+│  prometheus :9090 ── 10초마다 수집 ──▶ jmx 7071~7075, node-exporter :9100, cadvisor :8080 │
 │  grafana :3000 ── PromQL ──▶ prometheus                                                │
 └────────────────────────────────────────────────────────────────────────────────────────┘
-  노트북(호스트)에는 127.0.0.1의 50070, 16010, 9090, 3000만 노출
+  EC2 호스트의 127.0.0.1에만 50070, 16010, 9090, 3000 노출(SSH 터널로 접속)
 ```
 
 ### 3.2 컨테이너
 
 | 컨테이너 | 이미지 | 프로세스 | SUT | 메모리 상한 | 데이터 |
 |---|---|---|---|---|---|
-| master | `bigdata-hbase:local` | ZooKeeper, NameNode, HMaster | O | 3 GiB | `master-data` 볼륨 (`/data/hdfs/name`, `/data/zk`) |
-| worker × N (기본 3) | `bigdata-hbase:local` | DataNode, RegionServer | O | 각 2 GiB | `workers-data` 볼륨 안의 `/data/workers/<worker 이름>/hdfs` |
-| driver | `bigdata-driver:local` (base 상속) | sshd, 키트 실행 시 인스턴스 JVM | X | 2 GiB | 컨테이너 안 `/opt/tpcx-iot` (키트 작업본, 로그) |
-| prometheus | `prom/prometheus:v3.13.4` | 수집·저장 | X | 512 MiB | `prometheus-data` |
-| grafana | `grafana/grafana:12.4.13` | 대시보드 | X | 256 MiB | `grafana-data` |
-| node-exporter | `prom/node-exporter:v1.12.1` | 호스트 지표 | X | 128 MiB | — |
-| cadvisor | `ghcr.io/google/cadvisor:v0.60.6` | 컨테이너 지표 | X | 256 MiB | — |
+| master | `bigdata-hbase:local` | ZooKeeper, NameNode, HMaster | O | 8 GiB | EBS `/srv/bigdata/master` (`/data/hdfs/name`, `/data/zk`) |
+| worker × N (실험에서 6) | `bigdata-hbase:local` | DataNode, RegionServer | O | 각 12 GiB | worker마다 EBS `/srv/bigdata/worker-root/workers/<worker 이름>` |
+| driver | `bigdata-driver:local` (base 상속) | sshd, 키트 실행 시 인스턴스 JVM | X | 24 GiB | 결과 EBS의 `kit-work` (키트 작업본, 로그) |
+| prometheus | `prom/prometheus:v3.13.4` | 수집·저장 | X | 2 GiB | 결과 EBS |
+| grafana | `grafana/grafana:12.4.13` | 대시보드 | X | 512 MiB | 결과 EBS |
+| node-exporter | `prom/node-exporter:v1.12.1` | 호스트 지표 | X | 256 MiB | — |
+| cadvisor | `ghcr.io/google/cadvisor:v0.60.6` | 컨테이너 지표 | X | 512 MiB | — |
 
+CPU 배분과 EBS 구성은 `AWS_ARCHITECTURE.md`. 값은 `compose.yaml`(공통) 위에 `compose.aws.yaml`이 덮어씁니다.
 master·worker·driver는 파일 핸들 한도 65536을 씁니다. 컨테이너 이름은 Compose가 `bigdata-hbase-<서비스>-<번호>`로 붙입니다.
 
 ### 3.3 역할을 이렇게 묶은 이유
@@ -81,7 +81,7 @@ master·worker·driver는 파일 핸들 한도 65536을 씁니다. 컨테이너 
 | 구성 요소 | 버전 | 선택 이유 |
 |---|---|---|
 | 베이스 이미지 | `eclipse-temurin:8-jdk-jammy` (Ubuntu 22.04 + OpenJDK 8) | HBase 1.2·Hadoop 2.7이 Java 8 기준. amd64·arm64 모두 제공 |
-| 컨테이너 | Docker Engine 27.x 이상 + Compose v2.17 이상 | 로컬과 AWS에서 같은 구성 재사용. `additional_contexts: service:` 사용 |
+| 컨테이너 | Docker Engine 27.x 이상 + Compose v2.17 이상 | `additional_contexts: service:` 사용 |
 | DBMS | HBase 1.2.12 | 규격이 명시한 1.2.1과 같은 마이너 라인의 마지막 패치(2019년 6월 EOL). 키트에 HBase 1.2 바인딩(`hbase12`, 클라이언트 `hbase-shaded-client-1.2.5`)이 있음 |
 | 분산 저장소 | Hadoop HDFS 2.7.7 | HBase 1.2와 흔히 쓰던 조합 |
 | 코디네이션 | ZooKeeper 3.4.14 | HBase 1.2 클라이언트와 같은 3.4 계열. HBase가 관리하지 않도록 분리(`HBASE_MANAGES_ZK=false`) |
@@ -123,9 +123,9 @@ Apache 배포본 3개는 공식 SHA-512를 저장소에 고정해 압축 해제 
 
 ### 5.4 worker
 
-- **수 조절**: `compose.yaml`의 `scale`로 정합니다(기본 3). worker를 추가하면 같은 이미지와 설정으로 컨테이너만 늘어납니다. 복제 수 2 때문에 최소 2개가 필요하고, 3개 이상이면 DataNode 하나가 죽어도 복제본을 다시 채울 여유가 생깁니다.
+- **수 조절**: `scale`로 정합니다(AWS에서는 `.env.aws`·실험 파일의 `AWS_WORKERS`). worker를 추가하면 같은 이미지와 설정으로 컨테이너만 늘어납니다. 복제 수 2 때문에 최소 2개가 필요하고, 3개 이상이면 DataNode 하나가 죽어도 복제본을 다시 채울 여유가 생깁니다.
 - **이름**: `scale`로 만든 컨테이너는 호스트 이름이 고정되지 않습니다. `prepare-worker.sh`가 Docker 내장 DNS(127.0.0.11)의 역방향 조회로 `bigdata-hbase-worker-N` 이름을 얻고, 그 이름이 자기 IP로 다시 해석되는지 확인한 뒤 DataNode·RegionServer를 그 이름으로 등록합니다. 고정 목록인 `regionservers` 파일은 쓰지 않습니다.
-- **데이터 폴더**: 공유 볼륨 `workers-data` 안의 `/data/workers/<worker 이름>`을 쓰고, `flock`으로 같은 폴더를 두 컨테이너가 동시에 쓰지 못하게 잠급니다. 같은 이름으로 재생성되면 기존 데이터를 다시 씁니다.
+- **데이터 폴더**: `/data/workers/<worker 이름>`을 쓰고(AWS에서는 이 경로마다 EBS가 하나씩 마운트됨), `flock`으로 같은 폴더를 두 컨테이너가 동시에 쓰지 못하게 잠급니다. 같은 이름으로 재생성되면 기존 데이터를 다시 씁니다.
 - **자동 분할**: 8절.
 
 ### 5.5 driver
@@ -142,14 +142,13 @@ Apache 배포본 3개는 공식 SHA-512를 저장소에 고정해 압축 해제 
 
 ### 5.6 모니터링
 
-- **수집 방식**: Prometheus가 15초마다 각 대상의 `/metrics`를 읽어 오는 pull 방식입니다. 대상 12개: master의 JVM 3개, worker 3개 × (DataNode, RegionServer), node-exporter, cAdvisor, Prometheus 자신.
+- **수집 방식**: Prometheus가 10초마다 각 대상의 `/metrics`를 읽어 오는 pull 방식입니다. 대상: master의 JVM 3개, worker마다 DataNode·RegionServer, node-exporter, cAdvisor, Prometheus 자신(worker 6개면 18개).
 - **jmx_exporter**: 각 JVM 안에 `-javaagent`로 넣습니다(ZooKeeper 7071, NameNode 7072, HMaster 7073, DataNode 7074, RegionServer 7075). **역할별 변수**(`HADOOP_NAMENODE_OPTS`, `HADOOP_DATANODE_OPTS`, `HBASE_MASTER_OPTS`, `HBASE_REGIONSERVER_OPTS`, ZooKeeper `SERVER_JVMFLAGS`)에만 넣습니다. `HADOOP_OPTS`, `HBASE_OPTS`에 넣으면 `hdfs dfsadmin`, `hbase shell`, RowCounter 같은 CLI도 같은 포트를 열다 실패합니다. env 파일은 여러 번 읽혀도 중복되지 않게 대입식으로 씁니다.
 - **리전별 지표 제외**: HBase는 리전마다 지표를 내므로 리전 수만큼 시계열이 늘어납니다. `sub=Regions`를 제외하고 RegionServer 단위 `regionCount`로 분포를 봅니다.
 - **worker 식별**: Prometheus가 worker 컨테이너 이름(`bigdata-hbase-worker-1`~`6`)을 DNS로 찾고, 그 이름을 `node`·`instance` 라벨로 붙입니다. 없는 이름은 대상에서 빠집니다.
-- **cAdvisor**: Docker가 containerd 이미지 저장소를 쓰면 cAdvisor는 containerd 소켓에서도 컨테이너 정보를 읽습니다. `/run/containerd`와 Docker 소켓(`/docker.sock`)을 따로 마운트합니다(Mac에서 `/var/run` 전체 마운트로는 소켓이 전달되지 않음). 읽기 전용 마운트도 Docker API 제어 권한을 막지 못하므로 신뢰하는 이미지에만 줍니다.
+- **cAdvisor**: Docker가 containerd 이미지 저장소를 쓰면 cAdvisor는 containerd 소켓에서도 컨테이너 정보를 읽습니다. `/run/containerd`와 Docker 소켓(`/docker.sock`)을 따로 마운트합니다. 읽기 전용 마운트도 Docker API 제어 권한을 막지 못하므로 신뢰하는 이미지에만 줍니다.
 - **Grafana**: 데이터 소스와 대시보드 `TPCx-IoT Overview`(클러스터 상태, RegionServer별 부하, HDFS, 컨테이너, JVM, 호스트)를 자동 등록합니다.
-- **켜고 끄기**: `profiles: [monitoring]`. 메모리 상한을 약 1.1 GiB 더 씁니다.
-- **Docker Desktop의 한계**: 호스트·컨테이너 지표는 PC가 아니라 Docker 내부 VM 기준입니다.
+- **켜고 끄기**: `profiles: [monitoring]`. AWS 실행(`scripts/aws.sh`)은 항상 켭니다. 전용 코어 2개에서 돕니다.
 
 ### 5.7 종료 순서
 
@@ -199,7 +198,7 @@ Apache 배포본 3개는 공식 SHA-512를 저장소에 고정해 압축 해제 
 | 7 | 측정·워밍업이 1800초 이상이면 IoTps = 레코드 수 ÷ 측정 시간 | driver |
 
 - 워밍업 뒤 테이블 비우기는 키트에서 주석 처리되어 있어, 측정 실행은 워밍업 데이터 위에 쌓입니다.
-- 인스턴스마다 설정 작업량의 약 4% 많은 행을 insert합니다(관측값, 키트 jar 내부 동작). 그래서 4만 건 설정에서 행 수가 약 83,190입니다.
+- 인스턴스마다 설정 작업량의 약 4% 많은 행을 insert합니다(관측값, 키트 jar 내부 동작). 그래서 SF 9,600만에서 행 수가 약 1억 9,967만(워밍업 + 측정, 각각 약 4% 초과)입니다.
 - 키트의 비교 구문은 행 수가 빈 값이거나 숫자가 아니어도 Success를 출력할 수 있습니다. 판정할 때 숫자가 실제로 찍혔는지 확인해야 합니다.
 
 ## 8. 리전 분할 설계
@@ -208,60 +207,47 @@ Apache 배포본 3개는 공식 SHA-512를 저장소에 고정해 압축 해제 
 
 - 키트는 테이블을 41개 리전으로 만들지만 분할 기준이 `rhel12`~`rhel90` 같은 TPC 참조 시스템의 호스트 이름이라, 우리 키(`driver1:...`)와 맞지 않습니다.
 - 더 근본적으로 키트가 매 Run 시작 시 `truncate 'usertable'`을 실행하는데, HBase 1.2.12 셸의 `truncate`는 분할 경계를 유지하지 않습니다(`admin.rb`: `truncateTable(..., false)`). 사전 분할이 첫 Run 전에 사라집니다.
-- 로컬 스모크 데이터(약 90 MB)는 HBase 기본 정책의 첫 분할 기준(리전 1개일 때 약 256 MiB)보다 작아, 끝까지 리전 1개로 남았습니다(PR4, `number of splits:1`). 모든 쓰기가 RegionServer 하나로 몰립니다.
+- 데이터가 HBase 기본 정책의 첫 분할 기준(리전 1개일 때 약 256 MiB)보다 작으면 리전 1개로 남아, 모든 쓰기가 RegionServer 하나로 몰립니다.
 
 ### 8.2 결정
 
 키트를 수정하지 않고(2.1.3), 크기 기준 자동 분할로 실행 중 리전이 나뉘게 합니다(PR5).
 
 - `hbase.regionserver.region.split.policy = ConstantSizeRegionSplitPolicy`
-- `hbase.hregion.max.filesize` = worker 실행 인자(로컬 16 MiB), 무작위 변동(`jitter`) 0
+- `hbase.hregion.max.filesize` = worker 실행 인자(실험 파일의 `AWS_SPLIT_MIB`, SF 실험 1024 MiB), 무작위 변동(`jitter`) 0
 - `hbase.hregion.memstore.flush.size` = 분할 기준의 절반(최대 64 MiB) 또는 세 번째 인자
 
 분할된 리전은 처음에 같은 RegionServer에 남고, HMaster의 균형 조정(기본 5분 주기)이 다른 worker로 옮깁니다. 자동 분할과 균형 조정은 규격 2.4가 허용하는 자동 변경입니다.
 
-### 8.3 결과와 한계
+### 8.3 결과 (AWS, SF 9,600만)
 
-- 로컬에서 리전이 6~8개로 나뉘었습니다(PR5, PR7). 실행 후 worker들에 1·3·2개로 배치되었습니다(PR5).
-- 10초 정도의 짧은 실행에서는 분산이 실행이 끝난 뒤에 일어났습니다. 측정 중 분산은 보장되지 않으며, 30분 실행에서는 측정 도중 리전 이동이 지연에 영향을 줄 수 있습니다. 모니터링의 RegionServer별 쓰기 요청·리전 수로 확인합니다.
-- **16 MiB는 로컬 확인용 값입니다.** AWS 데이터량에서는 리전이 수천 개로 늘어 MemStore가 잘게 쪼개지고, 작은 HFile과 compaction이 폭증하고, 측정 중 분할이 계속 일어납니다. AWS에서는 `분할 크기 ≈ Run당 데이터량 ÷ (RegionServer 수 × RegionServer당 목표 리전 수 수십 개)`로 다시 정합니다. 분할 크기가 클수록 초반에 RegionServer 하나가 혼자 쓰기를 받는 구간이 길어지는 트레이드오프가 있습니다.
-
+- 각 Run은 `truncate` 직후 리전 몇 개로 시작하고, 약 25분 뒤 worker마다 9~13개로 고르게 퍼졌습니다(balancer 5분 주기). 끝날 때 worker마다 39~46개였습니다(결과 폴더 `status/`).
+- 분할 크기가 클수록 초반에 RegionServer 하나가 혼자 쓰기를 받는 구간이 길어지는 트레이드오프가 있습니다. 측정 시간이 짧은 작은 SF일수록 이 구간의 비중이 큽니다.
 
 ## 9. 완료 기준과 검증 결과
 
 ### 9.1 완료 기준
 
-| # | 기준 | 결과 |
+| # | 기준 | 결과 (AWS, worker 6) |
 |---|---|---|
-| 1 | 모든 컨테이너가 재시작 없이 떠 있음 | 충족. 재시작 정책 없음, `docker compose ps`로 확인 |
-| 2 | HDFS DataNode 정상 | 충족. worker 수만큼 등록(`hdfs dfsadmin -report`, Grafana Live DataNode) |
-| 3 | HBase RegionServer 정상 | 충족. `status`: 3 servers, 0 dead |
-| 4 | 복제본이 서로 다른 DataNode에 나뉨 | 충족. `fsck` HEALTHY, 평균 복제 2.0, 복제 부족·손상 0 |
-| 5 | 작은 스케일 팩터로 키트가 Data Check까지 끝나고 결과 생성 | 충족. Run 1·2 복제 수·행 수 검사 Success(숫자 확인) |
-| 6 | Grafana에 호스트·컨테이너·HBase 지표 표시 | 충족. RegionServer별 리전 수·쓰기 요청, 컨테이너 9개 지표 |
+| 1 | 모든 컨테이너가 재시작 없이 떠 있음 | 충족. 재시작 정책 없음 |
+| 2 | HDFS DataNode 정상 | 충족. Live DataNode 6 |
+| 3 | HBase RegionServer 정상 | 충족. 6 servers, 0 dead |
+| 4 | 복제본이 서로 다른 DataNode에 나뉨 | 충족. `fsck` HEALTHY, 평균 복제 2.0 |
+| 5 | 키트가 Data Check까지 끝나고 결과 생성 | 충족. SF 1,200만~9,600만 모두 Run 1·2 복제 수·행 수 검사 Success |
+| 6 | Grafana에 호스트·컨테이너·HBase 지표 표시 | 충족 |
+| 7 | 정상 종료 | 충족. master·worker 모두 `Exited (0)` |
 
-### 9.2 검증 이력
+### 9.2 실험 결과
 
-| 날짜 | 환경 | 내용 | 결과 |
-|---|---|---|---|
-| 11-01 | Mac ARM64 | PR1: master 1 + worker 2, HBase 저장·조회, HDFS 복제 | 통과 |
-| 11-02 | Windows amd64 | PR4: 키트 스모크(4만 건, 인스턴스 4) | 83,192 / 83,191행, 리전 1개 |
-| 11-03 | Mac ARM64 | PR5: worker 3, 분할 16 MiB | 83,194 / 83,189행, 리전 7 / 6개, 실행 후 1·3·2 배치 |
-| 11-03 | Windows amd64 | PR6: 볼륨 초기화 후 smoke-test | HEALTHY, 복제 2.0, DataNode 3 |
-| 11-04 | Windows amd64 | PR7: 모니터링 켠 상태 키트 스모크 | 83,195 / 83,193행, 리전 8개, 에이전트 포트 충돌 없음 |
-| 11-03~04 | Mac ARM64 | PR8: 체크섬, Hadoop 2.7.7 정렬, 모니터링 병합 검증 | 83,189행, `ROWS=` 한 개, Prometheus 대상 12개 UP |
-
-모두 짧은 기능 검증이며 IoTps 성능 측정이 아닙니다. 로컬 처리량(인스턴스당 약 680~1,130 ops/s)은 worker 수, 분할 정책, 모니터링 여부가 실행마다 달라 비교에 쓰지 않습니다.
+SF 확장 결과는 `README.md`의 표와 `results/aws/`, 설계·해석은 `AWS_EXPERIMENTS.md`.
 
 ## 10. 한계와 가정
 
-- **단일 장비**: 로컬은 PC 한 대, AWS는 EC2 한 대입니다. 노드 장애와 실제 네트워크 비용이 반영되지 않습니다.
-- **로컬 내구성**: 로컬에서는 worker 볼륨이 같은 디스크에 있어, 2중 복제가 서로 다른 매체를 뜻하지 않습니다. WAL의 `hflush`는 두 DataNode 메모리까지만 보장하므로 같은 PC의 정전에는 두 벌이 함께 사라질 수 있습니다. AWS에서는 worker별 EBS로 보완합니다.
-- **Docker Desktop**: 호스트·컨테이너 지표가 내부 VM 기준이고, 디스크 지표 일부가 나오지 않을 수 있습니다.
+- **단일 장비**: EC2 한 대 안에서 자원을 나눈 구성입니다. 노드 장애와 실제 네트워크 비용이 반영되지 않고, 메모리 대역폭과 인스턴스 전체 EBS 대역폭은 worker 수와 관계없이 공유합니다.
 - **키트와 규격의 차이**: 센서 160종(규격 200종). 매 Run의 `truncate`로 사전 분할이 사라져 자동 분할에 의존합니다.
 - **RowCounter**: YARN 없이 driver에서 MapReduce 로컬 모드로 실행합니다.
-- **분할 값**: 16 MiB는 로컬 확인용입니다.
-- **모니터링 영향**: jmx_exporter는 SUT JVM 안에서 돕니다. 영향은 아직 측정하지 않았으며 AWS에서 켠 실행과 끈 실행을 비교할 계획입니다.
+- **모니터링 영향**: jmx_exporter는 SUT JVM 안에서 돕니다. 영향은 측정하지 않았습니다(모든 실험에서 켜 둠).
 - **셸 스크립트 수정 범위**: 키트 셸 스크립트는 수정하지 않았습니다. 분할 기준 수정 등 셸 스크립트를 바꾸는 선택지는 2.1.3의 경미한 수정 범위인지 판단이 필요해 택하지 않았습니다.
 - **WAL 내구성 옵션**: HBase 1.x의 `FSYNC_WAL`은 `SYNC_WAL`과 같게 동작하는 것으로 알고 있어(1.2 javadoc 기준, 재확인 필요) 바꾸지 않았습니다.
 

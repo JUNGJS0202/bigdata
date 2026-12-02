@@ -1,0 +1,115 @@
+ Image bigdata-hbase:local Building 
+ Image bigdata-hbase:local Building 
+ Image bigdata-driver:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.54kB done
+#1 DONE 0.0s
+
+#2 [worker internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.33kB done
+#2 DONE 0.0s
+
+#3 [worker internal] load metadata for docker.io/library/eclipse-temurin:8-jdk-jammy
+#3 DONE 1.0s
+
+#4 [driver internal] load build definition from Dockerfile
+#4 transferring dockerfile: 1.66kB done
+#4 DONE 0.0s
+
+#5 [driver internal] load build context
+#5 transferring context: 4.66kB done
+#5 DONE 0.0s
+
+#6 [driver 2/5] COPY images/driver/ssh_config /etc/ssh/ssh_config.d/tpcx-iot.conf
+#6 CACHED
+
+#7 [driver 3/5] COPY scripts/start-driver.sh /usr/local/bin/start-driver
+#7 CACHED
+
+#8 [driver 1/5] RUN apt-get update  && apt-get install -y --no-install-recommends       python2       openssh-server openssh-client clustershell       bc       dmidecode pciutils ethtool net-tools iproute2  && rm -rf /var/lib/apt/lists/*  && ln -sf /usr/bin/python2 /usr/bin/python  && mkdir -p /run/sshd  && printf 'PasswordAuthentication no\nPermitRootLogin prohibit-password\n' > /etc/ssh/sshd_config.d/tpcx-iot.conf
+#8 CACHED
+
+#9 [driver 4/5] WORKDIR /opt/tpcx-iot
+#9 CACHED
+
+#10 [driver internal] load .dockerignore
+#10 transferring context: 66B done
+#10 DONE 0.0s
+
+#11 [driver internal] load build context
+#11 transferring context: 11.07kB done
+#11 DONE 0.0s
+
+#12 [driver stage-0  1/10] FROM docker.io/library/eclipse-temurin:8-jdk-jammy@sha256:d47056146401dbffde28978d4ccb2d54dbcf52935881a6693f137bb92bfca63e
+#12 resolve docker.io/library/eclipse-temurin:8-jdk-jammy@sha256:d47056146401dbffde28978d4ccb2d54dbcf52935881a6693f137bb92bfca63e 0.0s done
+#12 DONE 0.1s
+
+#13 [driver stage-0  7/10] RUN apt-get update && apt-get install -y --no-install-recommends dnsutils util-linux && rm -rf /var/lib/apt/lists/*
+#13 CACHED
+
+#14 [driver stage-0  9/10] COPY scripts/prepare-worker.sh /usr/local/lib/prepare-worker.sh
+#14 CACHED
+
+#15 [driver stage-0  8/10] RUN --mount=type=bind,source=downloads,target=/ctx-downloads     set -eux; mkdir -p /opt/jmx;     jar="jmx_prometheus_javaagent-1.7.0.jar";     if [ -f "/ctx-downloads/$jar" ]; then cp "/ctx-downloads/$jar" /opt/jmx/jmx_prometheus_javaagent.jar;     else curl -fL --retry 10 --retry-all-errors --retry-delay 5 --connect-timeout 20            -o /opt/jmx/jmx_prometheus_javaagent.jar            "https://github.com/prometheus/jmx_exporter/releases/download/1.7.0/$jar"; fi;     echo "0ad843261c567d1924a017d542e14c40f2afff523d940c25ee000742fde4b3a9  /opt/jmx/jmx_prometheus_javaagent.jar" | sha256sum -c -
+#15 CACHED
+
+#16 [driver stage-0  6/10] RUN bash /usr/local/lib/align-hadoop.sh
+#16 CACHED
+
+#17 [driver stage-0  2/10] RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates procps netcat-openbsd && rm -rf /var/lib/apt/lists/*
+#17 CACHED
+
+#18 [driver stage-0  5/10] RUN --mount=type=cache,id=bigdata-apache-dist,target=/var/cache/bigdata-apache,sharing=locked     --mount=type=bind,source=downloads,target=/ctx-downloads     APACHE_MIRROR="" bash /usr/local/lib/install-apache.sh
+#18 CACHED
+
+#19 [driver stage-0  3/10] COPY images/base/apache.sha512 /usr/local/share/apache.sha512
+#19 CACHED
+
+#20 [driver stage-0  4/10] COPY images/base/install-apache.sh images/base/align-hadoop.sh /usr/local/lib/
+#20 CACHED
+
+#21 [driver stage-0 10/10] COPY scripts/start-node.sh /usr/local/bin/start-node
+#21 CACHED
+
+#22 [master] exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:a802c29a0d0ec2019d0e017a038fac56319eea19faffe39f31e9d02c7c6c44da done
+#22 exporting config sha256:02c1831dd97a96f6709244bf469cd076da5cc5400ecf9c629da508f7961862b2 0.0s done
+#22 exporting attestation manifest sha256:66e26485b82b397cc1b4fc4a433c6f43940c7f2a8c51f1730876a947df746abf
+#22 exporting attestation manifest sha256:66e26485b82b397cc1b4fc4a433c6f43940c7f2a8c51f1730876a947df746abf 0.1s done
+#22 exporting manifest list sha256:dcfa8f8849ba60b821ea5a43a80fe2337e47e90f4c8fc32d8b9dfc20bc6e0bb1 0.0s done
+#22 naming to docker.io/library/bigdata-hbase:local done
+#22 unpacking to docker.io/library/bigdata-hbase:local 0.0s done
+#22 DONE 0.2s
+
+#23 [driver] exporting to image
+#23 exporting layers done
+#23 exporting manifest sha256:d1e300d6f8964736c6e3ccef201cc274599291cc1c368eb007e489a9454a7999 done
+#23 exporting config sha256:7546c4111ab77a70c5bc1edc17ef02eeb7b5bc66db7c4af9e819b3c4db7a816f done
+#23 exporting attestation manifest sha256:413ceb746ff1c933d2fd9fda9e87e33596d474a12fb558015014022da450410a 0.1s done
+#23 exporting manifest list sha256:44e5c3dc8e6089f2b0c5bea58ec52c77a89100044e5d35c3b99ad5e2871d7502 0.0s done
+#23 naming to docker.io/library/bigdata-driver:local 0.0s done
+#23 unpacking to docker.io/library/bigdata-driver:local 0.0s done
+#23 DONE 0.2s
+
+#24 [worker] exporting to image
+#24 exporting layers done
+#24 exporting manifest sha256:94e349b6ac5360363a2423c16f452f6b1f3ceb1cd09270cfa3484715a7690de4 done
+#24 exporting config sha256:3c54362bca60d5b1322eb2e5e181ee1c6bdfc2b8b7a75b1f8630a0dbb6a7fd16 done
+#24 exporting attestation manifest sha256:5f3a7ff4de5d887d5ee1b9bddb8798d9041e61e5f5c11496611f5d088dad2533 0.1s done
+#24 exporting manifest list sha256:866a6b1278d3b37c7a34e3b870bf77a64b2224a2ac6824fcbd0862ef89a25aa4 0.0s done
+#24 naming to docker.io/library/bigdata-hbase:local done
+#24 unpacking to docker.io/library/bigdata-hbase:local 0.0s done
+#24 DONE 0.2s
+
+#25 [worker] resolving provenance for metadata file
+#25 DONE 0.1s
+
+#26 [driver] resolving provenance for metadata file
+#26 DONE 0.0s
+
+#27 [master] resolving provenance for metadata file
+#27 DONE 0.0s
+ Image bigdata-driver:local Built 
+ Image bigdata-hbase:local Built 
+ Image bigdata-hbase:local Built 

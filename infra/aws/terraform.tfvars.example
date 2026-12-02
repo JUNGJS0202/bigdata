@@ -1,0 +1,7 @@
+# cp terraform.tfvars.example terraform.tfvars 후 수정. terraform.tfvars는 커밋하지 않는다.
+owner = "jungjs"
+
+# 아래는 필요할 때만
+# ssh_public_key_path = "~/.ssh/id_ed25519.pub"
+# allowed_ssh_cidrs   = ["203.0.113.10/32"]   # 비우면 지금 PC의 공인 IP만 허용
+# worker_volume_gib   = 400                   # SF 1억9,200만 실험 전

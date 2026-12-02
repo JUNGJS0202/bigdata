@@ -1,0 +1,2 @@
+Picked up JAVA_TOOL_OPTIONS: -Xms256m -Xmx1g
+203596470496  /hbase/data/default/usertable

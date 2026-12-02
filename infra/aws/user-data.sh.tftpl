@@ -1,0 +1,94 @@
+#!/bin/bash
+# 첫 부팅 때 한 번 실행(cloud-init). docs/AWS_ARCHITECTURE.md 4.2절(수동 절차) 4·5·7단계를 자동으로 한다.
+# 결과: /var/lib/bigdata/setup.done (성공) 또는 setup.failed, 로그: /var/log/bigdata-setup.log
+set -euo pipefail
+exec > >(tee -a /var/log/bigdata-setup.log) 2>&1
+mkdir -p /var/lib/bigdata
+trap 'echo "setup failed at line $LINENO" | tee /var/lib/bigdata/setup.failed' ERR
+echo "[$(date -u +%FT%TZ)] bigdata host setup start"
+
+# ── 1. 패키지와 Docker Engine·Compose (Docker 공식 apt 저장소) ─────────
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -q
+apt-get install -y -q ca-certificates curl git tmux unzip python3 util-linux e2fsprogs openssl
+install -m 0755 -d /etc/apt/keyrings
+curl -fsSL --retry 5 https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+chmod a+r /etc/apt/keyrings/docker.asc
+. /etc/os-release
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $VERSION_CODENAME stable" \
+  > /etc/apt/sources.list.d/docker.list
+apt-get update -q
+apt-get install -y -q docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+usermod -aG docker ubuntu
+systemctl enable --now docker
+
+# ── 2. 데이터 EBS: 볼륨 ID로 장치를 찾아 (빈 볼륨일 때만) 포맷하고 레이블로 마운트 ──
+# Nitro 인스턴스는 /dev/nvme*n1 번호가 연결 순서와 다를 수 있어 볼륨 ID 링크를 쓴다.
+declare -A VOL_ID MOUNT
+%{ for label, v in volumes ~}
+VOL_ID[${label}]=${v.id}
+MOUNT[${label}]=${v.mount}
+%{ endfor ~}
+
+for label in "$${!VOL_ID[@]}"; do
+  dev=/dev/disk/by-id/nvme-Amazon_Elastic_Block_Store_$${VOL_ID[$label]}
+  for ((i = 0; i < 120; i++)); do [[ -e $dev ]] && break; sleep 5; done   # 볼륨 연결은 부팅 뒤에 끝날 수 있다
+  [[ -e $dev ]] || { echo "volume for $label not attached: $dev" >&2; false; }
+  dev=$(readlink -f "$dev")
+  fstype=$(blkid -o value -s TYPE "$dev" || true)
+  if [[ -z $fstype ]]; then
+    echo "format $dev as $label"
+    mkfs.ext4 -q -L "$label" "$dev"
+  elif [[ $fstype == ext4 && $(blkid -o value -s LABEL "$dev" || true) != "$label" ]]; then
+    e2label "$dev" "$label"            # 기존 ext4 볼륨이면 데이터는 두고 레이블만 맞춘다
+  elif [[ $fstype != ext4 ]]; then
+    echo "$dev ($label) has $fstype; refusing to touch it" >&2; false
+  fi
+  mkdir -p "$${MOUNT[$label]}"
+  grep -q "^LABEL=$label " /etc/fstab || echo "LABEL=$label $${MOUNT[$label]} ext4 defaults,noatime,nofail 0 2" >> /etc/fstab
+done
+systemctl daemon-reload
+mount -a
+for label in "$${!MOUNT[@]}"; do mountpoint -q "$${MOUNT[$label]}" || { echo "not mounted: $${MOUNT[$label]}" >&2; false; }; done
+
+# 결과·모니터링 폴더 (마운트 뒤에 만든다)
+mkdir -p /srv/bigdata/observability/{kit-work,prometheus,grafana,runs}
+chown 65534:65534 /srv/bigdata/observability/prometheus   # Prometheus 컨테이너 사용자(nobody)
+chown 472:472 /srv/bigdata/observability/grafana          # Grafana 컨테이너 사용자
+chown ubuntu:ubuntu /srv/bigdata/observability/runs
+
+# ── 3. .env.aws 초안: SMT 형제를 묶어 물리 코어 단위로 SUT·driver·모니터링 CPU 집합 계산 ──
+mkdir -p /etc/bigdata
+python3 - "${sut_cores}" "${driver_cores}" "${monitor_cores}" > /etc/bigdata/cpusets.env <<'PY'
+import subprocess, sys
+want = [int(x) for x in sys.argv[1:4]]
+cores = {}
+for line in subprocess.check_output(['lscpu', '-p=CPU,CORE,SOCKET'], text=True).splitlines():
+    if line.startswith('#'):
+        continue
+    cpu, core, sock = (int(x) for x in line.split(','))
+    cores.setdefault((sock, core), []).append(cpu)
+order = sorted(cores)
+if sum(want) > len(order):
+    sys.exit(f'need {sum(want)} cores, host has {len(order)}')
+groups, i = [], 0
+for n in want:
+    groups.append(sorted(c for key in order[i:i + n] for c in cores[key]))
+    i += n
+for name, cpus in zip(('AWS_SUT_CPUSET', 'AWS_DRIVER_CPUSET', 'AWS_MONITOR_CPUSET'), groups):
+    print(f"{name}='{','.join(map(str, cpus))}'")
+PY
+{
+  echo "# 생성: infra/aws user-data ($(date -u +%FT%TZ)). deploy.sh가 저장소에 .env.aws가 없을 때 복사한다."
+  echo "# CPU 집합은 lscpu의 SMT 형제를 묶어 물리 코어 ${sut_cores}/${driver_cores}/${monitor_cores}개로 나눈 값."
+  cat /etc/bigdata/cpusets.env
+  echo 'AWS_WORKER_CPUS=3'
+  echo 'AWS_WORKER_MEMORY=12g'
+  echo 'AWS_MASTER_CPUS=2'
+  echo 'AWS_WORKERS=6'
+  echo "GRAFANA_ADMIN_PASSWORD='$(openssl rand -hex 16)'"
+} > /etc/bigdata/env.aws
+chmod 600 /etc/bigdata/env.aws
+
+touch /var/lib/bigdata/setup.done
+echo "[$(date -u +%FT%TZ)] bigdata host setup done"

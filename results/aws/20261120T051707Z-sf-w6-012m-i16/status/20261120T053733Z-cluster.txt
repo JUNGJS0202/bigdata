@@ -1,0 +1,159 @@
+Picked up JAVA_TOOL_OPTIONS: -Xms256m -Xmx1g
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/hbase-1.2.12/lib/slf4j-log4j12-1.7.5.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop-2.7.7/share/hadoop/common/lib/slf4j-log4j12-1.7.10.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Log4jLoggerFactory]
+hconnection-0x4f0cab0a
+org.apache.hadoop.hbase.client.HBaseAdmin@2ef0dd86
+Master: master,16000,1795151844045
+Number of backup masters: 0
+Number of live region servers: 6
+  bigdata-hbase-worker-1,16020,1795151840156
+  bigdata-hbase-worker-6,16020,1795151841011
+  bigdata-hbase-worker-2,16020,1795151840223
+  bigdata-hbase-worker-3,16020,1795151840436
+  bigdata-hbase-worker-5,16020,1795151840716
+  bigdata-hbase-worker-4,16020,1795151840592
+Number of dead region servers: 0
+Average load: 0.6666666666666666
+Number of requests: 19587
+Number of regions: 4
+Number of regions in transition: 0
+CLUSTER live_servers=6 dead_servers=0
+nil
+SERVER name=bigdata-hbase-worker-1 regions=1
+REGION server=bigdata-hbase-worker-1 name=usertable,driver1:side_8_level_vibrating:1795155144,1795153006931.d0b32b705b13f5a65a3cd0d1c5c72318. reads=0 writes=981721 store_mb=981
+SERVER name=bigdata-hbase-worker-6 regions=1
+REGION server=bigdata-hbase-worker-6 name=hbase:meta,,1 reads=5002 writes=267 store_mb=0
+SERVER name=bigdata-hbase-worker-2 regions=1
+REGION server=bigdata-hbase-worker-2 name=usertable,,1795153006931.e2cac5606d7b9a267387ba265821385a. reads=0 writes=8643 store_mb=995
+SERVER name=bigdata-hbase-worker-3 regions=1
+REGION server=bigdata-hbase-worker-3 name=hbase:namespace,,1795151852347.18cc5c30a0db08d8e234e9c5fb071fb3. reads=6 writes=2 store_mb=0
+SERVER name=bigdata-hbase-worker-5 regions=0
+SERVER name=bigdata-hbase-worker-4 regions=0
+nil
+nil
+nil
+Picked up JAVA_TOOL_OPTIONS: -Xms256m -Xmx1g
+Configured Capacity: 1261449363456 (1.15 TB)
+Present Capacity: 1195053055633 (1.09 TB)
+DFS Remaining: 1021104667017 (950.98 GB)
+DFS Used: 173948388616 (162.00 GB)
+DFS Used%: 14.56%
+Under replicated blocks: 0
+Blocks with corrupt replicas: 0
+Missing blocks: 0
+Missing blocks (with replication factor 1): 0
+
+-------------------------------------------------
+Live datanodes (6):
+
+Name: 172.18.0.10:50010 (bigdata-hbase-worker-4.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-4
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 33490669250 (31.19 GB)
+Non DFS Used: 33086 (32.31 KB)
+DFS Remaining: 165776648390 (154.39 GB)
+DFS Used%: 15.93%
+DFS Remaining%: 78.85%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 6
+Last contact: Fri Nov 20 05:37:35 UTC 2026
+
+
+Name: 172.18.0.8:50010 (bigdata-hbase-worker-2.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-2
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 30527823465 (28.43 GB)
+Non DFS Used: 11411863 (10.88 MB)
+DFS Remaining: 168632344773 (157.05 GB)
+DFS Used%: 14.52%
+DFS Remaining%: 80.21%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 10
+Last contact: Fri Nov 20 05:37:35 UTC 2026
+
+
+Name: 172.18.0.11:50010 (bigdata-hbase-worker-5.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-5
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 27995896425 (26.07 GB)
+Non DFS Used: 0 (0 B)
+DFS Remaining: 171126854814 (159.37 GB)
+DFS Used%: 13.32%
+DFS Remaining%: 81.40%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 9
+Last contact: Fri Nov 20 05:37:36 UTC 2026
+
+
+Name: 172.18.0.12:50010 (bigdata-hbase-worker-6.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-6
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 21277417784 (19.82 GB)
+Non DFS Used: 0 (0 B)
+DFS Remaining: 178015104260 (165.79 GB)
+DFS Used%: 10.12%
+DFS Remaining%: 84.67%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 6
+Last contact: Fri Nov 20 05:37:36 UTC 2026
+
+
+Name: 172.18.0.7:50010 (bigdata-hbase-worker-1.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-1
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 35495253194 (33.06 GB)
+Non DFS Used: 132033334 (125.92 MB)
+DFS Remaining: 163457012292 (152.23 GB)
+DFS Used%: 16.88%
+DFS Remaining%: 77.75%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 18
+Last contact: Fri Nov 20 05:37:35 UTC 2026
+
+
+Name: 172.18.0.9:50010 (bigdata-hbase-worker-3.bigdata-hbase_default)
+Hostname: bigdata-hbase-worker-3
+Decommission Status : Normal
+Configured Capacity: 210241560576 (195.80 GB)
+DFS Used: 25161328498 (23.43 GB)
+Non DFS Used: 46422158 (44.27 MB)
+DFS Remaining: 174096702488 (162.14 GB)
+DFS Used%: 11.97%
+DFS Remaining%: 82.81%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 8
+Last contact: Fri Nov 20 05:37:35 UTC 2026
+
+

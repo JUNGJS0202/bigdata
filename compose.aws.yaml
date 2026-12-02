@@ -1,0 +1,50 @@
+# m7i.8xlarge, worker 2~6 (확장성 실험). scripts/aws.sh로만 실행한다(마운트·CPU·메모리 사전 점검).
+# worker 복제본은 cpuset을 함께 쓰므로, worker당 CPU는 cpus(CFS 쿼터)로 고정한다.
+# worker당 자원(AWS_WORKER_CPUS, AWS_WORKER_MEMORY)은 .env.aws에서 정하고 실험 간에 바꾸지 않는다.
+services:
+  master:
+    mem_limit: 8g
+    cpuset: "${AWS_SUT_CPUSET:?Set AWS_SUT_CPUSET in .env.aws}"
+    cpus: ${AWS_MASTER_CPUS:-2}
+    environment:
+      JVMFLAGS: -Xms256m -Xmx512m
+    volumes:
+      - /srv/bigdata/master:/data
+  worker:
+    scale: ${AWS_WORKERS:-6}
+    mem_limit: ${AWS_WORKER_MEMORY:-12g}
+    cpuset: "${AWS_SUT_CPUSET:?Set AWS_SUT_CPUSET in .env.aws}"
+    cpus: ${AWS_WORKER_CPUS:-3}
+    # 리전 분할 기준·flush 크기(MiB). 실험 파일(experiments/*.env)에서 정한다.
+    command: ["worker", "${AWS_SPLIT_MIB:-2048}", "${AWS_FLUSH_MIB:-128}"]
+    volumes:
+      - /srv/bigdata/worker-root:/data
+  driver:
+    mem_limit: 24g
+    cpuset: "${AWS_DRIVER_CPUSET:?Set AWS_DRIVER_CPUSET in .env.aws}"
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms256m -Xmx1g
+    volumes:
+      # Entire working copy persists, including top-level result files and logs/.
+      - /srv/bigdata/observability/kit-work:/opt/tpcx-iot
+  prometheus:
+    mem_limit: 2g
+    cpuset: "${AWS_MONITOR_CPUSET:?Set AWS_MONITOR_CPUSET in .env.aws}"
+    volumes:
+      - /srv/bigdata/observability/prometheus:/prometheus
+  grafana:
+    mem_limit: 512m
+    cpuset: "${AWS_MONITOR_CPUSET:?Set AWS_MONITOR_CPUSET in .env.aws}"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD:?Set a new password in .env.aws}"
+    volumes:
+      - /srv/bigdata/observability/grafana:/var/lib/grafana
+  node-exporter:
+    mem_limit: 256m
+    cpuset: "${AWS_MONITOR_CPUSET:?Set AWS_MONITOR_CPUSET in .env.aws}"
+    command: [--path.procfs=/host/proc, --path.sysfs=/host/sys, --path.rootfs=/rootfs]
+    volumes:
+      - /:/rootfs:ro,rslave
+  cadvisor:
+    mem_limit: 512m
+    cpuset: "${AWS_MONITOR_CPUSET:?Set AWS_MONITOR_CPUSET in .env.aws}"

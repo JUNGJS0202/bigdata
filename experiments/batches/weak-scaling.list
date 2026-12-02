@@ -1,0 +1,6 @@
+# (선택) worker 확장 실험. weak-*.env 의 RECORDS_PER_WORKER 를 pilot-w2 결과로 채운 뒤 실행.
+# 예상: 구성당 약 3시간 + 검증 시간, 세 구성 합계 약 9시간. 한 번에 돌리기 길면 줄 단위로 나눠 실행.
+experiments/pilot-w2.env
+experiments/weak-w2.env
+experiments/weak-w4.env
+experiments/weak-w6.env

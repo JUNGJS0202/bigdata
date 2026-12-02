@@ -3,16 +3,16 @@
 #
 # 원본과 다른 값                     원본          이유
 #   NUM_CLIENTS                      3        →  1    드라이버 컨테이너 1대
-#   NUM_INSTANCES_PER_CLIENT         40       →  4    로컬 스모크용. 인스턴스마다 JVM 1개라 40개는 메모리 부족
-#   DATABASE_RECORDS_COUNT           180억    →  4만  로컬 스모크용
-#   WARMUP_RECORDS_COUNT             180억    →  4만  로컬 스모크용
+#   NUM_INSTANCES_PER_CLIENT         40       →  8    AWS 예비 측정용. 처리량을 보고 증설
+#   DATABASE_RECORDS_COUNT           180억    →  1000만  AWS 예비 측정용 (1800초 보장 아님)
+#   WARMUP_RECORDS_COUNT             180억    →  1000만  AWS 예비 측정용 (1800초 보장 아님)
 #   DATABASE_CLIENT                  timechodb → hbase12  YCSB 바인딩 이름(bin/bindings.properties)
 #   USER                             timechodb → root
 NUM_CLIENTS=1
 NUM_THREADS_PER_INSTANCE=10 # do not change per benchmark requirements (10)
-NUM_INSTANCES_PER_CLIENT=4
-DATABASE_RECORDS_COUNT=40000
-WARMUP_RECORDS_COUNT=40000
+NUM_INSTANCES_PER_CLIENT=8
+DATABASE_RECORDS_COUNT=10000000
+WARMUP_RECORDS_COUNT=10000000
 DATABASE_CLIENT=hbase12
 USER=root
 SLEEP_BETWEEN_RUNS=60

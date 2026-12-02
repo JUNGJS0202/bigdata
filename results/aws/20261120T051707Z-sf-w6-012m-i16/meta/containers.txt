@@ -1,0 +1,13 @@
+NAME                            IMAGE                             COMMAND                  SERVICE         CREATED          STATUS                    PORTS
+bigdata-hbase-cadvisor-1        ghcr.io/google/cadvisor:v0.60.6   "/usr/bin/entrypoint…"   cadvisor        46 seconds ago   Up 45 seconds (healthy)   8080/tcp
+bigdata-hbase-driver-1          bigdata-driver:local              "bash /usr/local/bin…"   driver          46 seconds ago   Up 24 seconds             
+bigdata-hbase-grafana-1         grafana/grafana:12.4.13           "/run.sh"                grafana         46 seconds ago   Up 44 seconds             127.0.0.1:3000->3000/tcp
+bigdata-hbase-master-1          bigdata-hbase:local               "bash /usr/local/bin…"   master          46 seconds ago   Up 45 seconds (healthy)   127.0.0.1:16010->16010/tcp, 127.0.0.1:50070->50070/tcp
+bigdata-hbase-node-exporter-1   prom/node-exporter:v1.12.1        "/bin/node_exporter …"   node-exporter   46 seconds ago   Up 45 seconds             9100/tcp
+bigdata-hbase-prometheus-1      prom/prometheus:v3.13.4           "/bin/prometheus --c…"   prometheus      46 seconds ago   Up 45 seconds             127.0.0.1:9090->9090/tcp
+bigdata-hbase-worker-1          bigdata-hbase:local               "bash /usr/local/bin…"   worker          46 seconds ago   Up 44 seconds (healthy)   
+bigdata-hbase-worker-2          bigdata-hbase:local               "bash /usr/local/bin…"   worker          46 seconds ago   Up 44 seconds (healthy)   
+bigdata-hbase-worker-3          bigdata-hbase:local               "bash /usr/local/bin…"   worker          46 seconds ago   Up 44 seconds (healthy)   
+bigdata-hbase-worker-4          bigdata-hbase:local               "bash /usr/local/bin…"   worker          46 seconds ago   Up 44 seconds (healthy)   
+bigdata-hbase-worker-5          bigdata-hbase:local               "bash /usr/local/bin…"   worker          46 seconds ago   Up 44 seconds (healthy)   
+bigdata-hbase-worker-6          bigdata-hbase:local               "bash /usr/local/bin…"   worker          46 seconds ago   Up 44 seconds (healthy)   

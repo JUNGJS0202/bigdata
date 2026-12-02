@@ -1,0 +1,287 @@
+name: bigdata-hbase
+services:
+  cadvisor:
+    profiles:
+      - monitoring
+    cpuset: 15,31
+    command:
+      - --docker_only=true
+      - --docker=unix:///docker.sock
+      - --housekeeping_interval=10s
+      - --store_container_labels=false
+    image: ghcr.io/google/cadvisor:v0.60.6
+    mem_limit: "536870912"
+    networks:
+      default: null
+    privileged: true
+    volumes:
+      - type: bind
+        source: /run/containerd
+        target: /run/containerd
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /var/run/docker.sock
+        target: /docker.sock
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /sys
+        target: /sys
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /var/lib/docker/
+        target: /var/lib/docker
+        read_only: true
+        bind: {}
+  driver:
+    cpuset: 11,12,13,14,27,28,29,30
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms256m -Xmx1g
+    hostname: driver
+    image: bigdata-driver:local
+    init: true
+    mem_limit: "25769803776"
+    networks:
+      default: null
+    stop_grace_period: 10s
+    ulimits:
+      nofile: 65536
+    volumes:
+      - type: bind
+        source: /home/ubuntu/bigdata/config
+        target: /config
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /home/ubuntu/bigdata/kit/TPCx-IoT_Tools_v2.1.2
+        target: /kit-src
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /srv/bigdata/observability/kit-work
+        target: /opt/tpcx-iot
+        bind: {}
+    build:
+      context: /home/ubuntu/bigdata
+      dockerfile: images/driver/Dockerfile
+      additional_contexts:
+        base: service:master
+    depends_on:
+      master:
+        condition: service_healthy
+        required: true
+      worker:
+        condition: service_healthy
+        required: true
+  grafana:
+    profiles:
+      - monitoring
+    cpuset: 15,31
+    environment:
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/tpcx-iot-overview.json
+      GF_SECURITY_ADMIN_PASSWORD: "***"
+      GF_SECURITY_ADMIN_USER: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    image: grafana/grafana:12.4.13
+    mem_limit: "536870912"
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: /home/ubuntu/bigdata/config/grafana/provisioning
+        target: /etc/grafana/provisioning
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /home/ubuntu/bigdata/config/grafana/dashboards
+        target: /etc/grafana/dashboards
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /srv/bigdata/observability/grafana
+        target: /var/lib/grafana
+        bind: {}
+    depends_on:
+      prometheus:
+        condition: service_started
+        required: true
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 3000
+        published: "3000"
+        protocol: tcp
+  master:
+    cpus: 2
+    cpuset: 0,1,2,3,4,5,6,7,8,9,10,16,17,18,19,20,21,22,23,24,25,26
+    command:
+      - master
+    environment:
+      JVMFLAGS: -Xms256m -Xmx512m
+      SERVER_JVMFLAGS: -javaagent:/opt/jmx/jmx_prometheus_javaagent.jar=7071:/config/jmx/jmx-exporter.yaml
+    hostname: master
+    image: bigdata-hbase:local
+    init: true
+    mem_limit: "8589934592"
+    networks:
+      default: null
+    stop_grace_period: 1m0s
+    ulimits:
+      nofile: 65536
+    volumes:
+      - type: bind
+        source: /home/ubuntu/bigdata/config
+        target: /config
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /srv/bigdata/master
+        target: /data
+        bind: {}
+    build:
+      context: /home/ubuntu/bigdata
+      dockerfile: images/base/Dockerfile
+      args:
+        APACHE_MIRROR: ""
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS http://localhost:50070/ >/dev/null && curl -fsS http://localhost:16010/
+          >/dev/null && echo ruok | nc -w 2 localhost 2181 | grep -q imok
+      timeout: 5s
+      interval: 10s
+      retries: 12
+      start_period: 1m0s
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 50070
+        published: "50070"
+        protocol: tcp
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 16010
+        published: "16010"
+        protocol: tcp
+  node-exporter:
+    profiles:
+      - monitoring
+    cpuset: 15,31
+    command:
+      - --path.procfs=/host/proc
+      - --path.sysfs=/host/sys
+      - --path.rootfs=/rootfs
+    image: prom/node-exporter:v1.12.1
+    mem_limit: "268435456"
+    networks:
+      default: null
+    pid: host
+    volumes:
+      - type: bind
+        source: /proc
+        target: /host/proc
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /sys
+        target: /host/sys
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /
+        target: /rootfs
+        read_only: true
+        bind:
+          propagation: rslave
+  prometheus:
+    profiles:
+      - monitoring
+    cpuset: 15,31
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+    image: prom/prometheus:v3.13.4
+    mem_limit: "2147483648"
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: /home/ubuntu/bigdata/config/prometheus/prometheus.yml
+        target: /etc/prometheus/prometheus.yml
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /srv/bigdata/observability/prometheus
+        target: /prometheus
+        bind: {}
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 9090
+        published: "9090"
+        protocol: tcp
+  worker:
+    scale: 6
+    cpus: 3
+    cpuset: 0,1,2,3,4,5,6,7,8,9,10,16,17,18,19,20,21,22,23,24,25,26
+    command:
+      - worker
+      - "1024"
+      - "128"
+    image: bigdata-hbase:local
+    init: true
+    mem_limit: "12884901888"
+    networks:
+      default: null
+    stop_grace_period: 1m0s
+    ulimits:
+      nofile: 65536
+    volumes:
+      - type: bind
+        source: /home/ubuntu/bigdata/config
+        target: /config
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /srv/bigdata/worker-root
+        target: /data
+        bind: {}
+    build:
+      context: /home/ubuntu/bigdata
+      dockerfile: images/base/Dockerfile
+      args:
+        APACHE_MIRROR: ""
+    depends_on:
+      master:
+        condition: service_started
+        required: true
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS http://localhost:50075/ >/dev/null && curl -fsS http://localhost:16030/
+          >/dev/null
+      timeout: 5s
+      interval: 10s
+      retries: 12
+      start_period: 1m0s
+networks:
+  default:
+    name: bigdata-hbase_default
+x-common:
+  build:
+    args:
+      APACHE_MIRROR: ""
+    context: .
+    dockerfile: images/base/Dockerfile
+  image: bigdata-hbase:local
+  init: true
+  stop_grace_period: 60s
+  ulimits:
+    nofile: 65536
+  volumes:
+    - ./config:/config:ro

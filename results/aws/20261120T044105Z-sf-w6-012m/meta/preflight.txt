@@ -1,0 +1,1 @@
+AWS preflight OK: 6 workers x (3 CPU, 12g), master 2 CPU in 22 SUT vCPU; distinct mounted disks, CPU topology and memory budget checked.
